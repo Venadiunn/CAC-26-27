@@ -37,8 +37,22 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    ```powershell
    node scripts/cloudflare-config.mjs public
    npx wrangler d1 migrations apply voice-pulse-news --remote --config wrangler.release.json
-   npm run deploy:cloudflare:public
    ```
+
+   Run `npm run deploy:cloudflare:public` for a terminal deploy. For a GitHub-connected deploy, use the Workers Builds settings below after applying the migrations once.
+
+   | Public Worker setting | Value |
+   | --- | --- |
+   | Worker | `voice-pulse` |
+   | Repository | `Venadiunn/CAC-26-27` |
+   | Production branch | `cloudflare-news-pilot` |
+   | Root directory | `voice-pulse` |
+   | Build command | `npm ci --include=dev` |
+   | Deploy command | `npm run deploy:cloudflare:public` |
+   | Build variable `VOICE_PULSE_DB_ID` | UUID of the provisioned `voice-pulse-news` D1 database |
+   | Build variable `SKIP_DEPENDENCY_INSTALL` | `1` |
+
+   Set these under **Settings → Build** for the Worker. The `.nvmrc` in `voice-pulse` selects Node 22. The deploy script creates the release configuration and exports Expo to `dist` before running Wrangler. If the previous build ran from `main`, deploy the latest release-branch commit after saving the settings. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Builds build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 
 4. Set up a Cloudflare Access application for `voice-pulse-pilot`. Limit it to the approved pilot participants and reviewers. In addition to the Access policy, the Worker checks the signed audience and limits review endpoints to the configured reviewer addresses. Supply these values when building the pilot:
 
@@ -50,7 +64,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    | `VOICE_PULSE_ACCESS_AUD` | The pilot application’s Access audience |
    | `VOICE_PULSE_REVIEWERS` | Comma-separated authorized reviewer sign-in emails |
 
-   Run `npm run deploy:cloudflare:pilot` on a build host with Docker. On a computer without Docker, connect the verified release branch to the pilot in Cloudflare Workers Builds. Set the root directory to `voice-pulse`, use Node 22, set the build variables above, and use `npm run deploy:cloudflare:pilot` as the deploy command. Use `npm ci` for install. Keep live inference and scheduled ingestion off during this first deploy. [Cloudflare Workers Builds for Containers](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds) · [Configure Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
+   Run `npm run deploy:cloudflare:pilot` on a build host with Docker. On a computer without Docker, connect the `voice-pulse-pilot` Worker to the same repository and release branch in Workers Builds. Use the same root and dependency settings as the public build, add the pilot build variables above, and set the deploy command to `npm run deploy:cloudflare:pilot`. Disable non-production branch builds for the pilot. Keep live inference and scheduled ingestion off during this first deploy. [Cloudflare Workers Builds for Containers](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds) · [Configure Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
 
 5. The authorized account owner creates a Workers AI token scoped to that account, with Workers AI Read and Edit, then pastes it at the interactive Wrangler prompt.
 

@@ -16,7 +16,7 @@
     "build:vercel": "node ./scripts/build-web.mjs vercel",
     "build:public": "node ./scripts/build-web.mjs off",
     "build:pilot": "node ./scripts/build-web.mjs pilot",
-    "deploy:cloudflare:public": "node ./scripts/cloudflare-config.mjs public && npm run build:public && wrangler deploy --config wrangler.release.json",
+    "deploy:cloudflare:public": "node ./scripts/cloudflare-config.mjs public && npm run build:public && wrangler deploy --config wrangler.release.json --env=",
     "deploy:cloudflare:pilot": "node ./scripts/cloudflare-config.mjs pilot && npm run build:pilot && wrangler deploy --config wrangler.release.json --env pilot",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.cloudflare.json",

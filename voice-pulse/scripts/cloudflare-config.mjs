@@ -6,7 +6,7 @@ if (!['public', 'pilot'].includes(target)) throw new Error('Choose public or pil
 const env = process.env;
 const databaseId = env.VOICE_PULSE_DB_ID ?? '';
 if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(databaseId) || databaseId.startsWith('00000000-0000-')) {
-  throw new Error('Set VOICE_PULSE_DB_ID to the provisioned voice-pulse-news D1 database ID.');
+  throw new Error('Set VOICE_PULSE_DB_ID to the provisioned voice-pulse-news D1 database ID in Workers Builds or your local terminal environment.');
 }
 
 const template = new URL('../wrangler.jsonc', import.meta.url);
