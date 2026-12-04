@@ -23,3 +23,9 @@ Thumbs.db
 /MemberRoster.csv
 .vercel
 .env*
+!.env.example
+.dev.vars*
+.wrangler/
+wrangler.release.json
+__pycache__/
+.venv/

@@ -5,16 +5,17 @@ import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
 import { Copy, Sparkles } from 'lucide-react-native';
 import { getSavedDrafts, removeDraft, saveDraft, updateDraft } from '../lib/storage';
 import BackButton from '../components/BackButton';
-import { generateAdvocacyDraft } from '../services/ai';
+import AiResponseDetails from '../components/AiResponseDetails';
+import { aiNotice, generateAdvocacyDraft, liveAiEnabled } from '../services/ai';
 import { getIssueById } from '../services/issues';
 import { getOfficials } from '../services/officials';
 import { useAuth } from '../lib/auth-context';
 import { colors, layout, radii, shadows, spacing } from '../theme';
-import type { Official } from '../types';
+import type { GenerateAdvocacyResponse, Official } from '../types';
 
 export default function AdvocacyScreen() {
   const router = useRouter();
-  const { issueId } = useLocalSearchParams<{ issueId?: string }>();
+  const { issueId, articleId } = useLocalSearchParams<{ issueId?: string; articleId?: string }>();
   const issue = issueId ? getIssueById(issueId) : undefined;
   const { session, loading: authLoading, syncing } = useAuth();
   const [officials, setOfficials] = useState<Pick<Official, 'id' | 'fullName' | 'officeTitle' | 'jurisdiction' | 'email' | 'sourceUrl'>[]>([]);
@@ -32,6 +33,7 @@ export default function AdvocacyScreen() {
   const [saveMessage, setSaveMessage] = useState('');
   const [generationMessage, setGenerationMessage] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [generationResult, setGenerationResult] = useState<GenerateAdvocacyResponse | null>(null);
 
   useEffect(() => {
     if (authLoading || syncing) {
@@ -54,7 +56,7 @@ export default function AdvocacyScreen() {
           email: item.email,
           sourceUrl: item.sourceUrl,
         })));
-        setSelectedOfficial((current) => current || items[0]?.id || '');
+        setSelectedOfficial((current) => items.some((item) => item.id === current) ? current : '');
         setDrafts(saved);
       }
     }).catch((error: unknown) => {
@@ -89,35 +91,48 @@ export default function AdvocacyScreen() {
         'Thank you for your time and service.',
       ].join('\n'),
     );
-  }, [issueId]);
+  }, [issue, issueId]);
 
-  const handleGenerate = async () => {
+  const handleGenerate = async (useAi: boolean) => {
     setSaveError('');
     setSaveMessage('');
     setGenerationMessage('');
-    setGenerating(true);
+    setGenerationResult(null);
     const recipient = officials.find((official) => official.id === selectedOfficial);
-    const userNotes = [
-      personalPerspective.trim() ? `My concern: ${personalPerspective.trim()}` : '',
-      requestedAction.trim() ? `What I am asking for: ${requestedAction.trim()}` : '',
-    ].filter(Boolean).join('\n\n');
+    if (!useAi) {
+      const topic = issue?.title ?? '[your issue]';
+      const introductions = {
+        professional: `I am writing to share my perspective on ${topic}.`,
+        persuasive: `I hope your office will give ${topic} prompt consideration.`,
+        concise: `I have a brief request about ${topic}.`,
+        'community-focused': `I would like to share a community concern about ${topic}.`,
+      };
+      setSubject(`Community perspective on ${topic}`);
+      setBody([
+        `Dear ${recipient?.fullName ?? '[office or official]'},`,
+        introductions[tone],
+        `My concern: ${personalPerspective.trim() || '[describe your concern]'}`,
+        `My request: ${requestedAction.trim() || '[describe the action you would like the office to consider]'}`,
+        'Thank you for your time.',
+      ].join('\n\n'));
+      setGenerationMessage('Template filled in. Review the recipient and edit the message before copying or saving.');
+      return;
+    }
+
+    setGenerating(true);
     try {
       const draft = await generateAdvocacyDraft({
-        articleId: issueId ?? 'general-civic-issue',
-        officialId: selectedOfficial,
-        userNotes,
-        issueTitle: issue?.title,
-        issueSummary: issue?.summary,
+        issueId,
+        articleId,
+        officialId: selectedOfficial || undefined,
         personalPerspective,
         requestedAction,
         tone,
-        officialName: recipient?.fullName,
-        officialOffice: recipient?.officeTitle,
-        officialJurisdiction: recipient?.jurisdiction,
       });
       setSubject(draft.subject);
-      setBody(draft.body);
-      setGenerationMessage(draft.cached ? 'A local message template is ready. Configure the server AI route for generated messages.' : 'AI draft ready. Review the facts and edit it to match your views.');
+      setBody(recipient ? draft.body.replace('Dear [office or official],', `Dear ${recipient.fullName},`) : draft.body);
+      setGenerationResult(draft);
+      setGenerationMessage('Review the draft and edit it to match your views.');
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : 'Could not generate the draft.');
     } finally {
@@ -189,6 +204,7 @@ export default function AdvocacyScreen() {
         <BackButton />
         <Text variant="headlineSmall" style={styles.heading}>Advocacy</Text>
         <Text style={styles.subtitle}>Draft and save a civic message.</Text>
+        {liveAiEnabled ? <Text style={styles.subtitle}>{aiNotice}</Text> : null}
         {loadError ? <Text accessibilityRole="alert" style={styles.error}>{loadError}</Text> : null}
         {saveError ? <Text accessibilityRole="alert" style={styles.error}>{saveError}</Text> : null}
         {saveMessage ? <Text accessibilityLiveRegion="polite" style={styles.success}>{saveMessage}</Text> : null}
@@ -210,6 +226,7 @@ export default function AdvocacyScreen() {
         <TextInput
           label="What concerns you about this issue?"
           value={personalPerspective}
+          maxLength={900}
           onChangeText={setPersonalPerspective}
           mode="outlined"
           multiline
@@ -218,6 +235,7 @@ export default function AdvocacyScreen() {
         <TextInput
           label="What would you like the official to consider?"
           value={requestedAction}
+          maxLength={900}
           onChangeText={setRequestedAction}
           mode="outlined"
           multiline
@@ -262,11 +280,13 @@ export default function AdvocacyScreen() {
           contentStyle={styles.iconLabelContent}
           loading={generating}
           disabled={generating}
-          onPress={() => void handleGenerate()}
+          onPress={() => void handleGenerate(liveAiEnabled)}
           style={styles.primaryButton}
         >
-          {generating ? 'Generating message…' : body ? 'Regenerate message' : 'Generate message'}
+          {liveAiEnabled ? (generating ? 'Generating message…' : 'Generate AI draft') : 'Fill message template'}
         </Button>
+        {liveAiEnabled ? <Button mode="text" disabled={generating} onPress={() => void handleGenerate(false)}>Fill message template</Button> : null}
+        {generationResult ? <AiResponseDetails result={generationResult} key={generationResult.requestId ?? generationResult.body} /> : null}
 
         <View style={styles.buttonRow}>
           <Button mode="outlined" icon={({ size, color }) => <Copy size={size} color={color} />} contentStyle={styles.iconLabelContent} onPress={() => void handleCopy()} style={styles.secondaryButton}>

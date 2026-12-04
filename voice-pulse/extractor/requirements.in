@@ -1,0 +1,2 @@
+langextract[openai]==1.7.2
+httpx==0.28.1

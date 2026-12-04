@@ -3,11 +3,12 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text, TextInput } from 'react-native-paper';
 import BackButton from '../components/BackButton';
-import { askCompanion, explainIssue, generateArticleSummary } from '../services/ai';
+import AiResponseDetails from '../components/AiResponseDetails';
+import { aiNotice, askCompanion, explainIssue, generateArticleSummary, liveAiEnabled } from '../services/ai';
 import { getIssueById, type IssueRecord } from '../services/issues';
 import { getArticleById } from '../services/news';
 import { colors, layout, radii, shadows, spacing } from '../theme';
-import type { Article } from '../types';
+import type { AiResponseDetails as Details, Article } from '../types';
 
 export default function CompanionScreen() {
   const router = useRouter();
@@ -17,26 +18,51 @@ export default function CompanionScreen() {
   const [responseLabel, setResponseLabel] = useState('');
   const [responseSections, setResponseSections] = useState<{ title: string; content: string }[]>([]);
   const [responseCaution, setResponseCaution] = useState('');
+  const [responseDetails, setResponseDetails] = useState<Details | null>(null);
   const [loading, setLoading] = useState(false);
   const [article, setArticle] = useState<Article | null>(null);
   const [issue, setIssue] = useState<IssueRecord | null>(null);
 
   useEffect(() => {
-    void (async () => {
-      if (articleId) {
-        const item = await getArticleById(articleId);
-        setArticle(item ?? null);
-      }
-
-      if (issueId) {
-        const item = getIssueById(issueId);
-        setIssue(item ?? null);
-        if (item && !question) {
-          setDraft(`What should I know about ${item.title}?`);
-        }
-      }
-    })();
+    let active = true;
+    const item = issueId ? getIssueById(issueId) : undefined;
+    setIssue(item ?? null);
+    setArticle(null);
+    if (item && !question) setDraft(`What should I know about ${item.title}?`);
+    if (articleId) {
+      void getArticleById(articleId).then((selected) => {
+        if (active) setArticle(selected ?? null);
+      }).catch(() => undefined);
+    }
+    return () => { active = false; };
   }, [articleId, issueId, question]);
+
+  if (!liveAiEnabled) {
+    const catalogIssue = issueId ? getIssueById(issueId) : undefined;
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+        <View style={styles.innerWidth}>
+          <BackButton />
+          <Text variant="headlineSmall" style={styles.heading}>{catalogIssue?.title ?? 'Civic companion'}</Text>
+          <Text style={styles.subtitle}>{catalogIssue?.summary ?? 'Browse the issue catalog for civic background and questions to investigate.'}</Text>
+          {catalogIssue ? (
+            <Card style={styles.card}>
+              <Card.Content style={styles.cardContent}>
+                <Text variant="titleMedium" style={styles.cardTitle}>Questions to investigate</Text>
+                {catalogIssue.policyQuestions.map((item) => (
+                  <Text key={item} style={styles.cardText}>{item}</Text>
+                ))}
+              </Card.Content>
+            </Card>
+          ) : null}
+          <Button mode="outlined" onPress={() => router.push(catalogIssue ? { pathname: '/issues/[id]', params: { id: catalogIssue.id } } : '/issues')} style={styles.secondaryButton}>
+            {catalogIssue ? 'See issue details and source references' : 'Browse issues'}
+          </Button>
+          <Text style={styles.caution}>Live AI explanations are unavailable in this build.</Text>
+        </View>
+      </ScrollView>
+    );
+  }
 
   const handleSubmit = async () => {
     if (!draft.trim()) {
@@ -47,20 +73,42 @@ export default function CompanionScreen() {
     setResponse('');
     setResponseSections([]);
     setResponseCaution('');
+    setResponseDetails(null);
     try {
       if (feature === 'explain' && issue) {
-        const explanation = await explainIssue(issue, draft);
+        const explanation = await explainIssue(issue.id, draft);
         setResponseSections(explanation.sections);
         setResponseCaution(explanation.caution);
-        setResponseLabel('AI issue explanation');
+        setResponseDetails(explanation);
+        setResponseLabel(explanation.grounding === 'insufficient' ? 'Catalog overview' : 'AI issue explanation');
         return;
       }
 
-      const answer = await askCompanion(draft, article ?? issue ?? undefined);
+      const answer = await askCompanion(draft, { articleId, issueId });
       setResponse(answer.answer);
-      setResponseLabel(answer.cached ? 'Catalog-grounded response' : 'AI response');
+      setResponseDetails(answer);
+      setResponseLabel(answer.grounding === 'insufficient' ? 'Source check' : 'AI response');
     } catch (error) {
       setResponse(error instanceof Error ? error.message : 'The companion could not answer right now. You can still explore the issue sources below.');
+      setResponseLabel('AI unavailable');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleArticleSummary = async (id: string) => {
+    setLoading(true);
+    setResponseDetails(null);
+    setResponseSections([]);
+    setResponseCaution('');
+    try {
+      const summary = await generateArticleSummary(id);
+      setResponse([summary.overview, ...summary.bullets.map((item) => `• ${item}`)].join('\n\n'));
+      setResponseCaution(summary.caution);
+      setResponseDetails(summary);
+      setResponseLabel('Article summary');
+    } catch (error) {
+      setResponse(error instanceof Error ? error.message : 'Could not summarize this story.');
       setResponseLabel('AI unavailable');
     } finally {
       setLoading(false);
@@ -75,6 +123,7 @@ export default function CompanionScreen() {
         <Text style={styles.subtitle}>
           {feature === 'explain' ? 'Explore the issue context, trade-offs, and questions that need verification.' : 'Ask plain-language questions about civic processes and local issues.'}
         </Text>
+        <Text style={styles.caution}>{aiNotice}</Text>
 
         {article || issue ? (
           <Card style={styles.card}>
@@ -84,11 +133,8 @@ export default function CompanionScreen() {
               {article ? (
                 <Button
                   mode="text"
-                  onPress={async () => {
-                    const summary = await generateArticleSummary(article);
-                    setResponse(`${summary.overview}\n\n• ${summary.bullets.join('\n• ')}`);
-                    setResponseLabel('Article summary');
-                  }}
+                  disabled={loading}
+                  onPress={() => void handleArticleSummary(article.id)}
                   labelStyle={styles.linkText}
                 >
                   Generate summary context
@@ -96,7 +142,13 @@ export default function CompanionScreen() {
               ) : issue ? (
                 <Button
                   mode="text"
-                  onPress={() => { setResponse(`Issue summary: ${issue.summary}. Questions to investigate: ${issue.policyQuestions.join(' ')}`); setResponseLabel('Issue catalog'); }}
+                  onPress={() => {
+                    setResponseSections([]);
+                    setResponseCaution('');
+                    setResponseDetails(null);
+                    setResponse(issue.summary);
+                    setResponseLabel('Issue catalog');
+                  }}
                   labelStyle={styles.linkText}
                 >
                   Show issue summary
@@ -110,6 +162,7 @@ export default function CompanionScreen() {
           label="Ask a civic question"
           value={draft}
           onChangeText={setDraft}
+          maxLength={2_000}
           multiline
           mode="outlined"
           style={styles.input}
@@ -130,6 +183,7 @@ export default function CompanionScreen() {
               </View>
             )) : <Text style={styles.responseText}>{response || 'Your answer will appear here.'}</Text>}
             {responseCaution ? <Text style={styles.caution}>{responseCaution}</Text> : null}
+            {responseDetails ? <AiResponseDetails result={responseDetails} key={responseDetails.requestId ?? responseLabel} /> : null}
           </Card.Content>
         </Card>
 

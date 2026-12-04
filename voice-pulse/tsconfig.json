@@ -3,6 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "allowJs": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "ignoreDeprecations": "5.0",
     "baseUrl": ".",
     "paths": {
@@ -12,5 +14,6 @@
       "@services/*": ["./services/*"],
       "@types/*": ["./types/*"]
     }
-  }
+  },
+  "exclude": ["node_modules", "dist", "cloudflare", "extractor", "tests", "**/*.test.mjs"]
 }

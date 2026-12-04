@@ -1,0 +1,70 @@
+# VOICE Pulse Cloudflare release
+
+The public Worker serves Expo, the existing topic catalog, guest tools, and approved news. The pilot Worker owns the queue, Python extractor, review actions, and interactive AI. Vercel previews use labeled fixtures and run without model credentials.
+
+## Local verification
+
+From `voice-pulse` with Node 22.12 or later:
+
+```powershell
+npm ci
+npm run typecheck
+npm run lint
+npm run validate:issues
+npm run test:api
+npm run build:public
+npx wrangler d1 migrations apply voice-pulse-news --local
+npx wrangler dev
+```
+
+For the fixture API, start `npm run dev:api` with `VOICE_PULSE_FIXTURE_API=true` and run Expo with `EXPO_PUBLIC_AI_MODE=fixture` in a second terminal. The same fixtures power the Vercel preview. Keep `EXPO_PUBLIC_AI_API_URL` for a native app or a local Metro API only. Hosted web uses the same origin.
+
+For the Python checks, use Python 3.11, install `extractor/requirements.txt` with `pip install --require-hashes`, then run `python -m unittest discover -s extractor -p 'test_*.py'`. The requirements lock is generated with `uv pip compile --universal --python-version 3.11 --generate-hashes extractor/requirements.in -o extractor/requirements.txt`.
+
+## Provisioning and first deploy
+
+1. Use the team or school’s authorized Cloudflare account and approved Workers Paid billing. Sign in via `npx wrangler login` and confirm the account with `npx wrangler whoami`.
+2. Create the D1 database and queues in that account if they are missing. Keep the generated database ID. Both Workers use the same D1 database.
+
+   ```powershell
+   npx wrangler d1 create voice-pulse-news
+   npx wrangler queues create voice-pulse-news-ingest
+   npx wrangler queues create voice-pulse-news-dead-letter
+   ```
+
+3. Set `VOICE_PULSE_DB_ID` to the provisioned database ID. Generate the release configuration and apply the migrations.
+
+   ```powershell
+   node scripts/cloudflare-config.mjs public
+   npx wrangler d1 migrations apply voice-pulse-news --remote --config wrangler.release.json
+   npm run deploy:cloudflare:public
+   ```
+
+4. Set up a Cloudflare Access application for `voice-pulse-pilot`. Limit it to the approved pilot participants and reviewers. In addition to the Access policy, the Worker checks the signed audience and limits review endpoints to the configured reviewer addresses. Supply these values when building the pilot:
+
+   | Build variable | Value |
+   | --- | --- |
+   | `CLOUDFLARE_ACCOUNT_ID` | The team’s Cloudflare account ID |
+   | `VOICE_PULSE_DB_ID` | The shared D1 database ID |
+   | `VOICE_PULSE_ACCESS_ORIGIN` | The team’s HTTPS Cloudflare Access issuer |
+   | `VOICE_PULSE_ACCESS_AUD` | The pilot application’s Access audience |
+   | `VOICE_PULSE_REVIEWERS` | Comma-separated authorized reviewer sign-in emails |
+
+   Run `npm run deploy:cloudflare:pilot` on a build host with Docker. On a computer without Docker, connect the verified release branch to the pilot in Cloudflare Workers Builds. Set the root directory to `voice-pulse`, use Node 22, set the build variables above, and use `npm run deploy:cloudflare:pilot` as the deploy command. Use `npm ci` for install. Keep live inference and scheduled ingestion off during this first deploy. [Cloudflare Workers Builds for Containers](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds) · [Configure Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
+
+5. The authorized account owner creates a Workers AI token scoped to that account, with Workers AI Read and Edit, then pastes it at the interactive Wrangler prompt.
+
+   ```powershell
+   npx wrangler versions secret put WORKERS_AI_API_TOKEN --env pilot --config wrangler.release.json
+   ```
+
+   Wrangler creates a version with the pending secret. Deploy that version with `npx wrangler versions deploy --env pilot --config wrangler.release.json`. The dashboard Secret field is another supported entry point. Keep the token out of GitHub, Vercel, client config, local configuration files, and output. Restart the extractor on rotation by incrementing `VOICE_PULSE_EXTRACTOR_REVISION` before deploying the updated Worker. [Workers AI token scopes](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+## Pilot and public checks
+
+- Sign in as a reviewer and open **News → Review incoming stories → Test model**. This verifies a synthetic LangExtract excerpt and an interactive, source-backed civic answer. If the model rejects LangExtract's JSON response option, set `VOICE_PULSE_PROMPT_JSON=true`, increment `VOICE_PULSE_EXTRACTOR_REVISION`, and repeat. Both paths validate exact excerpts and the response schema.
+- Open **Check feeds**, let the queue process, then refresh the review list. The county feeds stay link-only under current source policy. Open the publisher page before approving a specific version. Check that the public page only shows approved versions. Keep private student information out of the review queue and out of model input.
+- After the review and privacy checks, enable `VOICE_PULSE_ENABLE_INGESTION=true` for the six-hour cron. Enable `VOICE_PULSE_ENABLE_LIVE_AI=true` after verifying the model, school participation requirements, age-appropriate safeguards, and the pilot Access policy. Leave `VOICE_PULSE_ENABLE_EXTRACTION` off until a source permits AI processing and retention.
+- To add an extraction source, verify its terms and robots rules and record its approval in `news_sources.permission_note`. Use its exact HTTPS origin and an allowed article path. Set `usage_mode=extract` and use `fetch_mode=browser` only if an approved path needs JavaScript. Validate one item on that path before broader collection. County sources are excluded from model input in code.
+- Test a fresh desktop and phone browser. Confirm deep links, saved stories, and guest drafts work, and unauthorized sessions cannot fetch pilot AI, staff review, or unpublished news. Public and Vercel guest saves are scoped to their own origins. Make the verified Cloudflare URL the shared public link and keep the existing Vercel URL available for old saves.
+- Check queue errors and the dead-letter queue after the first live runs. Review response reports through the private D1 database using `SELECT reason, count(*) FROM ai_reports GROUP BY reason`. Reports contain a response ID and reason. To pause the release, set the live and ingestion switches to false, and roll back the affected Worker version if necessary.

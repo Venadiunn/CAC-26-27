@@ -1,1 +1,13 @@
-{}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index?__route=$1" },
+    { "handle": "filesystem" },
+    { "src": "/(issues|news|officials|dashboard|helper|companion|advocacy|auth|review)/?", "dest": "/index.html" },
+    { "src": "/(issues|story)/[^/]+/?", "dest": "/index.html" }
+  ]
+}

@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text } from 'react-native-paper';
 import BackButton from '../../components/BackButton';
+import AiResponseDetails from '../../components/AiResponseDetails';
 import { getSavedArticles, removeSavedArticle, saveArticle } from '../../lib/storage';
-import { missouriHouseOfficials } from '../../services/officials';
-import { generateArticleSummary } from '../../services/ai';
-import { getArticleById } from '../../services/news';
+import { aiMode, aiNotice, generateArticleSummary, liveAiEnabled, type ArticleSummary } from '../../services/ai';
+import { formatNewsDate, getArticleById } from '../../services/news';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Article } from '../../types';
 
@@ -14,38 +14,76 @@ export default function StoryDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [article, setArticle] = useState<Article | null>(null);
-  const [summary, setSummary] = useState<string | null>(null);
+  const [summary, setSummary] = useState<ArticleSummary | null>(null);
   const [saved, setSaved] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [summarizing, setSummarizing] = useState(false);
+  const [current, setCurrent] = useState(false);
+  const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let active = true;
+    setArticle(null);
+    setSummary(null);
+    setError('');
+    setLoading(true);
     void (async () => {
-      const selected = id ? await getArticleById(id) : undefined;
-      setArticle(selected ?? null);
-
       const savedArticles = await getSavedArticles<Article>();
-      setSaved(savedArticles.some((item) => item.id === id));
+      const local = savedArticles.find((item) => item.id === id);
+      try {
+        const selected = id ? await getArticleById(id) : undefined;
+        if (!active) return;
+        setArticle(selected ?? local ?? null);
+        setCurrent(Boolean(selected));
+      } catch {
+        if (!active) return;
+        setArticle(local ?? null);
+        setCurrent(false);
+        setError(local ? 'Showing the copy saved in this browser.' : 'The story is temporarily unavailable.');
+      } finally {
+        if (active) {
+          setSaved(Boolean(local));
+          setLoading(false);
+        }
+      }
     })();
-  }, [id]);
+    return () => { active = false; };
+  }, [id, reload]);
 
   if (!article) {
     return (
       <View style={styles.emptyState}>
         <BackButton />
-        <Text variant="headlineMedium">Story not found</Text>
+        <Text variant="headlineMedium">{loading ? 'Loading story…' : error || 'Story not found'}</Text>
+        {error ? <Button onPress={() => setReload((value) => value + 1)}>Try again</Button> : null}
       </View>
     );
   }
 
   const toggleSave = async () => {
-    if (saved) {
-      await removeSavedArticle<Article>((item) => item.id === article.id);
-      setSaved(false);
-      return;
+    try {
+      if (saved) await removeSavedArticle<Article>((item) => item.id === article.id);
+      else await saveArticle(article);
+      setSaved(!saved);
+    } catch {
+      setError('Could not update the saved story.');
     }
-
-    await saveArticle(article);
-    setSaved(true);
   };
+  const summarize = async () => {
+    setSummarizing(true);
+    setSummary(null);
+    setError('');
+    try {
+      setSummary(await generateArticleSummary(article.id));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not summarize this story.');
+    } finally {
+      setSummarizing(false);
+    }
+  };
+  const date = formatNewsDate(article.publishedAt);
+  const canSummarize = liveAiEnabled && current && (aiMode === 'fixture' || Boolean(article.evidence?.length));
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -53,57 +91,50 @@ export default function StoryDetailScreen() {
         <BackButton />
         <Text variant="headlineMedium" style={styles.heading}>{article.title}</Text>
         <Text style={styles.meta}>{article.sourceName}</Text>
-        <Text style={styles.meta}>{new Date(article.publishedAt).toLocaleDateString()}</Text>
+        <Text style={styles.meta}>{date ?? 'Publication date unavailable'}</Text>
+        {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
 
         <View style={styles.actionRow}>
           <Button mode="contained" buttonColor={saved ? colors.secondary : colors.primary} onPress={() => void toggleSave()} style={styles.primaryButton}>
             {saved ? 'Saved' : 'Save article'}
           </Button>
-          <Button mode="outlined" onPress={() => void Linking.openURL(article.sourceUrl)} style={styles.secondaryButton}>
+          <Button mode="outlined" onPress={() => void Linking.openURL(article.canonicalUrl || article.sourceUrl)
+            .catch(() => setError('Could not open the publisher link.'))} style={styles.secondaryButton}>
             Original source
           </Button>
         </View>
 
-        <Card style={styles.card}>
+        {article.evidence?.length ? <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Key issue</Text>
-            <Text style={styles.bodyText}>{article.excerpt}</Text>
+            <Text variant="titleMedium" style={styles.sectionTitle}>Reviewed source excerpts</Text>
+            {article.evidence.map((span) => (
+              <Text key={span.kind + span.start} style={styles.bodyText}>{span.text}</Text>
+            ))}
           </Card.Content>
-        </Card>
+        </Card> : <Text style={styles.caption}>Open the publisher link for the full story.</Text>}
 
-        <Button
-          mode="contained-tonal"
-          onPress={async () => {
-            const result = await generateArticleSummary(article);
-            setSummary(`${result.overview}\n\n• ${result.bullets.join('\n• ')}`);
-          }}
-          style={styles.summaryButton}
-        >
-          Generate AI summary
-        </Button>
+        {canSummarize ? (
+          <>
+            <Text style={styles.caption}>{aiNotice}</Text>
+            <Button mode="contained-tonal" loading={summarizing} disabled={summarizing} onPress={() => void summarize()} style={styles.summaryButton}>
+              Generate AI summary
+            </Button>
+          </>
+        ) : null}
 
         {summary ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
               <Text variant="titleMedium" style={styles.sectionTitle}>AI-generated summary</Text>
-              <Text style={styles.bodyText}>{summary}</Text>
-              <Text style={styles.caption}>This is an educational summary, not a substitute for the original reporting or official government material.</Text>
+              <Text style={styles.bodyText}>{summary.overview}</Text>
+              {summary.bullets.map((bullet) => <Text key={bullet} style={styles.listItem}>• {bullet}</Text>)}
+              <Text style={styles.caption}>{summary.caution}</Text>
+              <AiResponseDetails result={summary} key={summary.requestId ?? summary.overview} />
             </Card.Content>
           </Card>
         ) : null}
 
-        <Card style={styles.card}>
-          <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Relevant officials</Text>
-            {missouriHouseOfficials.slice(0, 2).map((official) => (
-              <Text key={official.id} style={styles.listItem}>
-                {official.fullName} — {official.officeTitle}
-              </Text>
-            ))}
-          </Card.Content>
-        </Card>
-
-        <View style={styles.footerRow}>
+        {canSummarize ? <View style={styles.footerRow}>
           <Button
             mode="contained"
             onPress={() => router.push({ pathname: '/companion', params: { articleId: article.id, question: article.title } })}
@@ -111,9 +142,9 @@ export default function StoryDetailScreen() {
           >
             Ask AI about this article
           </Button>
-        </View>
+        </View> : null}
 
-        <Link href="/advocacy" style={styles.link}>Create an advocacy message</Link>
+        <Link href={{ pathname: '/advocacy', params: current ? { articleId: article.id } : undefined }} style={styles.link}>Create an advocacy message</Link>
       </View>
     </ScrollView>
   );

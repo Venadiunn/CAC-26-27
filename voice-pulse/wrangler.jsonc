@@ -1,0 +1,82 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "voice-pulse",
+  "main": "cloudflare/public.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*", "/review", "/review/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "voice-pulse-news",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ],
+  "env": {
+    "pilot": {
+      "name": "voice-pulse-pilot",
+      "main": "cloudflare/pilot.ts",
+      "workers_dev": true,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": true
+      },
+      "vars": {
+        "AI_MODEL": "@cf/openai/gpt-oss-120b",
+        "LIVE_AI_ENABLED": "false",
+        "NEWS_INGESTION_ENABLED": "false",
+        "NEWS_EXTRACTION_ENABLED": "false",
+        "EXTRACTION_PROMPT_JSON": "false",
+        "EXTRACTOR_REVISION": "1"
+      },
+      "triggers": { "crons": ["0 */6 * * *"] },
+      "browser": { "binding": "BROWSER" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "voice-pulse-news",
+          "database_id": "00000000-0000-4000-8000-000000000000",
+          "migrations_dir": "cloudflare/migrations"
+        }
+      ],
+      "queues": {
+        "producers": [{ "binding": "NEWS_QUEUE", "queue": "voice-pulse-news-ingest" }],
+        "consumers": [{
+          "queue": "voice-pulse-news-ingest",
+          "max_batch_size": 1,
+          "max_concurrency": 1,
+          "max_retries": 3,
+          "dead_letter_queue": "voice-pulse-news-dead-letter"
+        }]
+      },
+      "containers": [
+        {
+          "class_name": "NewsExtractorContainer",
+          "scheduling_policy": "durable_object",
+          "images": { "base": { "dockerfile": "./extractor/Dockerfile" } }
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "AI_QUOTA", "class_name": "ModelQuota" },
+          { "name": "EXTRACTOR", "class_name": "NewsExtractorContainer" }
+        ]
+      },
+      "exports": {
+        "ModelQuota": { "type": "durable-object", "storage": "sqlite" },
+        "NewsExtractorContainer": { "type": "durable-object", "storage": "sqlite" }
+      }
+    }
+  }
+}

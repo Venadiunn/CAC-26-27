@@ -50,7 +50,7 @@ export default function OfficialsScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
         <Text variant="headlineSmall" style={styles.heading}>Officials</Text>
-        <Text style={styles.subtitle}>Find the right office for local and state civic action.</Text>
+        <Text style={styles.subtitle}>Search by name, office, or district. Check the official source page before contacting an office.</Text>
         {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
 
         <TextInput

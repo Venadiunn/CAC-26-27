@@ -3,17 +3,25 @@
   "version": "1.0.0",
   "private": true,
   "main": "expo-router/entry",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "expo start",
-    "dev:api": "node ./scripts/local-api-server.mjs",
-    "dev:api": "node ./scripts/local-api-server.mjs",
+    "dev:api": "node --disable-warning=ExperimentalWarning --experimental-strip-types ./scripts/local-api-server.mjs",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "expo export --platform web",
+    "build:vercel": "node ./scripts/build-web.mjs vercel",
+    "build:public": "node ./scripts/build-web.mjs off",
+    "build:pilot": "node ./scripts/build-web.mjs pilot",
+    "deploy:cloudflare:public": "node ./scripts/cloudflare-config.mjs public && npm run build:public && wrangler deploy --config wrangler.release.json",
+    "deploy:cloudflare:pilot": "node ./scripts/cloudflare-config.mjs pilot && npm run build:pilot && wrangler deploy --config wrangler.release.json --env pilot",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.cloudflare.json",
     "validate:issues": "node ./scripts/validate-issues.mjs",
-    "test:api": "node --test ./tests/local-api.test.mjs"
+    "test:api": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mjs server/ai.test.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.1.2",
@@ -21,19 +29,24 @@
     "expo": "~53.0.0",
     "expo-router": "~5.1.11",
     "expo-status-bar": "~2.2.0",
+    "fast-xml-parser": "5.12.1",
+    "jose": "6.2.19",
     "lucide-react-native": "latest",
     "query-string": "^7.1.3",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-native": "0.79.6",
     "react-native-paper": "^5.0.0",
-    "react-native-web": "^0.20.0"
+    "react-native-web": "^0.20.0",
+    "robots-parser": "3.0.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261202.1",
     "@types/react": "~19.0.0",
     "@types/react-native": "~0.73.0",
     "eslint": "^9.17.0",
     "eslint-config-expo": "~9.2.0",
-    "typescript": "~5.8.3"
+    "typescript": "~5.8.3",
+    "wrangler": "4.171.0"
   }
 }

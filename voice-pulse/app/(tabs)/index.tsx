@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
 import { ArrowRight, Compass, Search, Sparkles } from 'lucide-react-native';
+import { liveAiEnabled } from '../../services/ai';
 import { ISSUE_CATEGORIES, searchIssues } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
@@ -23,11 +24,11 @@ export default function HomeScreen() {
       <View style={styles.innerWidth}>
         <Text style={styles.eyebrow}>MISSOURI CIVIC ENGAGEMENT</Text>
         <Text variant="headlineMedium" style={styles.heading}>VOICE Pulse</Text>
-        <Text style={styles.subtitle}>Understand public issues, find the officials who shape them, and make your perspective heard.</Text>
+        <Text style={styles.subtitle}>Explore public issues, browse the Missouri House directory, and draft a message in your own words.</Text>
 
         <View style={styles.ctaRow}>
-          <Button mode="contained" onPress={() => router.push('/companion')} style={styles.primaryButton} labelStyle={styles.primaryButtonText}>
-            Ask VOICE
+          <Button mode="contained" onPress={() => router.push(liveAiEnabled ? '/companion' : '/helper')} style={styles.primaryButton} labelStyle={styles.primaryButtonText}>
+            {liveAiEnabled ? 'Ask VOICE' : 'Civic Helper preview'}
           </Button>
           <Button mode="outlined" onPress={() => router.push('/issues')} style={styles.secondaryButton} labelStyle={styles.secondaryButtonText}>
             Browse issues
@@ -94,12 +95,12 @@ export default function HomeScreen() {
                   <View style={styles.featuredActions}>
                     <Button
                       mode="contained"
-                      icon={({ size, color }) => <Sparkles size={size} color={color} />}
+                      icon={liveAiEnabled ? ({ size, color }) => <Sparkles size={size} color={color} /> : undefined}
                       contentStyle={styles.iconLabelContent}
                       onPress={() => router.push({ pathname: '/companion', params: { issueId: featuredIssues[0].id, question: featuredIssues[0].title, feature: 'explain' } })}
                       style={styles.featuredPrimaryAction}
                     >
-                      Understand issue
+                      {liveAiEnabled ? 'Understand issue' : 'Read issue overview'}
                     </Button>
                     <Button
                       mode="text"

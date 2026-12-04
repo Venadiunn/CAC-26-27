@@ -3,13 +3,17 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View
 import { Card, Text, TextInput } from 'react-native-paper';
 import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import AiResponseDetails from '../../components/AiResponseDetails';
+import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
+import type { AskCompanionResponse } from '../../types';
 
 type HelperMessage = {
   id: string;
   role: 'user' | 'notice';
   text: string;
   time: string;
+  result?: AskCompanionResponse;
 };
 
 const NOT_CONNECTED_MESSAGE = 'Thanks for sharing your question. Civic Helper is not connected to an AI service yet, so nothing was sent. Your message stays on this device.';
@@ -28,11 +32,12 @@ export default function CivicHelperScreen() {
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<HelperMessage[]>([]);
 
-  const canSend = draft.trim().length > 0;
+  const [sending, setSending] = useState(false);
+  const canSend = draft.trim().length > 0 && !sending;
 
-  const handleSend = () => {
+  const handleSend = async () => {
     const text = draft.trim();
-    if (!text) {
+    if (!canSend) {
       return;
     }
 
@@ -40,12 +45,28 @@ export default function CivicHelperScreen() {
     const userMessage: HelperMessage = { id: `${now.getTime()}-user`, role: 'user', text, time: formatTime(now) };
     setMessages((current) => {
       const next = [...current, userMessage];
-      if (!current.some((message) => message.role === 'notice')) {
+      if (!liveAiEnabled && !current.some((message) => message.role === 'notice')) {
         next.push({ id: `${now.getTime()}-notice`, role: 'notice', text: NOT_CONNECTED_MESSAGE, time: formatTime(now) });
       }
       return next;
     });
     setDraft('');
+    if (!liveAiEnabled) return;
+    setSending(true);
+    try {
+      const result = await askCivicHelper(text);
+      setMessages((current) => [...current, {
+        id: `${now.getTime()}-answer`, role: 'notice', text: result.answer, result, time: formatTime(new Date()),
+      }]);
+    } catch (error) {
+      setMessages((current) => [...current, {
+        id: `${now.getTime()}-error`, role: 'notice',
+        text: error instanceof Error ? error.message : 'Civic Helper is unavailable.',
+        time: formatTime(new Date()),
+      }]);
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleNewConversation = () => {
@@ -67,10 +88,10 @@ export default function CivicHelperScreen() {
             <View style={styles.titleRow}>
               <Text variant="headlineSmall" style={styles.heading}>Civic Helper</Text>
               <View style={styles.statusChip}>
-                <Text style={styles.statusChipText}>Civic assistant</Text>
+                <Text style={styles.statusChipText}>{aiMode === 'pilot' ? 'AI pilot' : 'Preview'}</Text>
               </View>
             </View>
-            <Text style={styles.subtitle}>A place to understand civic issues and discover ways to participate in your community.</Text>
+            <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'Try the question interface. AI answers are available in the invite-only pilot.'}</Text>
           </View>
         </View>
 
@@ -86,9 +107,9 @@ export default function CivicHelperScreen() {
                 <View style={styles.emptyIcon}>
                   <MessageCircle size={28} color={colors.secondary} />
                 </View>
-                <Text variant="titleLarge" style={styles.emptyTitle}>How can I help you understand your community?</Text>
-                <Text style={styles.emptyText}>Explore civic issues, learn how government works, and discover ways to make your voice heard.</Text>
-                <Text style={styles.suggestionLabel}>Try asking</Text>
+                <Text variant="titleLarge" style={styles.emptyTitle}>{liveAiEnabled ? 'Ask a civic question' : 'Preview a civic question'}</Text>
+                <Text style={styles.emptyText}>Choose a suggested question or type your own.</Text>
+                <Text style={styles.suggestionLabel}>Sample questions</Text>
                 <View style={styles.suggestionGrid}>
                   {suggestions.map(({ label, Icon }) => (
                     <Pressable
@@ -103,7 +124,7 @@ export default function CivicHelperScreen() {
                     </Pressable>
                   ))}
                 </View>
-                <Text style={styles.prototypeNote}>Suggestions fill the composer below. AI responses are not connected yet.</Text>
+                {liveAiEnabled ? null : <Text style={styles.prototypeNote}>Suggestions fill the composer below.</Text>}
               </Card.Content>
             </Card>
           ) : (
@@ -113,10 +134,12 @@ export default function CivicHelperScreen() {
                   <View style={message.role === 'user' ? styles.userBubble : styles.noticeBubble}>
                     {message.role === 'notice' ? <Text style={styles.noticeLabel}>CIVIC HELPER</Text> : null}
                     <Text style={message.role === 'user' ? styles.userText : styles.noticeText}>{message.text}</Text>
+                    {message.result ? <AiResponseDetails result={message.result} /> : null}
                     <Text style={message.role === 'user' ? styles.userTime : styles.noticeTime}>{message.time}</Text>
                   </View>
                 </View>
               ))}
+              {sending ? <Text accessibilityLiveRegion="polite" style={styles.subtitle}>Getting an answer…</Text> : null}
             </>
           )}
         </ScrollView>
@@ -127,6 +150,7 @@ export default function CivicHelperScreen() {
               accessibilityRole="button"
               accessibilityLabel="Start a new conversation"
               onPress={handleNewConversation}
+              disabled={sending}
               style={({ pressed }) => [styles.newConversation, pressed && styles.suggestionChipPressed]}
             >
               <RotateCcw size={14} color={colors.primary} />
@@ -139,6 +163,7 @@ export default function CivicHelperScreen() {
               placeholder="Ask a civic question…"
               value={draft}
               onChangeText={setDraft}
+              maxLength={2_000}
               multiline
               accessibilityLabel="Civic question message input"
               style={styles.input}
@@ -156,7 +181,7 @@ export default function CivicHelperScreen() {
               accessibilityRole="button"
               accessibilityLabel="Send message"
               accessibilityState={{ disabled: !canSend }}
-              onPress={handleSend}
+              onPress={() => void handleSend()}
               disabled={!canSend}
               style={({ pressed }) => [
                 styles.sendButton,

@@ -4,10 +4,22 @@ export type Article = {
   sourceName: string;
   sourceUrl: string;
   canonicalUrl: string;
-  publishedAt: string;
+  publishedAt: string | null;
   excerpt: string;
   jurisdictions: string[];
   tags: string[];
+  evidence?: { kind: string; text: string; start: number; end: number }[];
+  relatedIssueIds?: string[];
+};
+
+export type NewsFeed = {
+  articles: Article[];
+  lastUpdatedAt: string | null;
+};
+
+export type PendingArticle = Article & {
+  versionHash: string;
+  extractionStatus: 'link_only' | 'grounded';
 };
 
 export type Official = {
@@ -22,29 +34,30 @@ export type Official = {
   lastVerifiedOn?: string;
 };
 
-export type AskCompanionRequest = {
-  articleId: string;
-  question: string;
+export type AiCitation = { id?: string; title: string; url: string };
+
+export type AiResponseDetails = {
+  grounding?: 'verified' | 'interpretation' | 'model_knowledge' | 'insufficient';
+  citations?: AiCitation[];
+  mock?: boolean;
+  requestId?: string;
+  cached?: boolean;
 };
 
-export type AskCompanionResponse = {
+export type AskCompanionResponse = AiResponseDetails & {
   answer: string;
-  grounding: 'verified' | 'interpretation' | 'model_knowledge';
-  citations: { title: string; url: string }[];
-  cached?: boolean;
-  error?: string;
 };
 
 export type GenerateAdvocacyRequest = {
-  articleId: string;
-  officialId: string;
-  userNotes?: string;
+  articleId?: string;
+  issueId?: string;
+  officialId?: string;
+  personalPerspective?: string;
+  requestedAction?: string;
+  tone?: 'professional' | 'persuasive' | 'concise' | 'community-focused';
 };
 
-export type GenerateAdvocacyResponse = {
+export type GenerateAdvocacyResponse = AiResponseDetails & {
   subject: string;
   body: string;
-  grounding: 'verified' | 'interpretation' | 'model_knowledge';
-  cached?: boolean;
-  error?: string;
 };

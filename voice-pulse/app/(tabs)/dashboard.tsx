@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text } from 'react-native-paper';
 import { Bookmark, FileText, Newspaper, UserRound } from 'lucide-react-native';
 import { useAuth } from '../../lib/auth-context';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { getSavedArticles, getSavedDrafts, getSavedIssues, removeSavedIssue } from '../../lib/storage';
 import type { IssueRecord } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
@@ -66,12 +67,14 @@ export default function DashboardScreen() {
           <View style={styles.accountCopy}>
             <Text style={styles.accountTitle}>{session ? 'Your account' : 'Keep your work together'}</Text>
             <Text style={styles.accountDescription}>
-              {session ? 'Your saved issues and drafts are linked to your account.' : 'Your saves stay on this device. Sign in to sync them with your account.'}
+              {session ? 'Your saved issues and drafts are linked to your account.' : 'Your saves stay on this device.'}
             </Text>
           </View>
-          <Button icon={({ size, color }) => <UserRound size={size} color={color} />} mode="outlined" onPress={() => router.push('/auth')} style={styles.accountButton}>
-            {session ? 'Account' : 'Sign in'}
-          </Button>
+          {isSupabaseConfigured ? (
+            <Button icon={({ size, color }) => <UserRound size={size} color={color} />} mode="outlined" onPress={() => router.push('/auth')} style={styles.accountButton}>
+              {session ? 'Account' : 'Sign in'}
+            </Button>
+          ) : null}
         </View>
         {syncError ? <Text accessibilityRole="alert" style={styles.error}>Some local saves are not synced yet. They remain on this device. {syncError}</Text> : null}
         {loadError ? <Text accessibilityRole="alert" style={styles.error}>{loadError}</Text> : null}

@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Home, MessageCircle, NotebookPen, ScrollText, ShieldCheck } from 'lucide-react-native';
+import { Home, MessageCircle, Newspaper, NotebookPen, ScrollText, ShieldCheck } from 'lucide-react-native';
 import { colors } from '../../theme';
 
 export default function TabsLayout() {
@@ -51,6 +51,13 @@ export default function TabsLayout() {
         options={{
           title: 'Issues',
           tabBarIcon: ({ color, size }) => <ScrollText size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="news"
+        options={{
+          title: 'News',
+          tabBarIcon: ({ color, size }) => <Newspaper size={size} color={color} />,
         }}
       />
       <Tabs.Screen
