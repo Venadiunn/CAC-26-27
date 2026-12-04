@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "voice-pulse",
+  "name": "cac-26-27",
   "main": "cloudflare/public.ts",
   "compatibility_date": "2026-12-04",
   "compatibility_flags": ["nodejs_compat"],

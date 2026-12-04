@@ -43,7 +43,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
 
    | Public Worker setting | Value |
    | --- | --- |
-   | Worker | `voice-pulse` |
+   | Worker | `cac-26-27` |
    | Repository | `Venadiunn/CAC-26-27` |
    | Production branch | `cloudflare-news-pilot` |
    | Root directory | `voice-pulse` |
@@ -52,7 +52,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    | Build variable `VOICE_PULSE_DB_ID` | UUID of the provisioned `voice-pulse-news` D1 database |
    | Build variable `SKIP_DEPENDENCY_INSTALL` | `1` |
 
-   Set these under **Settings → Build** for the Worker. The `.nvmrc` in `voice-pulse` selects Node 22. The deploy script creates the release configuration and exports Expo to `dist` before running Wrangler. If the previous build ran from `main`, deploy the latest release-branch commit after saving the settings. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Builds build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+   Set these under **Settings → Builds → Production** for the `cac-26-27` Worker, which owns the `voicepulse.us` domain. The `.nvmrc` in `voice-pulse` selects Node 22. The deploy script creates the release configuration and exports Expo to `dist` before running Wrangler. If the previous build ran from `main`, deploy the latest release-branch commit after saving the settings. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Builds build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 
 4. Set up a Cloudflare Access application for `voice-pulse-pilot`. Limit it to the approved pilot participants and reviewers. In addition to the Access policy, the Worker checks the signed audience and limits review endpoints to the configured reviewer addresses. Supply these values when building the pilot:
 
