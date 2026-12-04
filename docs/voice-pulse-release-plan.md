@@ -2,7 +2,15 @@
 
 [Open the VOICE Pulse web demo](https://cac-26-27.vercel.app/)
 
-## What the project supports
+## Cloudflare release and demo wording
+
+The Cloudflare release branch adds a News tab for approved county notices. A reviewer checks each version before it appears in the public feed. The first county sources provide the published title, date when available, publisher, and original link. The county feeds stay link-only. LangExtract processes exact excerpts from permitted sources, and live model verification is a separate pilot step.
+
+The Cloudflare public build uses the existing catalog, saves, and editable advocacy template. The Access-protected pilot connects article summaries, Issue Explainer, Companion, Civic Helper, and Advocacy Builder to one server-side model token. Vercel previews label their sample stories and sample AI responses. Use those labels when recording a preview, and wait for a successful live pilot check before describing a response as live.
+
+The audit and timed script below describe the existing public Vercel demo. The [Cloudflare release runbook](voice-pulse-cloudflare.md) covers deployment, news review, and the one-time secret prompt.
+
+## What the existing Vercel demo supports
 
 This review uses the supplied script, the product blueprint and submission drafts in the attached PDF, and the delivered source code. The PDF contains multiple drafts. Its feature descriptions are claims to check. A recording of the presentation was unavailable for comparison.
 
@@ -33,7 +41,7 @@ Use one catalog topic, such as **School transportation access**, for the full fl
 | 2:24–2:39 | Describe verified local resources, official voting information, and a connected Civic Helper as future work. |
 | 2:39–2:54 | Close with the team and logo. |
 
-Suggested diagram for this release
+Suggested diagram for the existing Vercel demo
 
 ```text
 Bundled issue catalog → Expo / React Native web app → Vercel
@@ -58,8 +66,8 @@ The original opening allocations add up to 1:02 even though the demo starts at 0
 
 | Route | Implementation and release check |
 | --- | --- |
-| Installable web app | Use the same Vercel URL. Add original app icons and a web manifest and connect them to the Expo web entry point. Test Add to Home Screen on Safari for iOS and install behavior in Chromium on desktop and Android. If adding a service worker, keep private drafts and API responses out of its cache and test app updates. |
-| Android download for testers | Set up an Expo EAS project and an internal Android APK build profile. Keep the existing package ID if it belongs to the team. Point the native build at the HTTPS Vercel API if the AI feature is enabled. Sign the APK, then test it on a physical device with no development server before sharing the Expo build URL. |
+| Installable web app | Use the public Cloudflare URL after cutover. Add original app icons and a web manifest to the Expo web entry point. Test Add to Home Screen in Safari on iOS and installation in Chromium on desktop and Android. If adding a service worker, keep private drafts and pilot API responses out of its cache and test app updates. |
+| Android download for testers | Set up an Expo EAS project and an internal Android APK build profile. Keep the existing package ID if it belongs to the team. Configure the public Cloudflare API for approved news. Sign the APK and test it on a physical device before sharing the Expo build URL. Native access to pilot AI requires a separate sign-in flow. |
 | App stores | Create a team-owned production signing setup. Use an Android App Bundle on Google Play and an iOS store build through TestFlight. Add the iOS bundle ID, app icons, support and privacy information, and complete the platform review steps. Begin with testers and move to public listing after the installed workflow passes. |
 
 [Expo progressive web apps](https://docs.expo.dev/guides/progressive-web-apps/) · [Expo internal distribution](https://docs.expo.dev/build/internal-distribution/) · [Expo app-store submission](https://docs.expo.dev/deploy/submit-to-app-stores/) · [Expo TestFlight](https://docs.expo.dev/submit/testflight/)
