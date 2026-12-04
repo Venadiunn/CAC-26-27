@@ -1,10 +1,21 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Article, NewsFeed, PendingArticle } from '../types';
+import { aiMode } from './ai';
 import { ApiError, requestApi } from './client-api';
 
+const cacheKey = `voice-pulse:last-news:${aiMode}`;
 let cachedFeed: NewsFeed | null = null;
 
-export function getCachedNews(): NewsFeed | null {
-  return cachedFeed;
+export async function getCachedNews(cause: unknown): Promise<NewsFeed | null> {
+  if (cause instanceof ApiError && (cause.status === 401 || cause.status === 403)) return null;
+  if (cachedFeed) return cachedFeed;
+  try {
+    const raw = await AsyncStorage.getItem(cacheKey);
+    const stored = raw ? JSON.parse(raw) as NewsFeed : null;
+    return Array.isArray(stored?.articles) ? stored : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getNews(): Promise<NewsFeed> {
@@ -13,6 +24,7 @@ export async function getNews(): Promise<NewsFeed> {
     throw new ApiError('The news feed could not be loaded. Try again in a moment.', 502);
   }
   cachedFeed = feed;
+  await AsyncStorage.setItem(cacheKey, JSON.stringify(feed)).catch(() => undefined);
   return feed;
 }
 

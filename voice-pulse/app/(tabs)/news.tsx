@@ -9,7 +9,7 @@ import type { NewsFeed } from '../../types';
 
 export default function NewsScreen() {
   const router = useRouter();
-  const [feed, setFeed] = useState<NewsFeed | null>(getCachedNews);
+  const [feed, setFeed] = useState<NewsFeed | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -21,7 +21,13 @@ export default function NewsScreen() {
     setError(false);
     void getNews()
       .then((result) => { if (active) setFeed(result); })
-      .catch(() => { if (active) setError(true); })
+      .catch(async (cause: unknown) => {
+        const fallback = await getCachedNews(cause);
+        if (active) {
+          setFeed(fallback);
+          setError(true);
+        }
+      })
       .finally(() => { if (active) setLoading(false); });
     if (aiMode === 'pilot') {
       void canReviewNews().then((result) => { if (active) setReviewer(result); }).catch(() => undefined);

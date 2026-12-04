@@ -6,7 +6,7 @@ import BackButton from '../../components/BackButton';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import { getSavedArticles, removeSavedArticle, saveArticle } from '../../lib/storage';
 import { aiMode, aiNotice, generateArticleSummary, liveAiEnabled, type ArticleSummary } from '../../services/ai';
-import { formatNewsDate, getArticleById } from '../../services/news';
+import { formatNewsDate, getArticleById, getCachedNews } from '../../services/news';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Article } from '../../types';
 
@@ -36,11 +36,13 @@ export default function StoryDetailScreen() {
         if (!active) return;
         setArticle(selected ?? local ?? null);
         setCurrent(Boolean(selected));
-      } catch {
+      } catch (cause) {
         if (!active) return;
-        setArticle(local ?? null);
+        const cached = local ?? (await getCachedNews(cause))?.articles.find((item) => item.id === id);
+        if (!active) return;
+        setArticle(cached ?? null);
         setCurrent(false);
-        setError(local ? 'Showing the copy saved in this browser.' : 'The story is temporarily unavailable.');
+        setError(cached ? 'Showing the last available copy.' : 'The story is temporarily unavailable.');
       } finally {
         if (active) {
           setSaved(Boolean(local));
