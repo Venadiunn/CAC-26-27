@@ -36,11 +36,12 @@
         "AI_MODEL": "@cf/openai/gpt-oss-120b",
         "LIVE_AI_ENABLED": "false",
         "NEWS_INGESTION_ENABLED": "false",
+        "NEWS_DISCOVERY_ENABLED": "false",
         "NEWS_EXTRACTION_ENABLED": "false",
         "EXTRACTION_PROMPT_JSON": "false",
         "EXTRACTOR_REVISION": "1"
       },
-      "triggers": { "crons": ["0 */6 * * *"] },
+      "triggers": { "crons": ["0 */6 * * *", "0 13 * * *"] },
       "browser": { "binding": "BROWSER" },
       "d1_databases": [
         {

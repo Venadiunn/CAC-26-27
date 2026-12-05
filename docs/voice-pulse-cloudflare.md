@@ -1,6 +1,6 @@
 # VOICE Pulse Cloudflare release
 
-The public Worker serves Expo, the existing topic catalog, guest tools, and approved news. The pilot Worker owns the queue, Python extractor, review actions, and interactive AI. Vercel previews use labeled fixtures and run without model credentials.
+The public Worker serves Expo, the topic catalog, guest tools, and approved news. The protected pilot Worker owns the queue and review actions. The full pilot also runs the Python extractor and interactive AI. Vercel previews use labeled fixtures and run without model credentials.
 
 ## Local verification
 
@@ -23,7 +23,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
 
 ## Provisioning and first deploy
 
-1. Use the team or school’s authorized Cloudflare account and approved Workers Paid billing. Sign in via `npx wrangler login` and confirm the account with `npx wrangler whoami`.
+1. Use the team or school’s authorized Cloudflare account. Sign in via `npx wrangler login` and confirm the account with `npx wrangler whoami`. The full pilot requires approved Workers Paid billing for Containers. The review deployment uses Workers and Queues with the Free plan available. [Queues pricing](https://developers.cloudflare.com/queues/platform/pricing/)
 2. Create the D1 database and queues in that account if they are missing. Keep the generated database ID. Both Workers use the same D1 database.
 
    ```powershell
@@ -64,7 +64,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    | `VOICE_PULSE_ACCESS_AUD` | The pilot application’s Access audience |
    | `VOICE_PULSE_REVIEWERS` | Comma-separated authorized reviewer sign-in emails |
 
-   Run `npm run deploy:cloudflare:pilot` on a build host with Docker. On a computer without Docker, connect the `voice-pulse-pilot` Worker to the same repository and release branch in Workers Builds. Use the same root and dependency settings as the public build, add the pilot build variables above, and set the deploy command to `npm run deploy:cloudflare:pilot`. Disable non-production branch builds for the pilot. Keep live inference and scheduled ingestion off during this first deploy. [Cloudflare Workers Builds for Containers](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds) · [Configure Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
+   Run `npm run deploy:cloudflare:review` for manual Google discovery, feed checks, and editorial review. This target uses the same pilot hostname and Access audience as the full pilot. For the full pilot, run `npm run deploy:cloudflare:pilot` on a build host with Docker. You can also connect `voice-pulse-pilot` to Workers Builds with the same repository, root, dependency settings, and release branch as the public Worker. Add the pilot build variables and the deploy command for the desired target. Disable non-production builds. For the first deploy, leave the live inference and scheduled ingestion switches at their default. [Cloudflare Workers Builds for Containers](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds) · [Configure Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
 
 5. The authorized account owner creates a Workers AI token scoped to that account, with Workers AI Read and Edit, then pastes it at the interactive Wrangler prompt.
 
@@ -73,6 +73,23 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    ```
 
    Wrangler creates a version with the pending secret. Deploy that version with `npx wrangler versions deploy --env pilot --config wrangler.release.json`. The dashboard Secret field is another supported entry point. Keep the token out of GitHub, Vercel, client config, local configuration files, and output. Restart the extractor on rotation by incrementing `VOICE_PULSE_EXTRACTOR_REVISION` before deploying the updated Worker. [Workers AI token scopes](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+## Find, audit, and publish Missouri stories
+
+1. On the Access-protected site, open **News → Review incoming stories**. Choose a catalog topic, click **Open in Google**, then submit the original publisher link and headline. **Check feeds** queues the two official county feeds. Submissions and feed results stay private while awaiting review.
+2. Open a candidate’s original page. Confirm the civic action, Missouri jurisdiction, responsible public body, and issue tags. Enter the publisher’s publication date and the event date separately when available. Check that reporting has a matching official record. Newsroom profiles such as NBC, BBC, and the Missouri Independent accept reviewer-submitted links. Keep identifying student details out of the feed.
+3. Approve the specific version or reject it with a reason. Where several articles cover the same decision, publish one lead and add cross-coverage as supporting links. Open the public News tab to verify the approved record and its original link.
+
+### Optional scheduled search
+
+The authorized account owner selects a Brave Search plan whose terms support the use, then enters `BRAVE_SEARCH_API_KEY` at the private Wrangler prompt or in the pilot Worker's dashboard Secret field. Set `VOICE_PULSE_ENABLE_DISCOVERY=true` in the pilot build environment and deploy the review or full-pilot target with that secret present. The search key is separate from the shared Workers AI token. [Brave Search API](https://api-dashboard.search.brave.com/api-reference/web/search/get) · [Brave Search terms](https://api-dashboard.search.brave.com/documentation/resources/terms-of-service)
+
+```powershell
+npx wrangler versions secret put BRAVE_SEARCH_API_KEY --env pilot --config wrangler.release.json
+npx wrangler versions deploy --env pilot --config wrangler.release.json
+```
+
+Use **Run today’s searches** once to check the pilot. The 13:00 UTC schedule rotates one Missouri topic per category, checks up to ten results per query, and adds up to two candidates per category to the review queue. Publisher HTML is fetched only for recorded, approved paths under current crawl rules. Candidate titles and dates come from publishers. Search snippets and the search response are transient. Use the audit queue to review relevance and the reported number of failed searches. Switch `VOICE_PULSE_ENABLE_DISCOVERY` back to `false` to pause scheduled discovery.
 
 ## Pilot and public checks
 

@@ -14,6 +14,8 @@ export type NewsSource = {
   crawl_delay_seconds: number;
   etag: string | null;
   last_modified: string | null;
+  publisher_kind?: 'official' | 'reporting';
+  discovery_note?: string | null;
 };
 
 export type FeedEntry = { canonicalUrl: string; title: string; publishedAt: string | null };
@@ -26,12 +28,40 @@ const robotsByOrigin = new Map<string, { rules: ReturnType<typeof robotsParser>;
 
 export class SourceDenied extends Error {}
 
-export function inSource(value: string, source: NewsSource, path: string): URL {
-  const url = new URL(value);
+function normalizeLink(url: URL): URL {
+  url.hash = '';
+  for (const name of [...url.searchParams.keys()]) {
+    if (/^(utm_.+|fbclid|gclid)$/i.test(name)) url.searchParams.delete(name);
+  }
+  url.searchParams.sort();
+  return url;
+}
+
+export function publisherLink(value: unknown): URL | undefined {
+  if (typeof value !== 'string' || value.length > 1_000) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== 'https:' || url.username || url.password || url.port
+      || !/^(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i.test(url.hostname)
+      || /\.(?:local|internal|test|invalid|example|localhost|onion)$/i.test(url.hostname)
+      || /(^|\.)(?:google\.[^.]+|google\.co\.[^.]+|google\.com\.[^.]+|bing\.com|search\.brave\.com|duckduckgo\.com|t\.co|bit\.ly|tinyurl\.com)$/i.test(url.hostname)
+      || (url.pathname === '/' && !url.search)) return undefined;
+    return normalizeLink(url);
+  } catch {
+    return undefined;
+  }
+}
+
+export function matchesSource(url: URL, source: NewsSource, path: string): boolean {
   const pathMatches = path.endsWith('/')
     ? url.pathname.toLowerCase().startsWith(path.toLowerCase())
     : url.pathname.toLowerCase() === path.toLowerCase();
-  if (url.protocol !== 'https:' || url.username || url.password || url.origin !== source.origin || !pathMatches) {
+  return url.protocol === 'https:' && !url.username && !url.password && url.origin === source.origin && pathMatches;
+}
+
+export function inSource(value: string, source: NewsSource, path: string): URL {
+  const url = new URL(value);
+  if (!matchesSource(url, source, path)) {
     throw new SourceDenied('Destination is outside the approved source.');
   }
   url.hash = '';
@@ -42,6 +72,11 @@ export function modelAllowed(source: NewsSource): boolean {
   // The county disallows AI crawler access to these feed and article paths.
   return source.usage_mode === 'extract' && Boolean(source.permission_note?.trim())
     && new URL(source.origin).hostname !== 'www.sccmo.org';
+}
+
+export function publicationGroup(title: string, publishedAt: string | null): string | null {
+  const bill = title.match(/\b(HB|SB|HJR|SJR|HCR|SCR)\s*0*(\d{1,5})\b/i);
+  return bill && publishedAt ? `bill:${publishedAt.slice(0, 4)}:${bill[1].toLowerCase()}${bill[2]}` : null;
 }
 
 function plain(value: unknown): string {
@@ -78,11 +113,7 @@ export function parseFeed(xml: string, source: NewsSource): FeedEntry[] {
     const href = plain(typeof link === 'string' ? link : link?.['@_href']);
     if (!title || !href) continue;
     try {
-      const url = inSource(new URL(href, source.origin).href, source, source.article_path);
-      for (const name of [...url.searchParams.keys()]) {
-        if (/^(utm_.+|fbclid|gclid)$/i.test(name)) url.searchParams.delete(name);
-      }
-      url.searchParams.sort();
+      const url = normalizeLink(inSource(new URL(href, source.origin).href, source, source.article_path));
       result.set(url.href, { canonicalUrl: url.href, title, publishedAt: publicationDate(entry.pubDate ?? entry.published) });
     } catch {
       continue;

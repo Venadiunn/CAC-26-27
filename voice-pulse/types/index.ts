@@ -10,6 +10,9 @@ export type Article = {
   tags: string[];
   evidence?: { kind: string; text: string; start: number; end: number }[];
   relatedIssueIds?: string[];
+  eventDate?: string;
+  governingBody?: string;
+  supportingSources?: { title: string; url: string }[];
 };
 
 export type NewsFeed = {
@@ -20,6 +23,30 @@ export type NewsFeed = {
 export type PendingArticle = Article & {
   versionHash: string;
   extractionStatus: 'link_only' | 'grounded';
+  intakeKind: 'feed' | 'submitted' | 'search';
+  publisherKind: 'official' | 'reporting';
+  relevanceScore: number;
+  groupKey: string | null;
+  publishedLead?: { title: string; url: string };
+};
+
+export type NewsSubmission = {
+  url: string;
+  title: string;
+  publisher: string;
+  issueId: string;
+  publishedOn: string;
+};
+
+export type NewsReview = {
+  issueIds: string[];
+  jurisdiction: string;
+  governingBody: string;
+  publishedOn: string;
+  eventOn: string;
+  officialRecordUrl: string;
+  supportingUrl: string;
+  verified: boolean;
 };
 
 export type Official = {

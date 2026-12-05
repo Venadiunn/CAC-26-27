@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text } from 'react-native-paper';
 import { aiMode } from '../../services/ai';
-import { canReviewNews, formatNewsDate, getCachedNews, getNews } from '../../services/news';
+import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnabled } from '../../services/news';
 import { colors, layout, radii, spacing } from '../../theme';
 import type { NewsFeed } from '../../types';
 
@@ -29,7 +29,7 @@ export default function NewsScreen() {
         }
       })
       .finally(() => { if (active) setLoading(false); });
-    if (aiMode === 'pilot') {
+    if (newsReviewEnabled) {
       void canReviewNews().then((result) => { if (active) setReviewer(result); }).catch(() => undefined);
     }
     return () => { active = false; };
@@ -45,7 +45,7 @@ export default function NewsScreen() {
     >
       <View style={styles.inner}>
         <Text variant="headlineMedium" style={styles.heading}>Civic news</Text>
-        <Text style={styles.meta}>Reviewed local notices and updates from public sources.</Text>
+        <Text style={styles.meta}>Reviewed civic updates from across Missouri.</Text>
         {aiMode === 'fixture' ? <Text style={styles.meta}>This preview contains sample stories for testing.</Text> : null}
         {updated ? <Text style={styles.meta}>Last published update {updated}</Text> : null}
         {reviewer ? <Button onPress={() => router.push('/review')}>Review incoming stories</Button> : null}
@@ -77,6 +77,7 @@ export default function NewsScreen() {
             <Card.Content>
               <Text variant="titleMedium" style={styles.heading}>{article.title}</Text>
               <Text style={styles.meta}>{[article.sourceName, formatNewsDate(article.publishedAt)].filter(Boolean).join(' · ')}</Text>
+              {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
               {article.excerpt ? <Text numberOfLines={3} style={styles.meta}>{article.excerpt}</Text> : null}
             </Card.Content>
           </Card>

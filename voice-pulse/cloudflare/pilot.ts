@@ -4,8 +4,10 @@ import { handleWebApi, json, methodNotAllowed, notFound } from '../server/web-ap
 import { getIdentity, isSameOrigin } from './access.ts';
 import { renderMarkdown, type BrowserBinding } from './news-browser.ts';
 import { newsApi } from './news-api.ts';
+import { runDiscovery, scheduleDiscovery } from './news-discovery.ts';
+import { handleNewsReview, requestObject } from './news-review.ts';
 import { readText, verifiedEvidence } from './news-source.ts';
-import { approveNews, consumeNews, contentHash, getIssueNews, getPendingNews, scheduleNews,
+import { consumeNews, contentHash, getIssueNews, scheduleNews,
   type NewsEnv, type NewsJob } from './news.ts';
 import { ModelQuota, reserveModelCall } from './quota.ts';
 
@@ -15,9 +17,9 @@ type Env = {
   ASSETS: Fetcher;
   DB: D1Database;
   NEWS_QUEUE: Queue<NewsJob>;
-  EXTRACTOR: DurableObjectNamespace;
-  AI_QUOTA: DurableObjectNamespace;
-  BROWSER: BrowserBinding;
+  EXTRACTOR?: DurableObjectNamespace;
+  AI_QUOTA?: DurableObjectNamespace;
+  BROWSER?: BrowserBinding;
   CF_ACCOUNT_ID?: string;
   CF_ACCESS_TEAM_ORIGIN?: string;
   CF_ACCESS_AUD?: string;
@@ -29,6 +31,8 @@ type Env = {
   LIVE_AI_ENABLED?: string;
   NEWS_EXTRACTION_ENABLED?: string;
   NEWS_INGESTION_ENABLED?: string;
+  NEWS_DISCOVERY_ENABLED?: string;
+  BRAVE_SEARCH_API_KEY?: string;
 };
 
 export class NewsExtractorContainer extends DurableObject<Env> {
@@ -78,14 +82,12 @@ export class NewsExtractorContainer extends DurableObject<Env> {
 }
 
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
-const sha256 = /^[a-f0-9]{64}$/;
-
 function configured(env: Env): boolean {
-  return Boolean(env.WORKERS_AI_API_TOKEN && /^[a-f0-9]{32}$/.test(env.CF_ACCOUNT_ID ?? ''));
+  return Boolean(env.AI_QUOTA && env.WORKERS_AI_API_TOKEN && /^[a-f0-9]{32}$/.test(env.CF_ACCOUNT_ID ?? ''));
 }
 
 async function extract(text: string, env: Env): Promise<unknown> {
-  if (!configured(env) || !await reserveModelCall(env.AI_QUOTA, 'ingestion')) {
+  if (!configured(env) || !env.EXTRACTOR || !env.AI_QUOTA || !await reserveModelCall(env.AI_QUOTA, 'ingestion')) {
     throw new Error('Civic news extraction is unavailable or at its daily limit.');
   }
   const container = env.EXTRACTOR.getByName(`news-extractor-${env.EXTRACTOR_REVISION ?? '1'}`);
@@ -104,46 +106,35 @@ async function extract(text: string, env: Env): Promise<unknown> {
 }
 
 function ingestion(env: Env): NewsEnv {
-  return {
+  const { BROWSER: browser, BRAVE_SEARCH_API_KEY: searchKey } = env;
+  const options: NewsEnv = {
     DB: env.DB,
     NEWS_QUEUE: env.NEWS_QUEUE,
-    extract: env.NEWS_EXTRACTION_ENABLED === 'true' ? (text) => extract(text, env) : undefined,
-    renderMarkdown: (url, source) => renderMarkdown(env.BROWSER, url, source),
+    extract: env.NEWS_EXTRACTION_ENABLED === 'true' && env.EXTRACTOR && configured(env) ? (text) => extract(text, env) : undefined,
+    renderMarkdown: browser ? (url, source) => renderMarkdown(browser, url, source) : undefined,
   };
-}
-
-async function requestObject(request: Request): Promise<Record<string, unknown> | undefined> {
-  if (request.headers.get('Content-Type')?.split(';')[0]?.trim() !== 'application/json') return undefined;
-  try {
-    const value: unknown = JSON.parse(await readText(request, 2_048));
-    return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
-  } catch {
-    return undefined;
+  if (searchKey && env.NEWS_DISCOVERY_ENABLED === 'true') {
+    options.discover = (job) => runDiscovery({ ...options, searchKey }, job);
   }
+  return options;
 }
 
 async function review(request: Request, env: Env, actor: string): Promise<Response> {
   const path = new URL(request.url).pathname;
-  if (path === '/api/review/news') {
-    if (request.method === 'GET') return json({ articles: await getPendingNews(env.DB) });
-    if (request.method !== 'POST') return methodNotAllowed('GET, POST');
-    const data = await requestObject(request);
-    if (typeof data?.id !== 'string' || !sha256.test(data.id)
-      || typeof data.versionHash !== 'string' || !sha256.test(data.versionHash)) {
-      return json({ error: 'Select the version to approve.' }, 400);
-    }
-    const article = await approveNews(env.DB, data.id, data.versionHash, actor);
-    return article ? json({ article }) : json({ error: 'This story version changed. Refresh the review list.' }, 409);
-  }
-
+  const options = ingestion(env);
   if (path === '/api/review/poll') {
     if (request.method !== 'POST') return methodNotAllowed('POST');
-    return json({ scheduled: await scheduleNews(ingestion(env)) }, 202);
+    return json({ scheduled: await scheduleNews(options) }, 202);
+  }
+  if (path === '/api/review/search') {
+    if (request.method !== 'POST') return methodNotAllowed('POST');
+    if (!options.discover) return json({ error: 'Automated search is disabled.' }, 503);
+    return json({ scheduled: await scheduleDiscovery(options, Date.now()) }, 202);
   }
 
   if (path === '/api/review/smoke') {
     if (request.method !== 'POST') return methodNotAllowed('POST');
-    if (!configured(env)) return json({ error: 'The model is unavailable.' }, 503);
+    if (!env.EXTRACTOR || !configured(env)) return json({ error: 'The model is unavailable.' }, 503);
     const sample = 'The Example City Council will hold a public meeting on March 8 to discuss a park plan.';
     const evidence = verifiedEvidence(await extract(sample, env), sample);
     if (!evidence.length) return json({ error: 'The extraction check returned no exact evidence.' }, 502);
@@ -156,7 +147,10 @@ async function review(request: Request, env: Env, actor: string): Promise<Respon
     return json({ extractionPassed: true, aiPassed: reply.ok && result.grounding === 'interpretation' },
       reply.ok && result.grounding === 'interpretation' ? 200 : 502);
   }
-  return notFound();
+  return handleNewsReview(request, options, actor, {
+    searchEnabled: Boolean(options.discover),
+    modelCheck: Boolean(env.EXTRACTOR && configured(env)),
+  });
 }
 
 function aiOptions(env: Env, actor: string) {
@@ -168,7 +162,7 @@ function aiOptions(env: Env, actor: string) {
     model: env.AI_MODEL,
     loadArticle: newsApi(env.DB).loadArticle,
     loadIssueEvidence: (id: string) => getIssueNews(env.DB, id),
-    reserve: (id: string) => reserveModelCall(env.AI_QUOTA, id),
+    reserve: (id: string) => env.AI_QUOTA ? reserveModelCall(env.AI_QUOTA, id) : Promise.resolve(false),
   };
 }
 
@@ -223,12 +217,18 @@ export default {
     }
   },
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    const options = ingestion(env);
+    if (controller.cron === '0 13 * * *') {
+      if (options.discover) await scheduleDiscovery(options, controller.scheduledTime);
+      return;
+    }
     await env.DB.batch([
       env.DB.prepare("DELETE FROM ai_response_receipts WHERE julianday(created_at) < julianday('now', '-7 days')"),
       env.DB.prepare("DELETE FROM ai_reports WHERE julianday(reported_at) < julianday('now', '-30 days')"),
       env.DB.prepare("DELETE FROM news_feed_runs WHERE completed = 1 AND julianday(window_start) < julianday('now', '-14 days')"),
+      env.DB.prepare("DELETE FROM news_discovery_runs WHERE day < date('now', '-30 days')"),
     ]);
-    if (env.NEWS_INGESTION_ENABLED === 'true') await scheduleNews(ingestion(env), controller.scheduledTime);
+    if (env.NEWS_INGESTION_ENABLED === 'true') await scheduleNews(options, controller.scheduledTime);
   },
   async queue(batch: MessageBatch<NewsJob>, env: Env): Promise<void> {
     await consumeNews(batch, ingestion(env));

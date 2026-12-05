@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Article, NewsFeed, PendingArticle } from '../types';
+import type { Article, NewsFeed, NewsReview, NewsSubmission, PendingArticle } from '../types';
 import { aiMode } from './ai';
 import { ApiError, requestApi } from './client-api';
 
 const cacheKey = `voice-pulse:last-news:${aiMode}`;
 let cachedFeed: NewsFeed | null = null;
+export const newsReviewEnabled = process.env.EXPO_PUBLIC_NEWS_REVIEW === 'true' || aiMode === 'pilot';
 
 export async function getCachedNews(cause: unknown): Promise<NewsFeed | null> {
   if (cause instanceof ApiError && (cause.status === 401 || cause.status === 403)) return null;
@@ -58,11 +59,25 @@ export async function canReviewNews(): Promise<boolean> {
   return health.reviewer === true;
 }
 
-export async function getPendingNews(): Promise<PendingArticle[]> {
-  const { articles } = await requestApi<{ articles: PendingArticle[] }>('/api/review/news');
-  return articles;
+export type NewsReviewQueue = {
+  articles: PendingArticle[];
+  searchEnabled: boolean;
+  modelCheck: boolean;
+  discovery: { day: string; searches: number; scheduled: number; failed: number; inProgress: number; candidates: number } | null;
+};
+
+export function getPendingNews(): Promise<NewsReviewQueue> {
+  return requestApi('/api/review/news');
 }
 
-export async function approveNews(id: string, versionHash: string): Promise<void> {
-  await requestApi('/api/review/news', { id, versionHash });
+export async function submitNews(submission: NewsSubmission): Promise<void> {
+  await requestApi('/api/review/news/submit', submission);
+}
+
+export async function approveNews(id: string, versionHash: string, review: NewsReview): Promise<void> {
+  await requestApi('/api/review/news', { ...review, id, versionHash, action: 'approve' });
+}
+
+export async function rejectNews(id: string, versionHash: string, reason: string): Promise<void> {
+  await requestApi('/api/review/news', { id, versionHash, reason, action: 'reject' });
 }

@@ -94,6 +94,9 @@ export default function StoryDetailScreen() {
         <Text variant="headlineMedium" style={styles.heading}>{article.title}</Text>
         <Text style={styles.meta}>{article.sourceName}</Text>
         <Text style={styles.meta}>{date ?? 'Publication date unavailable'}</Text>
+        {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
+        {article.governingBody ? <Text style={styles.meta}>{article.governingBody}</Text> : null}
+        {article.eventDate ? <Text style={styles.meta}>Event date · {formatNewsDate(article.eventDate)}</Text> : null}
         {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
 
         <View style={styles.actionRow}>
@@ -105,6 +108,11 @@ export default function StoryDetailScreen() {
             Original source
           </Button>
         </View>
+
+        {article.supportingSources?.map((source) => (
+          <Button key={source.url} onPress={() => void Linking.openURL(source.url)
+            .catch(() => setError('Could not open the supporting source.'))}>{source.title}</Button>
+        ))}
 
         {article.evidence?.length ? <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const target = process.argv[2];
-if (!['public', 'pilot'].includes(target)) throw new Error('Choose public or pilot.');
+if (!['public', 'review', 'pilot'].includes(target)) throw new Error('Choose public, review, or pilot.');
 
 const env = process.env;
 const databaseId = env.VOICE_PULSE_DB_ID ?? '';
@@ -14,7 +14,7 @@ const config = JSON.parse(await readFile(template, 'utf8'));
 config.d1_databases[0].database_id = databaseId;
 config.env.pilot.d1_databases[0].database_id = databaseId;
 
-if (target === 'pilot') {
+if (target !== 'public') {
   const account = env.CLOUDFLARE_ACCOUNT_ID ?? '';
   const issuer = env.VOICE_PULSE_ACCESS_ORIGIN ?? '';
   const audience = env.VOICE_PULSE_ACCESS_AUD ?? '';
@@ -29,12 +29,16 @@ if (target === 'pilot') {
     CF_ACCESS_TEAM_ORIGIN: issuer,
     CF_ACCESS_AUD: audience,
     REVIEWER_EMAILS: reviewers,
-    LIVE_AI_ENABLED: env.VOICE_PULSE_ENABLE_LIVE_AI === 'true' ? 'true' : 'false',
+    LIVE_AI_ENABLED: target === 'pilot' && env.VOICE_PULSE_ENABLE_LIVE_AI === 'true' ? 'true' : 'false',
     NEWS_INGESTION_ENABLED: env.VOICE_PULSE_ENABLE_INGESTION === 'true' ? 'true' : 'false',
-    NEWS_EXTRACTION_ENABLED: env.VOICE_PULSE_ENABLE_EXTRACTION === 'true' ? 'true' : 'false',
+    NEWS_DISCOVERY_ENABLED: env.VOICE_PULSE_ENABLE_DISCOVERY === 'true' ? 'true' : 'false',
+    NEWS_EXTRACTION_ENABLED: target === 'pilot' && env.VOICE_PULSE_ENABLE_EXTRACTION === 'true' ? 'true' : 'false',
     EXTRACTION_PROMPT_JSON: env.VOICE_PULSE_PROMPT_JSON === 'true' ? 'true' : 'false',
     EXTRACTOR_REVISION: env.VOICE_PULSE_EXTRACTOR_REVISION ?? '1',
   });
+  if (target === 'review') {
+    for (const field of ['containers', 'durable_objects', 'exports', 'browser']) delete config.env.pilot[field];
+  }
 }
 
 await writeFile(new URL('../wrangler.release.json', import.meta.url), JSON.stringify(config, null, 2) + '\n');
