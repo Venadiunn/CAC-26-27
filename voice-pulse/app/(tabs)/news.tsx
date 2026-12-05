@@ -35,7 +35,7 @@ export default function NewsScreen() {
     return () => { active = false; };
   }, [refresh]);
 
-  const updated = formatNewsDate(feed?.lastUpdatedAt);
+  const updated = formatNewsDate(feed?.lastUpdatedAt, 'America/Chicago');
   const retry = () => setRefresh((value) => value + 1);
   return (
     <ScrollView

@@ -41,7 +41,7 @@ export async function getArticleById(id: string): Promise<Article | undefined> {
   }
 }
 
-export function formatNewsDate(value: string | null | undefined): string | null {
+export function formatNewsDate(value: string | null | undefined, timeZone = 'UTC'): string | null {
   if (!value) {
     return null;
   }
@@ -50,7 +50,7 @@ export function formatNewsDate(value: string | null | undefined): string | null 
     return null;
   }
   return date.toLocaleDateString(undefined, {
-    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+    year: 'numeric', month: 'short', day: 'numeric', timeZone,
   });
 }
 
