@@ -1,0 +1,3791 @@
+{
+  "batchId": "editorial-2026-12-06",
+  "records": [
+    {
+      "article": {
+        "id": "cefb5b752502a1c58d39e4d9fe0311c4219b926ac9dab65097fb7cf1b90a4f66",
+        "title": "Department of Natural Resources awards $3.1 million grant to H2Ozarks",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-31-million-grant-h2ozarks",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-31-million-grant-h2ozarks",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri awarded H2Ozarks $3.1 million to help eligible homeowners address failing septic systems and household lagoons.",
+        "keyPoints": [
+          "Assistance targets specified watersheds in central and southwest Missouri.",
+          "The nonprofit can support repairs, replacement or connection to a centralized wastewater system."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "a468938bef5d94266420009e4a7b9e3bae8055739e67c69b19031e5a67e6f5cc",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-31-million-grant-h2ozarks",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "5ca4a98db33d93bc5a59efa15802b81f36c6ccab5280ceac6fea4f9c6e256aa3",
+        "title": "Department of Natural Resources now accepting Water Safety and Security Act Project Grant applications",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-water-safety-security-act-project-grant-applications-0",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-water-safety-security-act-project-grant-applications-0",
+        "publishedAt": "2026-12-01T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Eligible community water systems can seek reimbursements for valve and hydrant inspections and mapping under a state water-safety grant.",
+        "keyPoints": [
+          "The announcement describes awards of up to $15,000.",
+          "Applications run through March 31, 2027, with competitive ranking for submissions received by January 31."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "aa894e304fe17cc24780daea4a3ad2276b17a0a0119d84983c715ca97a26ece2",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-water-safety-security-act-project-grant-applications-0",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "c8b1c156cc79639de289921e509ef3d5eb9c073cb18d5d03d24da29b4383f6b6",
+        "title": "International Paper Company Receives Final Hazardous Waste Permit Modification to Remove Access Road",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/international-paper-company-receives-final-hazardous-waste-permit-modification-remove-access-road",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/international-paper-company-receives-final-hazardous-waste-permit-modification-remove-access-road",
+        "publishedAt": "2026-11-24T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri approved a hazardous-waste permit change for International Paper’s Joplin site after technical review and a public-comment opportunity.",
+        "keyPoints": [
+          "The change removes a 0.48-acre access road from permit oversight.",
+          "Monitoring for 13 compounds changes from annual testing to testing at permit reissuance; corrective-action conditions remain."
+        ],
+        "jurisdictions": [
+          "Joplin",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-waste-reduction-and-composting"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d48876e79df550352a5e5f0b1bb77e71a74c47688b96ec551c508c1b442dddf3",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/international-paper-company-receives-final-hazardous-waste-permit-modification-remove-access-road",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "3d1a0751928113680a8fb3b6a7af3fbd303db58bbdc34c015385332b5a708861",
+        "title": "Department of Natural Resources awards $62,500 in grants to Moberly",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-62500-grants-moberly",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-62500-grants-moberly",
+        "publishedAt": "2026-11-23T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Moberly received $62,500 to study whether wastewater from Cairo and Jacksonville could connect to its treatment system.",
+        "keyPoints": [
+          "The awards cover eligible planning costs through a regionalization program.",
+          "The plans were expected by July 2027; the announcement is a feasibility study, not a completed connection."
+        ],
+        "jurisdictions": [
+          "Moberly",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "afb49834736bdfd6f2a39b68d58d633546d68230549b1877f3a51994cb95dc03",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-62500-grants-moberly",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ee30fe74e0d8c7eefb6a355eb1010cfbafa5761185557ed9d4405274d9d3fcd5",
+        "title": "Historic Preservation Council considers nominations for National Register Nov. 20",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/historic-preservation-council-considers-nominations-national-register-nov-20",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/historic-preservation-council-considers-nominations-national-register-nov-20",
+        "publishedAt": "2026-11-19T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri’s historic-preservation council scheduled review of two National Register nominations at its November quarterly meeting.",
+        "keyPoints": [
+          "The nominations concern Kansas City’s Old Town district and Westwood Country Club in St. Louis County.",
+          "Council review is one step before any final National Register decision."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-11-20T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "5e36eaa4f0f9739880a8f54680dd8ce5badc0db492ad09701fca48f63fbd7ada",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/historic-preservation-council-considers-nominations-national-register-nov-20",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "94b8918b8a2671f2150ed3f9657443a61af7e2d22b1cc982958d9a9da59e6049",
+        "title": "Governor Kehoe and Missouri Department of Natural Resources lay out priorities for next year",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-missouri-department-natural-resources-lay-out-priorities-next-year",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-missouri-department-natural-resources-lay-out-priorities-next-year",
+        "publishedAt": "2026-11-19T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "A state natural-resources conference outlined energy, agriculture, minerals and water-infrastructure priorities.",
+        "keyPoints": [
+          "Officials discussed the newly released State Energy Plan and nuclear-energy recommendations.",
+          "The release describes policy priorities and collaboration rather than announcing approval of every proposed action."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-energy-affordability"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "190fe7b826f79995aaab89a7570a2e681aa22a1791258c08a7c35f8d95fe095e",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-missouri-department-natural-resources-lay-out-priorities-next-year",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ef9b149e3474ad5d0a346be31f6bdbe4ad9e3e36439d1bf97bd22e39c76dd648",
+        "title": "Department of Natural Resources awards $4.6 million in assistance to Springfield",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-46-million-assistance-springfield",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-46-million-assistance-springfield",
+        "publishedAt": "2026-11-16T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Springfield received a $4.6 million grant for wastewater upgrades that address landfill leachate and PFAS.",
+        "keyPoints": [
+          "The proposed pretreatment process separates PFAS before additional wastewater treatment.",
+          "The city anticipated completion in August 2027."
+        ],
+        "jurisdictions": [
+          "Springfield",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2c88d2ec282196d3886eadfda699d3e9c77e5e64d13212b4c4ec1dadd1de8b7a",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-46-million-assistance-springfield",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "3978c1b75b985adf953d2a94ef8d2bf4d9d93eba127565207663f4b3b52062ac",
+        "title": "Department of Natural Resources awards $50,000 grant to Laurie",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-50000-grant-laurie",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-50000-grant-laurie",
+        "publishedAt": "2026-11-13T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Laurie received $50,000 to evaluate connecting two nearby wastewater facilities to its municipal system.",
+        "keyPoints": [
+          "The study concerns Haley’s Way and Bass Point Resort Condominiums.",
+          "Eligible planning costs are covered, with the plan expected by August 2028."
+        ],
+        "jurisdictions": [
+          "Laurie",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "3c5fa4fd35e711392fbcdc0373d3c75215b4f69671ec0032fbb6b4c6a0d7bd81",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-50000-grant-laurie",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "363331e91df539d110001ea14e2115499ae00a69d1722be24e188620028534f1",
+        "title": "Department of Natural Resources awards $4.1 million in assistance to New London",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-41-million-assistance-new-london",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-41-million-assistance-new-london",
+        "publishedAt": "2026-11-10T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "New London received $4.1 million in financing for drinking-water distribution improvements.",
+        "keyPoints": [
+          "The package combines a $2.5 million grant with a $1.6 million loan.",
+          "The city anticipated finishing the project by May 2027."
+        ],
+        "jurisdictions": [
+          "New London",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4d7b402cb6c1d21a53fc0dc9fde2ce23ddf07a621666dd3c765674adc9d5ab51",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-41-million-assistance-new-london",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "7801f67ed2f16eefa99dcdcf2f7e7ae81fe3c5d5319d0634a79d82e7387215ed",
+        "title": "Ed Clark Museum of Missouri Geology reopens in Rolla",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/ed-clark-museum-missouri-geology-reopens-rolla",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/ed-clark-museum-missouri-geology-reopens-rolla",
+        "publishedAt": "2026-11-10T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Rolla’s Ed Clark Museum of Missouri Geology reopened following renovations and exhibit updates.",
+        "keyPoints": [
+          "The state-operated museum offers free admission.",
+          "The release lists weekday hours and a new exhibit about Missouri’s hydrologic information work."
+        ],
+        "jurisdictions": [
+          "Rolla",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "a439f85c54ba9cddeb6ea26c22e08c3a4dfe4e9e04665fc1bba43c00fcc241a5",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/ed-clark-museum-missouri-geology-reopens-rolla",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "899defee181e127eedbd900f7b981b08e5ed359830b219862f4d2177818a8434",
+        "title": "Department of Natural Resources awards $3.39 million in financial assistance to Freeburg for wastewater system improvements",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-339-million-financial-assistance-freeburg-wastewater-system-improvements",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-339-million-financial-assistance-freeburg-wastewater-system-improvements",
+        "publishedAt": "2026-11-09T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Freeburg received state financing for wastewater-treatment upgrades intended to improve reliability and compliance.",
+        "keyPoints": [
+          "The project also addresses bonds used for design costs.",
+          "The village anticipated completion by December 2027; the release’s headline total and component amounts differ slightly."
+        ],
+        "jurisdictions": [
+          "Freeburg",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "75772bbb8f72fa159df93ba2e8933c81b5a3abca1c7ee0b6bf988104c8f1757b",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-339-million-financial-assistance-freeburg-wastewater-system-improvements",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "9562da718df0ce1fd19c0bbdd7dc59cce552eef12f7079eea182766206b9cb31",
+        "title": "Department of Natural Resources awards $136,000 to Lancaster",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-136000-lancaster",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-136000-lancaster",
+        "publishedAt": "2026-11-06T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Lancaster received an interest-free $136,000 loan for early wastewater-project planning and design.",
+        "keyPoints": [
+          "The loan covers initial engineering and administrative work.",
+          "A larger construction project was estimated at $2 million, with construction anticipated in late 2027."
+        ],
+        "jurisdictions": [
+          "Lancaster",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2196ae1eebbcd9bab67fa3359f2c471458000f7c4177dd4aab30c37cae545e17",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-136000-lancaster",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "14ddb666d45493f04a69825361a9fa580c18f7d7f2ed3dcbea10d713ada9d133",
+        "title": "Governor Kehoe proclaims Nov. 1-7 as Water and Wastewater Professionals Week in Missouri",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-proclaims-nov-1-7-water-wastewater-professionals-week-missouri",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-proclaims-nov-1-7-water-wastewater-professionals-week-missouri",
+        "publishedAt": "2026-10-30T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri designated November 1–7, 2026, as a week recognizing water and wastewater professionals.",
+        "keyPoints": [
+          "The proclamation highlights their role in public health and water quality.",
+          "The announcement directs readers to state information about operator certification."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "da1ce10072453abf6a613dd2dbd0928697cd19af569ff7e02aa71988ac935c78",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/governor-kehoe-proclaims-nov-1-7-water-wastewater-professionals-week-missouri",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "7dae3dcf57990ccadce7032be7e1388e6651ec5667afbb77ddd513319186b7bf",
+        "title": "Department of Natural Resources awards $2.28 million in assistance to Howard County Public Water Supply District No. 2",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-228-million-assistance-howard-county-public-water-supply-district-no-2",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-228-million-assistance-howard-county-public-water-supply-district-no-2",
+        "publishedAt": "2026-10-30T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Howard County Public Water Supply District No. 2 received $2.28 million for drinking-water infrastructure.",
+        "keyPoints": [
+          "The project covers supply, storage and distribution improvements.",
+          "The package includes grant and loan funding, with some loan principal forgiveness and completion anticipated in May 2027."
+        ],
+        "jurisdictions": [
+          "Howard County",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "6256128df2595519f59039b22b7a928f41dfd31a095f79be552efc5a67729f60",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-228-million-assistance-howard-county-public-water-supply-district-no-2",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ed8d4fcd511b3cfda68bee9538791f2dd417ca2592443cd19c8f19e0e6c69515",
+        "title": "Department of Natural Resources awards $2 million in assistance to Moniteau County’s Public Water Supply District No. 1",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-2-million-assistance-moniteau-countys-public-water-supply-district-no-1",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-2-million-assistance-moniteau-countys-public-water-supply-district-no-1",
+        "publishedAt": "2026-10-28T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Moniteau County’s Public Water Supply District No. 1 received $2 million in state drinking-water financing.",
+        "keyPoints": [
+          "The district estimated a $3.1 million overall project and January 2028 completion.",
+          "Other announced funding includes county ARPA and federal assistance."
+        ],
+        "jurisdictions": [
+          "Moniteau County",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d440bad3f2f440266c642ef934487a55930c2f285c402014ee58eb1395067171",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-2-million-assistance-moniteau-countys-public-water-supply-district-no-1",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "a7addc52b4e0f3630376fa53db67902a66640ded882cc915d49d9d83bbfe93fe",
+        "title": "Department of Natural Resources awards $223,000 to Camden County Public Water Supply District No. 5",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-223000-camden-county-public-water-supply-district-no-5",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-223000-camden-county-public-water-supply-district-no-5",
+        "publishedAt": "2026-10-27T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Camden County Public Water Supply District No. 5 received a $223,000 interest-free planning loan.",
+        "keyPoints": [
+          "The loan supports early design and administrative costs for drinking-water improvements.",
+          "The larger project was estimated at $3 million, with construction expected in 2028."
+        ],
+        "jurisdictions": [
+          "Camden County",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "a0df4b0e8ca56914254e7ee9aa336f64e8e7900c072be883bdd383a772fe596b",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-223000-camden-county-public-water-supply-district-no-5",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "e79a50acf6169360938416bb7dade543b9e307f04f87a881860e1f5a0ef4f745",
+        "title": "Department of Natural Resources awards $635,272 to Atlanta",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-635272-atlanta",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-635272-atlanta",
+        "publishedAt": "2026-10-27T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Atlanta, Missouri, received $635,272 for drinking-water supply, storage and distribution upgrades.",
+        "keyPoints": [
+          "State assistance combines a grant and a low-interest loan.",
+          "The city anticipated April 2027 completion and also received a separate community-development grant."
+        ],
+        "jurisdictions": [
+          "Atlanta",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "50e8c3c051f01d8edfab2b3df9c0c18c7589addac7faf57265fa471e76a06e40",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-635272-atlanta",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "e75e3ea24876830b002c57e9aa59965244aaa2933807bfd1f14445612fed2c6c",
+        "title": "Department of Natural Resources awards $25,000 grant to Farber",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-25000-grant-farber",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-25000-grant-farber",
+        "publishedAt": "2026-10-26T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Farber received a $25,000 grant to assess its drinking-water system and identify needed improvements.",
+        "keyPoints": [
+          "The award supports an engineering report.",
+          "The assessment is intended to guide reliable service and continued compliance with water-quality standards."
+        ],
+        "jurisdictions": [
+          "Farber",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "7c38b857a56286f42ebbc506bbba595375a56edea63ec20f540d70ed3952690f",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-25000-grant-farber",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "82d09a6b0fc59a1b7f7e7a0859c6219eb6019ad212f9bf422b09d4ae3dc60539",
+        "title": "Department of Natural Resources now accepting Well Plugging Grant applications",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-well-plugging-grant-applications",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-well-plugging-grant-applications",
+        "publishedAt": "2026-10-26T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri opened a grant round to help eligible public water systems properly close abandoned wells.",
+        "keyPoints": [
+          "The announcement offers reimbursements of up to $20,000 per project.",
+          "Applications run through February 28, 2027, with an earlier competitive-priority period."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "65cf66bc187aa9c191681accb08bad054a238ee95e9af5853309419b98ddefcd",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-now-accepting-well-plugging-grant-applications",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "f3afd2199a39a93a5e62d7bddcc4a87bade14e8d6f6b3181be304aeec425c8a9",
+        "title": "Department of Natural Resources to hold public hearing on draft construction permit for the Jefferson City Landfill expansion",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-hold-public-hearing-draft-construction-permit-jefferson-city-landfill-expansion",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-hold-public-hearing-draft-construction-permit-jefferson-city-landfill-expansion",
+        "publishedAt": "2026-10-23T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri scheduled an October hearing on a draft construction permit for expanding the Jefferson City Landfill.",
+        "keyPoints": [
+          "The notice concerns a proposed horizontal expansion near Moreau River Access Road.",
+          "It identifies ways to inspect the draft and provide comments; a draft permit is not final approval."
+        ],
+        "jurisdictions": [
+          "Jefferson City",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-waste-reduction-and-composting"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-10-28T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "702204e6c0bafce28324b1ab14dcd12348ff289c0269ae81d4d0a1f4f71e0280",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-hold-public-hearing-draft-construction-permit-jefferson-city-landfill-expansion",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "1aeb4087b4c71172f7dd9ac7d443588ad695e3fe5a30ccc0aaefe7b032c980db",
+        "title": "Missouri Department of Natural Resources to release new edition of “Geologic Wonders and Curiosities of Missouri”",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-release-new-edition-geologic-wonders-curiosities-missouri",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-release-new-edition-geologic-wonders-curiosities-missouri",
+        "publishedAt": "2026-10-22T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The Missouri Geological Survey announced an expanded edition of its guide to the state’s geological destinations.",
+        "keyPoints": [
+          "The book adds sites, photographs and chapters on topics including caves, springs and minerals.",
+          "The publication is a public educational resource rather than a regulatory decision."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f53ca78333ca374c2f67e8d7e4425f611144e701617a9c47a70a37bb0bbf85fa",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-release-new-edition-geologic-wonders-curiosities-missouri",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "c958615405838e9b96cd6f3fa4cfd630d31a991f2e28b286188517d42e8981bf",
+        "title": "Department of Natural Resources awards $9.1 million in assistance to Metropolitan St. Louis Sewer District",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-91-million-assistance-metropolitan-st-louis-sewer-district",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-91-million-assistance-metropolitan-st-louis-sewer-district",
+        "publishedAt": "2026-10-21T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The Metropolitan St. Louis Sewer District received $9.1 million for collection-system rehabilitation.",
+        "keyPoints": [
+          "The work targets excess inflow and infiltration associated with sewer overflows.",
+          "The package combines loan and grant funding, with completion anticipated in July 2029."
+        ],
+        "jurisdictions": [
+          "St. Louis",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f0e9769e768afbae5c2a1529b1b9b0ce97f3d59839318a5e4f055840f63a6132",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-91-million-assistance-metropolitan-st-louis-sewer-district",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "66ae4a47871d8957afddee6fa23462025eb481192f68b342a9d74b1ce477d5c9",
+        "title": "Department of Natural Resources awards $4.38 million in assistance to Benton",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-438-million-assistance-benton",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-438-million-assistance-benton",
+        "publishedAt": "2026-10-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Benton received $4.38 million for wastewater collection and treatment improvements.",
+        "keyPoints": [
+          "Collection work aims to reduce unwanted groundwater entering the sewer system.",
+          "The city anticipated March 2027 completion; financing includes a loan and grant."
+        ],
+        "jurisdictions": [
+          "Benton",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "b66cd77be9415aca135fbe67e0b0b8521c9a3b1a552083bb596d4467cf31807d",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-438-million-assistance-benton",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "c74937795a9e69120d31a35b65e977758228aaec1901366da876b7f4120d7036",
+        "title": "Department of Natural Resources awards $5.8 million in assistance to Fulton",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-58-million-assistance-fulton",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-58-million-assistance-fulton",
+        "publishedAt": "2026-10-14T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Fulton received $5.8 million for wastewater-treatment upgrades designed to improve nutrient removal.",
+        "keyPoints": [
+          "The announced state package includes a $4.3 million loan and $1.5 million grant.",
+          "The city planned additional local funding and anticipated September 2027 completion."
+        ],
+        "jurisdictions": [
+          "Fulton",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "84624486aae7e9bc9d470909cdacfe97e736b828065e0b53f6cd7143be30c414",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-58-million-assistance-fulton",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "0c8b0ba548dbb33a36a94395e7be5da442458efc19cf365b70d759b7c0b022de",
+        "title": "Department of Natural Resources awards $6.77 million in assistance to Springfield",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-677-million-assistance-springfield",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-677-million-assistance-springfield",
+        "publishedAt": "2026-10-14T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Springfield received $6.77 million for wastewater collection-system improvements.",
+        "keyPoints": [
+          "The project aims to handle peak flows and reduce sewer overflows.",
+          "The city anticipated May 2028 completion; this is separate from its landfill-leachate treatment award."
+        ],
+        "jurisdictions": [
+          "Springfield",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f18be3b12d902a5d50f349999364fd0d1a99ade8226d2149419b5505cd3a8240",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-677-million-assistance-springfield",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "9e981bb401490d26aa87a77af2b0473d45e8c8b4b813f1d5c80856478ffdcc6c",
+        "title": "MoDNR announces winners of 2026 Photo Contest",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/modnr-announces-winners-2026-photo-contest",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/modnr-announces-winners-2026-photo-contest",
+        "publishedAt": "2026-10-13T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri announced winners of its annual natural-resources photography contest.",
+        "keyPoints": [
+          "Nearly 400 submissions covered natural resources, outdoor recreation and notable places.",
+          "The release announced April 1, 2027, as the opening date for the next contest."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "c712dfa3c3711a58888eed7f9deb7b2bc0c5f917b244ede14cb995f3aa144b15",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/modnr-announces-winners-2026-photo-contest",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "7139e95d18bc2cf231cbe60f9b690fdee1d802c123e0c2f93085b8903b94b492",
+        "title": "Department of Natural Resources awards $37,500 grant to Laurie",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-37500-grant-laurie",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-37500-grant-laurie",
+        "publishedAt": "2026-10-05T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Laurie received $37,500 to evaluate its drinking-water system.",
+        "keyPoints": [
+          "The engineering-report grant supports identifying improvements for reliable service.",
+          "This assessment award is separate from the city’s wastewater regionalization study."
+        ],
+        "jurisdictions": [
+          "Laurie",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d1234230569205610a223bd16a4cc40fb6d1868345f11eb48b5dbdf669df5c40",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-37500-grant-laurie",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "7a1c07c5e90a37a4f0b9a2b33addf155ea7417ab0647a80a552267fd2a47133b",
+        "title": "St. Francois State Park campground reopens after renovations",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/st-francois-state-park-campground-reopens-after-renovations",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/st-francois-state-park-campground-reopens-after-renovations",
+        "publishedAt": "2026-10-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Francois State Park announced a renovated campground and an October public meeting.",
+        "keyPoints": [
+          "The new campground includes 20 electric sites and 43 full-service sites.",
+          "The improvements are part of the state parks revenue-bond program."
+        ],
+        "jurisdictions": [
+          "Bonne Terre",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "442a4526b3927881a841a2614e7675eb28468ec9bf3db30f414c07d7eefb420a",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/st-francois-state-park-campground-reopens-after-renovations",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "b870cd95ba56a4a77a95b2f1eca00cd716b6c899d875f2e7da1d4a868b355a9a",
+        "title": "Missouri Advanced Nuclear Energy Task Force meets to discuss new State Energy Plan",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/missouri-advanced-nuclear-energy-task-force-meets-discuss-new-state-energy-plan",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/missouri-advanced-nuclear-energy-task-force-meets-discuss-new-state-energy-plan",
+        "publishedAt": "2026-10-01T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri released a State Energy Plan following a briefing for its Advanced Nuclear Energy Task Force.",
+        "keyPoints": [
+          "The plan recommends steps for nuclear development, financing and energy policy.",
+          "Recommendations described in the release should not be read as already enacted laws."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-energy-affordability"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "eb255d7531b3aac5cb7a2717e29118cf269fb5f32884c2c4a47734dfc186a575",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/missouri-advanced-nuclear-energy-task-force-meets-discuss-new-state-energy-plan",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ddac9e3a39c0769b0e1702618f05ee6953e7492a4c9d74b5a3b65d96bea79120",
+        "title": "Department of Natural Resources receives construction permit application for proposed Doty Transfer Station in Lawrence County",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-construction-permit-application-proposed-doty-transfer-station-lawrence-county",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-construction-permit-application-proposed-doty-transfer-station-lawrence-county",
+        "publishedAt": "2026-10-01T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri received an application for a proposed solid-waste transfer station near Aurora in Lawrence County.",
+        "keyPoints": [
+          "The notice identifies a proposed site at 21001 Lawrence 2210.",
+          "The announcement explains environmental review and a public-awareness request opportunity; operation requires a separate permit."
+        ],
+        "jurisdictions": [
+          "Lawrence County",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-waste-reduction-and-composting"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "ec11efb635109c7eb1b5aa9a51d15bb4ced8663a34f4268f5e06a40c6382d456",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-construction-permit-application-proposed-doty-transfer-station-lawrence-county",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "6db9ee0e08047036d11502716553379db2d42c1da5a5f9fcb4114e22a31f69e7",
+        "title": "Department of Natural Resources awards $2.89 million grant to Belton",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-289-million-grant-belton",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-289-million-grant-belton",
+        "publishedAt": "2026-09-28T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Belton received $2.89 million to connect Olson Acres wastewater to the city’s treatment system.",
+        "keyPoints": [
+          "The regionalization grant covers eligible construction costs.",
+          "The project was expected to finish by May 2027."
+        ],
+        "jurisdictions": [
+          "Belton",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "21c1c26eb2ab3483840d1ea2458978a4c3065bf08ec752901d4287869b72f600",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-289-million-grant-belton",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "2c951867f2ea0526889ef7275f79bdbe3864ffa0e0edcd45236758ad6315e866",
+        "title": "Department of Natural Resources awards $5.5 million loan to Sedalia",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-55-million-loan-sedalia",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-55-million-loan-sedalia",
+        "publishedAt": "2026-09-23T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Sedalia received a $5.5 million planning-and-design loan for wastewater improvements.",
+        "keyPoints": [
+          "The interest-free loan supports early engineering and administrative work.",
+          "The city estimated the larger construction project at $55.98 million, with work expected to start in 2027."
+        ],
+        "jurisdictions": [
+          "Sedalia",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "5b8bf8b04bd0868526f7f54f977be23279e097ecb8e9bfc99bd8c1a7487a84c7",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-55-million-loan-sedalia",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "cabf0917938e02b964ed686f5a8603f856495d1118a7f2920245d459fc1761fb",
+        "title": "Department of Natural Resources awards $10 million in assistance to Jefferson City",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-10-million-assistance-jefferson-city",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-10-million-assistance-jefferson-city",
+        "publishedAt": "2026-09-23T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Jefferson City received a $10 million loan for wastewater collection-system improvements.",
+        "keyPoints": [
+          "The project aims to increase peak-flow capacity and reduce sanitary sewer overflows.",
+          "The city anticipated August 2027 completion."
+        ],
+        "jurisdictions": [
+          "Jefferson City",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d9b0b5270d0d6585af0ff9edd7a750c2311783b2ac330a4499972d8ec01bc892",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-10-million-assistance-jefferson-city",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "f7a6ddc31dab06175110d4a1678fb5a5c570d616853d8c65e347d3c3158b1719",
+        "title": "Department of Natural Resources awards $2.86 million in assistance to Bunceton",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-286-million-assistance-bunceton",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-286-million-assistance-bunceton",
+        "publishedAt": "2026-09-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Bunceton received $2.86 million for a wastewater-system overhaul and related financing.",
+        "keyPoints": [
+          "The release identifies reducing untreated discharges to the Stephens Branch of Petite Saline Creek as a goal.",
+          "The city anticipated November 2027 completion and also secured separate community-development funding."
+        ],
+        "jurisdictions": [
+          "Bunceton",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "bc6ddea12698995e9f69abda02635e0570f6cfb667de4b32bcba72c626a79c92",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-286-million-assistance-bunceton",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "346dd5de6adfe1e9f464390a8060cd2ad5be24e1ef00086a9385cdb7e85a3650",
+        "title": "Department of Natural Resources awards $16,000 grant to Farber",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-16000-grant-farber-0",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-16000-grant-farber-0",
+        "publishedAt": "2026-09-14T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Farber received a $16,000 grant to study wastewater-system improvements.",
+        "keyPoints": [
+          "The engineering report will identify changes needed for reliable service and permit compliance.",
+          "This wastewater assessment is distinct from the city’s drinking-water engineering grant."
+        ],
+        "jurisdictions": [
+          "Farber",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4356ccd66fd4dbc12dd9eda197520143e72c71eecc01a188fc6c10966644ffc1",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-awards-16000-grant-farber-0",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "6ada533639c41e8b4321741e134717d871c40cae37116f3cf505fbeabb0abac2",
+        "title": "Drought alert expires Sept. 1",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/drought-alert-expires-sept-1",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/drought-alert-expires-sept-1",
+        "publishedAt": "2026-09-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri allowed its drought alert to expire September 1 after a committee recommendation based on improving conditions.",
+        "keyPoints": [
+          "State agencies said monitoring would continue.",
+          "The dated announcement describes conditions at that time and is not a current drought-status report."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "6ab3dd99c7777de9c3017775de9a2992b5375512bf31a0e82489a5a8ab37dd95",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/drought-alert-expires-sept-1",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "7a36f207b449b182e94457bf137dc8f0a1be2cde9707c7ce0d56062405d91bed",
+        "title": "Mastodon State Historic Site celebrates 50 years",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/mastodon-state-historic-site-celebrates-50-years",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/mastodon-state-historic-site-celebrates-50-years",
+        "publishedAt": "2026-09-01T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Mastodon State Historic Site announced a public celebration of its 50th anniversary.",
+        "keyPoints": [
+          "The September 5 program offered free museum entry, music and interpretive activities.",
+          "The site preserves the Kimmswick Bone Bed and offers public archaeology and paleontology education."
+        ],
+        "jurisdictions": [
+          "Imperial",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-09-05T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "05a9049629c41b1d8e9f024ffcf11862c97d792b94877d963be15883c66468b8",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/mastodon-state-historic-site-celebrates-50-years",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ac6218853c26cd5d0ea2309c6279cbe79b0e5bb3b5b76ffb6b0476207b5debc7",
+        "title": "MoDNR, Office of Administration auction decommissioned environmental emergency response vehicles to local agencies",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/modnr-office-administration-auction-decommissioned-environmental-emergency-response-vehicles-local-agencies",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/modnr-office-administration-auction-decommissioned-environmental-emergency-response-vehicles-local-agencies",
+        "publishedAt": "2026-08-28T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri auctioned retired environmental-response trucks with outreach to local public-safety agencies.",
+        "keyPoints": [
+          "Five vehicles sold for a combined $137,000 at the August auction.",
+          "The release describes reuse of public equipment by local agencies rather than a current vehicle-sale listing."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-drinking-water-quality"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4fdc73c478ebf0475d18676044196d44a07d21439ef050eb6b0a7553f7acd9ce",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/modnr-office-administration-auction-decommissioned-environmental-emergency-response-vehicles-local-agencies",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "94087af42f74434aa11cedeede0064c561fbeb3fa82d933f5c4f45196ff98e5e",
+        "title": "Lake of the Ozarks State Park will host conceptual development plan meeting Sept. 28",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/lake-ozarks-state-park-will-host-conceptual-development-plan-meeting-sept-28",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/lake-ozarks-state-park-will-host-conceptual-development-plan-meeting-sept-28",
+        "publishedAt": "2026-08-25T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri invited public input on Lake of the Ozarks State Park’s long-range development plan.",
+        "keyPoints": [
+          "A September 28 meeting was scheduled at Public Beach #1.",
+          "The notice also announced a 30-day comment period and an online survey."
+        ],
+        "jurisdictions": [
+          "Brumley",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-09-28T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "efbe84dd187cf2d7cd6f9823167c8f0a6dd79f4b8e1e6428e3a18513a870fa21",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/lake-ozarks-state-park-will-host-conceptual-development-plan-meeting-sept-28",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "73fd5d98dcba05557032a6de96ab02a46e41a2754c64520e944c48c98d14634a",
+        "title": "Missouri Department of Natural Resources opens 2026-2027 Bus Grant Program",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-opens-2026-2027-bus-grant-program",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-opens-2026-2027-bus-grant-program",
+        "publishedAt": "2026-08-25T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri opened its 2026–27 bus-grant round to help schools and youth nonprofits visit state parks and historic sites.",
+        "keyPoints": [
+          "The program supports field-trip transportation for eligible Missouri organizations.",
+          "The release lists May 14, 2027, as the application deadline and first-come, first-served awards."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment",
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-school-transportation-access"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "a9023e5e3460d4c1d47845d614cdb524a27cd4877486602cba07f07f6d4ba174",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/missouri-department-natural-resources-opens-2026-2027-bus-grant-program",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ec986f9d48832bd49b83444c05ceed01d6dee4367a0b1bdfa234b64cf9f872b3",
+        "title": "Department of Natural Resources receives permit application for proposed trash transfer facility in St. Louis",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-permit-application-proposed-trash-transfer-facility-st-louis",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-permit-application-proposed-trash-transfer-facility-st-louis",
+        "publishedAt": "2026-08-24T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri received St. Louis’s application for a trash-transfer facility on Gasconade Avenue.",
+        "keyPoints": [
+          "The notice describes construction review and a public-awareness session request process.",
+          "Receiving an application does not authorize the facility to accept waste."
+        ],
+        "jurisdictions": [
+          "St. Louis",
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-waste-reduction-and-composting"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "751f55d339b45a60d7ead9bcdc1428ea9e5ad22c52d935164b2809f277e26f1a",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/department-natural-resources-receives-permit-application-proposed-trash-transfer-facility-st-louis",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "cc497b82350a1a48f5bdb29d044b0171ac260fe5b37bd83c0e824e8d0d54488e",
+        "title": "2027 Land and Water Conservation Fund grant round is now open",
+        "sourceName": "Missouri Department of Natural Resources",
+        "sourceUrl": "https://dnr.mo.gov/communications/news/2027-land-water-conservation-fund-grant-round-now-open",
+        "canonicalUrl": "https://dnr.mo.gov/communications/news/2027-land-water-conservation-fund-grant-round-now-open",
+        "publishedAt": "2026-08-21T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri opened the 2027 Land and Water Conservation Fund grant round for outdoor recreation projects.",
+        "keyPoints": [
+          "Cities, counties and public-school districts were eligible to apply.",
+          "The announced November 13, 2026, deadline has passed; readers should check the program for later rounds."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-public-land-management"
+        ],
+        "governingBody": "Missouri Department of Natural Resources",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "3ee95b035c5174e3418e4ec82d95e7d01ebe64355190f20137966b74d7ad8ac7",
+        "status": 200,
+        "finalUrl": "https://dnr.mo.gov/communications/news/2027-land-water-conservation-fund-grant-round-now-open",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "1fd607b15152cd0e700a0201292f9e2f67483009e580fc63eae4fe69744be309",
+        "title": "Missouri State Board Advances National Search for Commissioner of Education",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/state-board-education/advances-national-search-commissioner-education",
+        "canonicalUrl": "https://dese.mo.gov/state-board-education/advances-national-search-commissioner-education",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri’s State Board of Education approved an agreement advancing the national commissioner search.",
+        "keyPoints": [
+          "The process includes stakeholder input and an advisory group to help shape the job description.",
+          "The announcement anticipated recruitment in February 2027 and selection in May."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2bc0ff4599572dadabbed1e9079ff69b32c771e3ef29f5e1fc29341d0635869d",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/state-board-education/advances-national-search-commissioner-education",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "86ea2655a32f27715e3893464e8e739bc090d9924b69c383afd0ac718e095894",
+        "title": "2028 Missouri Teacher of the Year Nominations Now Open",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/educator-quality/educator-development/teacher-year-program/2028-missouri-teacher-year-nominations-now-open",
+        "canonicalUrl": "https://dese.mo.gov/educator-quality/educator-development/teacher-year-program/2028-missouri-teacher-year-nominations-now-open",
+        "publishedAt": "2026-12-01T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri opened nominations for its 2028 Regional Teacher of the Year program.",
+        "keyPoints": [
+          "Anyone may nominate a teacher, including anonymously.",
+          "The release lists April 14, 2027, as the deadline; regional selection is the first step toward the statewide award."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "1b791f6bdc73f8b3b7a908c2aa8f66f30231b6618e9e5d81c895615f36f15dc0",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/educator-quality/educator-development/teacher-year-program/2028-missouri-teacher-year-nominations-now-open",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "451291bf00f67e38ac110606dc9013507ae05c9963976b2344261a0afe358ebb",
+        "title": "Missouri State Board of Education Names Cindy O'Laughlin Interim Commissioner as National Search for Permanent Leader Moves Forward",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/missouri-state-board-education-names-cindy-olaughlin-interim-commissioner-national-search-permanent",
+        "canonicalUrl": "https://dese.mo.gov/missouri-state-board-education-names-cindy-olaughlin-interim-commissioner-national-search-permanent",
+        "publishedAt": "2026-11-20T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The State Board appointed Cindy O’Laughlin interim education commissioner effective December 1, 2026.",
+        "keyPoints": [
+          "The announcement says she would serve only on an interim basis.",
+          "The national search for a permanent commissioner was proceeding separately."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "121d89324f7c20a2d86f5b771ed039c3ace5e6b60d9f8d76ecfae01e93aa5428",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/missouri-state-board-education-names-cindy-olaughlin-interim-commissioner-national-search-permanent",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "a2d10374194f1ccf6814441a99a594fd4bfc79b746ceabaaeb79fb6442bc19f7",
+        "title": "State Board of Education Selects Lisa Sireno as Interim Commissioner of Education",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/state-board-education-selects-lisa-sireno-interim-commissioner-education",
+        "canonicalUrl": "https://dese.mo.gov/state-board-education-selects-lisa-sireno-interim-commissioner-education",
+        "publishedAt": "2026-10-21T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The State Board appointed Lisa Sireno interim education commissioner after Stacey Preis’s October resignation.",
+        "keyPoints": [
+          "The appointment took effect October 21, 2026.",
+          "This is an earlier leadership announcement; a later November release announced a subsequent interim appointment."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f9ce803761c0c482ef380c18fc247ec434f22d752a55d14b0a06e7e1085b7bfb",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/state-board-education-selects-lisa-sireno-interim-commissioner-education",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "286ccf1e15c8cc1c5f0387c1498cfb21a671f06672de3c10874054c5c6914653",
+        "title": "Commissioner of Education Search Moves Forward",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/commissioner-education-search-moves-forward",
+        "canonicalUrl": "https://dese.mo.gov/commissioner-education-search-moves-forward",
+        "publishedAt": "2026-10-20T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri’s State Board selected The K12 Search Group to support its commissioner search.",
+        "keyPoints": [
+          "The firm would assist with recruitment, a position profile and applicant review.",
+          "The board retained responsibility for selecting the commissioner."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "efb20f2a4629697f7537336ceed84176d166d9816635d8a4b5d1799a6e49fe43",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/commissioner-education-search-moves-forward",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "b879b49de22f89652ba03edaae0702f18358ee8d5314558bb4af7e5d643f79f0",
+        "title": "Sarah Steffens of Fort Osage Named 2027 Missouri Teacher of the Year",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/2027-Teacher-of-the-Year",
+        "canonicalUrl": "https://dese.mo.gov/2027-Teacher-of-the-Year",
+        "publishedAt": "2026-09-16T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE named Fort Osage reading interventionist Sarah Steffens its 2027 Teacher of the Year.",
+        "keyPoints": [
+          "The selection followed regional, semifinalist and finalist rounds.",
+          "The award includes representing Missouri in the national Teacher of the Year competition."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "e49ae87ebadb897a72a7a0e738e73a18905af46cdba2e1b40ec1a78d6b35ebdd",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/2027-Teacher-of-the-Year",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "28626caeb6e928919462f9613e496d5516523a9fbd865c2dcee71b6f1c5e80b9",
+        "title": "September Meeting Recap: State Board of Education",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/september-meeting-recap-state-board-education",
+        "canonicalUrl": "https://dese.mo.gov/september-meeting-recap-state-board-education",
+        "publishedAt": "2026-09-16T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The State Board’s September meeting addressed school grading, the education budget and St. Louis Public Schools.",
+        "keyPoints": [
+          "The recap describes approval of an A–F grading framework and discussion of implementation concerns.",
+          "School leaders raised issues about timing, validation and how the grades should be interpreted."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2920a381dbf4f1637ca08057163864df5373b0cc9fbcffa4aae4aefb1fe86e60",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/september-meeting-recap-state-board-education",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "df93bdcf1760b55a01416fc31b1c7de65ce569a59a46510de94ab3f7e1058f32",
+        "title": "Missouri Education Agencies Partner with Google to Provide Free AI Training",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/google-free-ai-training",
+        "canonicalUrl": "https://dese.mo.gov/google-free-ai-training",
+        "publishedAt": "2026-09-08T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri education agencies announced a partnership with Google offering free career and AI training.",
+        "keyPoints": [
+          "The announcement describes online certificates and courses for educators, students and job seekers.",
+          "Readers should use the official program links to check registration and availability."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Technology and AI"
+        ],
+        "relatedIssueIds": [
+          "technology-and-ai-ai-use-in-classrooms"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "7e394e4902b6a2a1a52cb54ad07631df4f9d6c6b3b0f574253b2e81d250ea24b",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/google-free-ai-training",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "29e1eceb34ec48310247dd1210eec3a3cbb25725582d34441ecf259189e4d009",
+        "title": "Missouri Announces 2027 Teacher of the Year Finalists",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/2027-toy-finalists",
+        "canonicalUrl": "https://dese.mo.gov/2027-toy-finalists",
+        "publishedAt": "2026-08-31T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE announced seven finalists for its 2027 Teacher of the Year award.",
+        "keyPoints": [
+          "The educators represented different regions, grade levels and subject areas.",
+          "This August shortlist preceded the September announcement of the statewide winner."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f78f50b602750a119d2aba1e504e45022f3e866b40fabb7264b3009613e58b13",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/2027-toy-finalists",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "44a35b437b9dd6d8cfe35611eef088fafa097a43a56cae8f6bec250d703f9b7a",
+        "title": "Missouri State Board of Education August Meeting Recap",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/missouri-state-board-education-august-meeting-recap",
+        "canonicalUrl": "https://dese.mo.gov/missouri-state-board-education-august-meeting-recap",
+        "publishedAt": "2026-08-20T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The August State Board meeting covered assessment results, budgeting, early childhood, school safety and the proposed grading framework.",
+        "keyPoints": [
+          "Two new board members were welcomed.",
+          "The recap provides a dated overview of several education-policy discussions."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "daba37d3a9191708ae80860f307fac7c29b8358761d546d9a68c802ead9f960d",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/missouri-state-board-education-august-meeting-recap",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "af1103c6609809ad5d1f85625f0decd6c712a3e87e3282b314a35291e94f9f9c",
+        "title": "Missouri MAP Scores Reflect Steady Progress",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/missouri-map-scores-reflect-steady-progress",
+        "canonicalUrl": "https://dese.mo.gov/missouri-map-scores-reflect-steady-progress",
+        "publishedAt": "2026-08-18T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE reported modest improvement in preliminary 2025–26 statewide assessment results.",
+        "keyPoints": [
+          "The release covers English, mathematics, science and government assessments.",
+          "The figures were preliminary and describe statewide performance rather than an individual school’s results."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d823130f8c08190bcd1c4f2c33bbc117747d5c27e709a23d1e3472463d8f9718",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/missouri-map-scores-reflect-steady-progress",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "f2cd732a3a1e8f9d85853e2cd3bb64184997255db393b3f6d45a99e979e45d42",
+        "title": "DESE Names 16 Semifinalists for 2027 Missouri Teacher of the Year",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/TOYsemifinalists-2027",
+        "canonicalUrl": "https://dese.mo.gov/TOYsemifinalists-2027",
+        "publishedAt": "2026-08-17T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE announced 16 semifinalists for its 2027 Teacher of the Year award.",
+        "keyPoints": [
+          "The selection followed recognition of 35 regional teachers.",
+          "The dated shortlist was an intermediate stage, followed by finalist and winner announcements."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "84bf49b8193a71a934c21bc2dd140c219a962bf1c4159da65fe236d7bc47b75c",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/TOYsemifinalists-2027",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "da7d6af8c4ded81ac83692ba42f1ccbd101b5c2781238b37a5feec9e96a0cb8d",
+        "title": "Two Appointed to State Board — Including First Active Classroom Teacher",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/SBE/July2026NR",
+        "canonicalUrl": "https://dese.mo.gov/SBE/July2026NR",
+        "publishedAt": "2026-07-31T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri appointed Michael McDonald and Vincent Schoemehl Jr. to the State Board of Education.",
+        "keyPoints": [
+          "McDonald became the board’s first active classroom-teacher representative.",
+          "The teacher position is advisory and nonvoting."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "b952bc6917570da6220393062a67a7315b73ae078c4b518f59833e25c958fcb2",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/SBE/July2026NR",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "794c2140527653c3dbb4cc9695ae7b1dbfe861656575edae0dacd1cd03487620",
+        "title": "DESE Honors Pioneers in Education at 65th Annual Cooperative Conference for School Administrators",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/2026pioneersinEd",
+        "canonicalUrl": "https://dese.mo.gov/2026pioneersinEd",
+        "publishedAt": "2026-07-27T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE recognized five Pioneers in Education at its annual administrators’ conference.",
+        "keyPoints": [
+          "The award honors sustained contributions to Missouri public education.",
+          "The release summarizes the honorees’ work in classrooms, administration and community leadership."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "ff812d4190a47560be68c3486b70c558af266a071de24e1016e5f8684faf07ef",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/2026pioneersinEd",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "6bd4fa9ff94ac7cdda6dde600e95a5452de40ab5cf277186910d8e6787401593",
+        "title": "35 Missouri Educators Selected as Regional Teachers of the Year",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/35-missouri-educators-selected-regional-teachers-year",
+        "canonicalUrl": "https://dese.mo.gov/35-missouri-educators-selected-regional-teachers-year",
+        "publishedAt": "2026-07-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE announced 35 regional honorees in the 2027 Teacher of the Year selection process.",
+        "keyPoints": [
+          "The teachers represent varied subjects, grade levels and regions.",
+          "Regional recognition leads into later statewide selection rounds."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-teacher-recruitment-and-retention"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4512b421866b19a2ca7d0465348255b302167f49a3f1543d87d0f3c57cda07e8",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/35-missouri-educators-selected-regional-teachers-year",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "09905c44402488a1d13c4c13a56b371e16aab75e7ef370cb6b4f995235d82f3c",
+        "title": "State Board of Education Commends Westbrooks-Hodge’s Years of Leadership",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/sbe-westbrooks-hodges",
+        "canonicalUrl": "https://dese.mo.gov/sbe-westbrooks-hodges",
+        "publishedAt": "2026-07-14T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The State Board recognized Pamela Westbrooks-Hodge after her board term ended July 1.",
+        "keyPoints": [
+          "The release highlights her work on literacy, special education, strategic planning and school funding.",
+          "This is a dated account of board service and leadership transition."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "021d44d85e789a1e7707dfd2ab860720823b4f2113998b5a01631f5318eeb7b5",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/sbe-westbrooks-hodges",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "9efde1e35293ae1c9008067da6c48a139c86f61c025609d4f0c48898f082f074",
+        "title": "DESE’s Lisa Sireno Named Deputy Commissioner of Learning Services",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/lisa-sireno-named-deputy-commissioner",
+        "canonicalUrl": "https://dese.mo.gov/lisa-sireno-named-deputy-commissioner",
+        "publishedAt": "2026-07-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE announced Lisa Sireno’s appointment as deputy commissioner of learning services.",
+        "keyPoints": [
+          "Her new role was scheduled to begin July 7, 2026.",
+          "The release describes experience in assessment, accountability and school improvement."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "10185436e7700c91904bd2453649bc8637821e2a9741bc76c020adb02db26bc9",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/lisa-sireno-named-deputy-commissioner",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "d5a8b62323f722503ffc742a047bc472936ad0a2ccebfe7999454cee26e6776c",
+        "title": "DESE Submits A-F School Grading Framework to Governor for Approval",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/dese-submits-a-f",
+        "canonicalUrl": "https://dese.mo.gov/dese-submits-a-f",
+        "publishedAt": "2026-06-30T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE submitted a proposed A–F school-grading framework to the governor.",
+        "keyPoints": [
+          "The proposal describes annual grades alongside existing accountability tools.",
+          "This June submission preceded later board action and should be read in that sequence."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "bc22e5454f8ca79a2a391123f4317d8b4d9b3c6fe6da4dc8b56b2909346f5181",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/dese-submits-a-f",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "34c09f69534907bcc490e4f4eaa6073aa361f8205c171489bd7d952dac1c5c08",
+        "title": "June State Board of Education Meeting Recap",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/state-board-education/june-state-board-education-meeting-recap",
+        "canonicalUrl": "https://dese.mo.gov/state-board-education/june-state-board-education-meeting-recap",
+        "publishedAt": "2026-06-24T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The June State Board meeting included officer elections, new members and charter-school renewals.",
+        "keyPoints": [
+          "Brooks Miller was elected president and Jon Otto vice president.",
+          "The recap also outlines the interim commissioner’s priorities."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "aff2dbc1217e61c515d6311302f5b6d553b1cbb904671175ffa088c3f2f593a4",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/state-board-education/june-state-board-education-meeting-recap",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "cac3ffc0b26b84023ac2645d69ba8cd0e7f1f161c6832a7bc6af675eae41a32a",
+        "title": "State Board Names Dr. Stacey Preis as Interim Commissioner of Education",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/state-board-names-dr-stacey-preis-interim-commissioner-education",
+        "canonicalUrl": "https://dese.mo.gov/state-board-names-dr-stacey-preis-interim-commissioner-education",
+        "publishedAt": "2026-06-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The State Board appointed Stacey Preis interim education commissioner beginning June 15, 2026.",
+        "keyPoints": [
+          "The announcement describes priorities including school support, report cards and career pathways.",
+          "Later October and November releases record subsequent leadership changes."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2bda7fc58a3b7b3306ca81b2548b5ea861855c506ee3d79d3f6e9959b409a585",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/state-board-names-dr-stacey-preis-interim-commissioner-education",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "2fd75795e9fb4e71822aa2115200befcc3491263a3887e7f19fcc0b487e90e86",
+        "title": "Governor Kehoe Appoints Two New Members to the State Board of Education",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/governor-kehoe-appoints-two-new-members-state-board-education",
+        "canonicalUrl": "https://dese.mo.gov/governor-kehoe-appoints-two-new-members-state-board-education",
+        "publishedAt": "2026-06-03T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Governor Kehoe appointed Jordan Bradberry and Robbie Myers to the State Board.",
+        "keyPoints": [
+          "The June announcement said the appointments were subject to Missouri Senate confirmation.",
+          "The release identifies the congressional-district seats they would fill."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "7bee8fd0fddd42296d345609cadf2d730c56fd9e44a032f33cc5d8637a9a93ff",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/governor-kehoe-appoints-two-new-members-state-board-education",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "4b7bccafae09db642ea008e6a9765820fcfb967fbd430a3e0270f52c607d26db",
+        "title": "President of State Board of Education Steps Down Following Years of Service",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/president-state-board-education-steps-down-following-years-service",
+        "canonicalUrl": "https://dese.mo.gov/president-state-board-education-steps-down-following-years-service",
+        "publishedAt": "2026-06-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Mary Schrag concluded her service as State Board president and member in June.",
+        "keyPoints": [
+          "The release said Brooks Miller would assume the presidency pending board elections.",
+          "It describes a leadership vacancy rather than a new education policy."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "797ce5d2d87af98b25a32dc831c0f761a323137dcc4eb9ef90deb511aa017110",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/president-state-board-education-steps-down-following-years-service",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "650a73ef4dc3db459a89668f79ed49fc3d861dca2cd542d65637791fcb847bce",
+        "title": "DESE, State Board Visit St. Louis Schools; Board Takes Action",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/dese-state-board-visit-st-louis-schools-board-takes-action",
+        "canonicalUrl": "https://dese.mo.gov/dese-state-board-visit-st-louis-schools-board-takes-action",
+        "publishedAt": "2026-05-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "State education leaders visited Ladue and St. Louis schools before the May board meeting.",
+        "keyPoints": [
+          "The recap discusses school-improvement support, transportation and literacy work.",
+          "It also reports board rulemaking actions and an update from St. Louis Public Schools."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "566b508d256e788b95a62b1bb48793f4645c8a475bf3785113427861a4fba6af",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/dese-state-board-visit-st-louis-schools-board-takes-action",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "57d12abcde831c86270907de442830be74f1aa24ef29c219fc3482d0c6dce320",
+        "title": "Missouri Commissioner of Education Dr. Karla Eslinger to Retire June 1",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/missouri-commissioner-education-dr-karla-eslinger-retire-june-1",
+        "canonicalUrl": "https://dese.mo.gov/missouri-commissioner-education-dr-karla-eslinger-retire-june-1",
+        "publishedAt": "2026-05-12T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "DESE announced Karla Eslinger’s retirement as education commissioner effective June 1, 2026.",
+        "keyPoints": [
+          "The release describes her work on data, communication and strategic planning.",
+          "Later announcements document the succession and permanent-commissioner search."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "e4353aea7490e402a05fce24e78ee168ee8bad8018ff3db718278649982b97e8",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/missouri-commissioner-education-dr-karla-eslinger-retire-june-1",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ca9ec0ee0001958e55c7cc3bb8d9b5ec33506e0592b830b04a80563d8e5bf783",
+        "title": "April State Board of Education Meeting Recap",
+        "sourceName": "Missouri Department of Elementary and Secondary Education",
+        "sourceUrl": "https://dese.mo.gov/april-state-board-education-meeting-recap",
+        "canonicalUrl": "https://dese.mo.gov/april-state-board-education-meeting-recap",
+        "publishedAt": "2026-04-16T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "The April State Board meeting considered a revised strategic plan and approved a charter application.",
+        "keyPoints": [
+          "The plan’s priorities include academic foundations, kindergarten readiness and postsecondary preparation.",
+          "The board approved a five-year charter for Frontier STEM Academy – Elementary in Columbia."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Education",
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-state-and-local-government-responsibilities"
+        ],
+        "governingBody": "Missouri Department of Elementary and Secondary Education",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "de68313cbc27b3431881c40d4a344e29e6b0693c0633d76eb648bfd36db92e03",
+        "status": 200,
+        "finalUrl": "https://dese.mo.gov/april-state-board-education-meeting-recap",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "b76eb711ac744910a91bfedac8bf4cf64023a6582608587539fbfba43b3ed65e",
+        "title": "Holmes Murphy relocates offices to Grand Place in Kansas City, creating nearly 45 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/holmes-murphy-relocates-offices-grand-place-kansas-city-creating-nearly-45-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/holmes-murphy-relocates-offices-grand-place-kansas-city-creating-nearly-45-new-jobs",
+        "publishedAt": "2026-11-18T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Holmes Murphy consolidated its Kansas City offices at Grand Place, according to Missouri’s economic-development agency.",
+        "keyPoints": [
+          "The announcement projects nearly 45 additional jobs over five years.",
+          "Projected hiring is an announced goal, not a verified count of jobs already created."
+        ],
+        "jurisdictions": [
+          "Kansas City",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "9057d4b3c822db58e6245672debff943649cfa7c95307a9643fff2014afe6229",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/holmes-murphy-relocates-offices-grand-place-kansas-city-creating-nearly-45-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "cb0cb748852bff4d13a4ab68bee3fb06f526729137624529b86e0e9e434a200f",
+        "title": "Missouri’s “Come Play” Campaign Drives 153 Million Media Impressions, Fueling Record-Breaking Visitation for FIFA World Cup 26™",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/missouris-come-play-campaign-drives-153-million-media-impressions-fueling-record",
+        "canonicalUrl": "https://ded.mo.gov/press-room/missouris-come-play-campaign-drives-153-million-media-impressions-fueling-record",
+        "publishedAt": "2026-11-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri’s tourism agency reported results from its World Cup visitor campaign.",
+        "keyPoints": [
+          "The release cites Visit KC estimates of about 680,000 visitors and nearly $570 million in direct spending.",
+          "These are agency-reported estimates and campaign results, not independently audited catalogue figures."
+        ],
+        "jurisdictions": [
+          "Kansas City",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "b173e07732e18d7cf31383a7de725e53e6c1a73759de5fd14e57f931eaaf5f27",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/missouris-come-play-campaign-drives-153-million-media-impressions-fueling-record",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "283817525d1bca4187dbae056aee02e36c578a3257bfa63e6e0bf9eec65833bf",
+        "title": "OPmobility to establish an automotive facility in Riverside, creating more than 100 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/opmobility-establish-automotive-facility-riverside-creating-more-100-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/opmobility-establish-automotive-facility-riverside-creating-more-100-new-jobs",
+        "publishedAt": "2026-11-10T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "OPmobility announced plans for an automotive facility in Riverside.",
+        "keyPoints": [
+          "The state release describes a 213,000-square-foot leased facility and more than 100 planned jobs.",
+          "The announcement connects the project to regional manufacturing and logistics."
+        ],
+        "jurisdictions": [
+          "Riverside",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "80d14112d2ce05fed803b25c13def888ae2ac161dd64ecae78ee442a2b07bb2d",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/opmobility-establish-automotive-facility-riverside-creating-more-100-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "010b01777462ae7381c7db9e760e9bb40214b25761f8c9a17e73262fae02ba7e",
+        "title": "Premium Auto Body to expand in Jackson, creating at least 5 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/premium-auto-body-expand-jackson-creating-least-5-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/premium-auto-body-expand-jackson-creating-least-5-new-jobs",
+        "publishedAt": "2026-10-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Premium Auto Body announced an expansion and renovation project in Jackson.",
+        "keyPoints": [
+          "The company planned at least five additional jobs and upgrades to repair equipment and facilities.",
+          "The release also describes a transition to new ownership."
+        ],
+        "jurisdictions": [
+          "Jackson",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "8151f7dc838a524372a545e0addd895465318fac08fc383fced87b3cd98d0720",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/premium-auto-body-expand-jackson-creating-least-5-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "fc14fcfb9c3469f0b2029d63913d1edbe8fd6354270349aeeecd7e8b7cc367cd",
+        "title": "Wagner Logistics to expand in Liberty, creating 79 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/wagner-logistics-expand-liberty-creating-79-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/wagner-logistics-expand-liberty-creating-79-new-jobs",
+        "publishedAt": "2026-10-14T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Wagner Logistics announced a Liberty expansion supporting manufacturing and warehousing.",
+        "keyPoints": [
+          "The plan includes 79 new jobs and two leased warehouses totaling more than 830,000 square feet.",
+          "The release describes planned operations rather than independently verified employment outcomes."
+        ],
+        "jurisdictions": [
+          "Liberty",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "9debc291ad4630c5ca6fcad84db79b2fc6fb5b0b7d61ad64ecda09537a588923",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/wagner-logistics-expand-liberty-creating-79-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "e6513c0c9dbf5e703919425d61fe36bc15fdcc5fb83f9a042d68218a161f3ac1",
+        "title": "Simpson Strong-Tie breaks ground on new facility in Fulton, investing more than $19 million and adding 24 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/simpson-strong-tie-breaks-ground-new-facility-fulton-investing-more-19-million-and",
+        "canonicalUrl": "https://ded.mo.gov/press-room/simpson-strong-tie-breaks-ground-new-facility-fulton-investing-more-19-million-and",
+        "publishedAt": "2026-10-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Simpson Strong-Tie broke ground on a Fulton facility consolidating equipment-solutions operations.",
+        "keyPoints": [
+          "The state announcement describes more than $19 million in investment and 24 planned additional jobs.",
+          "The facility supports manufacturing technology used in structural construction."
+        ],
+        "jurisdictions": [
+          "Fulton",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "6c0d46d502e7c300568ae92453dff56676fa4427a70b078450a13e286f4585ed",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/simpson-strong-tie-breaks-ground-new-facility-fulton-investing-more-19-million-and",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "f230fe6b6c2ceac69b9d57775d2443cc7dfbcc7fda01f208d89b50999cbe2937",
+        "title": "King Technology Opens $17 Million Manufacturing and Distribution Center in St. Peters",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/king-technology-opens-17-million-manufacturing-and-distribution-center-st-peters",
+        "canonicalUrl": "https://ded.mo.gov/press-room/king-technology-opens-17-million-manufacturing-and-distribution-center-st-peters",
+        "publishedAt": "2026-09-29T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "King Technology opened a manufacturing and distribution center in St. Peters.",
+        "keyPoints": [
+          "The announcement describes at least $17 million in investment and a 208,000-square-foot facility.",
+          "The company expected employment to reach 40 workers within three years."
+        ],
+        "jurisdictions": [
+          "St. Peters",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2da6e87e9790d2d4b3309ec9a43f77c85a6c00d35bdad93764aa5d8f0e6b92b5",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/king-technology-opens-17-million-manufacturing-and-distribution-center-st-peters",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "5f3363fc258164b4989b0f7bd92aff4f8de8d1f506227a12a775a35b34a06fbf",
+        "title": "Jarrell Contracting Expanding in Hazelwood",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/jarrell-contracting-expanding-hazelwood",
+        "canonicalUrl": "https://ded.mo.gov/press-room/jarrell-contracting-expanding-hazelwood",
+        "publishedAt": "2026-09-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Jarrell Contracting announced a Hazelwood headquarters and operations expansion.",
+        "keyPoints": [
+          "The release describes a 191,000-square-foot campus combining offices, fabrication, storage and training.",
+          "The company announced 105 new jobs as part of the project."
+        ],
+        "jurisdictions": [
+          "Hazelwood",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "6cd009339d9f3348e45e35a9936cc60e63f0ba17fb95f638a279b900fe8f95bf",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/jarrell-contracting-expanding-hazelwood",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "4138fe68defd002a13c0f1fc893fa0884762b22ce24c22a0e19547197f02c1e2",
+        "title": "La-Z-Boy Incorporated to expand in Neosho, investing $23 million and creating up to 100 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/la-z-boy-incorporated-expand-neosho-investing-23-million-and-creating-100-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/la-z-boy-incorporated-expand-neosho-investing-23-million-and-creating-100-new-jobs",
+        "publishedAt": "2026-08-31T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "La-Z-Boy announced a $23 million manufacturing and distribution expansion in Neosho.",
+        "keyPoints": [
+          "The plan includes a 150,000-square-foot distribution center.",
+          "The release projects up to 100 additional jobs, subject to the company’s expansion plans."
+        ],
+        "jurisdictions": [
+          "Neosho",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "162b5c3c8ebcde9969a850fa00fbeec58ded4188633ccc5614417d93d2184f9d",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/la-z-boy-incorporated-expand-neosho-investing-23-million-and-creating-100-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "1080537b089a7bc44a64ef8a5019bdccfd4fabbbb8658aba206109d8b843a605",
+        "title": "ServMO announces recipients of 2026-2027 AmeriCorps Planning and Operational Grants",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/servmo-announces-recipients-2026-2027-americorps-planning-and-operational-grants",
+        "canonicalUrl": "https://ded.mo.gov/press-room/servmo-announces-recipients-2026-2027-americorps-planning-and-operational-grants",
+        "publishedAt": "2026-08-17T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "ServMO announced AmeriCorps planning and operational grant recipients for 2026–27.",
+        "keyPoints": [
+          "Funded programs address needs such as education, disaster recovery, environmental work and housing.",
+          "The release links public funding with community service and volunteering."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "9c19bf9590dbdb949bbc61fa328d074a3dfe2dad0bd1f518078cb74ae1b55692",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/servmo-announces-recipients-2026-2027-americorps-planning-and-operational-grants",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "9e5eef9cf65c659d552bb9d71c759a5179bac8e15e223fff7bde5460a04ca7d0",
+        "title": "East Technology Park announced as a Missouri Certified Site",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/east-technology-park-announced-missouri-certified-site",
+        "canonicalUrl": "https://ded.mo.gov/press-room/east-technology-park-announced-missouri-certified-site",
+        "publishedAt": "2026-08-12T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Missouri certified East Technology Park in Mexico as a development-ready site.",
+        "keyPoints": [
+          "The designation applies to a 43-acre site.",
+          "Certification considers factors such as utilities, access, environmental conditions and land-use compatibility."
+        ],
+        "jurisdictions": [
+          "Mexico",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "8913b83f61af19a02a94ecbf4d942fb18bf3b19cd345fc432e92c760fa0cae65",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/east-technology-park-announced-missouri-certified-site",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "b15f32ede78d2598be1a67d28d94de1fa1a077b59205bf1ba21ce0fcda565987",
+        "title": "ServMO announces America 250 Mini-Grant recipients",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/servmo-announces-america-250-mini-grant-recipients",
+        "canonicalUrl": "https://ded.mo.gov/press-room/servmo-announces-america-250-mini-grant-recipients",
+        "publishedAt": "2026-08-10T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "ServMO announced small grants for community service projects tied to America’s 250th anniversary.",
+        "keyPoints": [
+          "The program supported September service and Good Neighbor Week activities.",
+          "The announced funding opportunity totaled $15,000, with individual projects ranging from $500 to $3,000."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d7f7f0439de190314126ce36d195d162a77109bf6f6ad5290967c8e255a8d771",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/servmo-announces-america-250-mini-grant-recipients",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "c5ec2be86d1c08953c1e7c6ba6d23b5e5a9c9e21f0c5a0355f01faf23bd13314",
+        "title": "Bertagni 1882 to establish first U.S. facility in St. Charles, investing more than $36 million and creating 150 jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/bertagni-1882-establish-first-us-facility-st-charles-investing-more-36-million-and",
+        "canonicalUrl": "https://ded.mo.gov/press-room/bertagni-1882-establish-first-us-facility-st-charles-investing-more-36-million-and",
+        "publishedAt": "2026-08-06T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Bertagni 1882 announced its first U.S. manufacturing facility in St. Charles.",
+        "keyPoints": [
+          "The state release describes more than $36 million in investment.",
+          "The company planned 150 new jobs over two phases; those are projected positions."
+        ],
+        "jurisdictions": [
+          "St. Charles",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "84682b52aee01107c61f68968a87223f58b810843be186a526d0126d2f656391",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/bertagni-1882-establish-first-us-facility-st-charles-investing-more-36-million-and",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "6c9540458aa001f0cda7b173bf72f21d988f1adcc2c782ddef3cefe72c7e2671",
+        "title": "Genie Recon to expand in Springfield, creating 243 jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/genie-recon-expand-springfield-creating-243-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/genie-recon-expand-springfield-creating-243-jobs",
+        "publishedAt": "2026-07-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Genie Recon announced a Springfield expansion focused on remanufacturing aerial lifts.",
+        "keyPoints": [
+          "The announcement projects 243 jobs.",
+          "The operation combines work by Genie and Springfield-based SRC Holdings."
+        ],
+        "jurisdictions": [
+          "Springfield",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "d2ed5dba953c0804cbc68aebec21624e5069a6defc4d4cfcf27a289cc87feba0",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/genie-recon-expand-springfield-creating-243-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "c78e62b2dce4ee36b1768ad228c80ba4ee11148106964ad133d7a89f647998dd",
+        "title": "Amazon Investing $10 Billion in Montgomery County",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/amazon-investing-10-billion-montgomery-county",
+        "canonicalUrl": "https://ded.mo.gov/press-room/amazon-investing-10-billion-montgomery-county",
+        "publishedAt": "2026-06-15T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Amazon announced a planned $10 billion data-center campus in Montgomery City.",
+        "keyPoints": [
+          "The release projects 400 direct jobs plus construction employment.",
+          "The announced investment and local tax estimates are forward-looking claims reported by the state."
+        ],
+        "jurisdictions": [
+          "Montgomery County",
+          "Missouri"
+        ],
+        "tags": [
+          "Technology and AI"
+        ],
+        "relatedIssueIds": [
+          "technology-and-ai-workforce-effects-of-automation"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "254beda4c4011a880f3c5845c3af13ddfc050887820fb5fb647cbeedbaa1ae89",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/amazon-investing-10-billion-montgomery-county",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "2472ade035e2ab4c03683e20d544c68f9958287d6d4c5f9fd94e5ea3709ff2da",
+        "title": "Front Line Safety to establish new distribution center in Kansas City, investing $1.7 million and creating 21 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/front-line-safety-establish-new-distribution-center-kansas-city-investing-17-million-and",
+        "canonicalUrl": "https://ded.mo.gov/press-room/front-line-safety-establish-new-distribution-center-kansas-city-investing-17-million-and",
+        "publishedAt": "2026-06-09T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Front Line Safety announced a Kansas City distribution center for safety and first-aid products.",
+        "keyPoints": [
+          "The release describes $1.7 million in investment and 21 planned jobs.",
+          "The project includes a 113,000-square-foot facility."
+        ],
+        "jurisdictions": [
+          "Kansas City",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "2e125f1f0b7a33caee8162a20661b6aedf273314d1cb1730b15259fdeda535b4",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/front-line-safety-establish-new-distribution-center-kansas-city-investing-17-million-and",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "acd1b2c26d0e73ebf51c0ec2165b5758c8f737c836baefe870076c5d958fe508",
+        "title": "Google deepens Missouri roots with $15 billion community investment in Montgomery County",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/google-deepens-missouri-roots-15-billion-community-investment-montgomery-county",
+        "canonicalUrl": "https://ded.mo.gov/press-room/google-deepens-missouri-roots-15-billion-community-investment-montgomery-county",
+        "publishedAt": "2026-05-20T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Google announced a $15 billion Missouri infrastructure investment including a Montgomery County data center.",
+        "keyPoints": [
+          "The release describes expected construction and operational employment and local partnerships.",
+          "Investment commitments and projected benefits should be distinguished from completed spending or independently measured outcomes."
+        ],
+        "jurisdictions": [
+          "Montgomery County",
+          "Missouri"
+        ],
+        "tags": [
+          "Technology and AI"
+        ],
+        "relatedIssueIds": [
+          "technology-and-ai-workforce-effects-of-automation"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "eb165705b2537d3cb2c05332546bcb20567c5b0862a25d4a810bb58532d7fbd7",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/google-deepens-missouri-roots-15-billion-community-investment-montgomery-county",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "b7530437287503fc345c5d45a414b6536edfe2a377b037dbc1473c07f45e5eaf",
+        "title": "Nebius breaks ground on gigawatt-scale AI factory in Independence",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/nebius-breaks-ground-gigawatt-scale-ai-factory-independence",
+        "canonicalUrl": "https://ded.mo.gov/press-room/nebius-breaks-ground-gigawatt-scale-ai-factory-independence",
+        "publishedAt": "2026-05-12T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Nebius began construction of an AI-infrastructure campus in Independence.",
+        "keyPoints": [
+          "The announcement describes community-benefit commitments and workforce partnerships.",
+          "Statements about minimizing water, noise and ratepayer impacts are reported commitments rather than independently verified results."
+        ],
+        "jurisdictions": [
+          "Independence",
+          "Missouri"
+        ],
+        "tags": [
+          "Technology and AI"
+        ],
+        "relatedIssueIds": [
+          "technology-and-ai-workforce-effects-of-automation"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "533bc750fab669e5fbc82b0174ecd1facb8e303187a78916e82d6cb1fd2b6e08",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/nebius-breaks-ground-gigawatt-scale-ai-factory-independence",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "50160cdeedab778fb50193fe8bee6a1985aa47f3c13e4418cbc68554fb490d33",
+        "title": "Clarios to expand in St. Joseph, investing up to $390 million while creating 123 new jobs and retaining 936 jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/clarios-expand-st-joseph-investing-390-million-while-creating-123-new-jobs-and-retaining",
+        "canonicalUrl": "https://ded.mo.gov/press-room/clarios-expand-st-joseph-investing-390-million-while-creating-123-new-jobs-and-retaining",
+        "publishedAt": "2026-05-05T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Clarios announced modernization of two St. Joseph battery facilities.",
+        "keyPoints": [
+          "The release describes up to $390 million in investment, up to 123 new jobs and retention of 936 positions.",
+          "These figures describe the announced expansion plan."
+        ],
+        "jurisdictions": [
+          "St. Joseph",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "f35a8c648d9504c1f2a297dbb027931de7550841539e00a42964e345f192263f",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/clarios-expand-st-joseph-investing-390-million-while-creating-123-new-jobs-and-retaining",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "fcaac6f712187ab98764bd4c0e565e44842786133e6da63b87ca0d55c57d3370",
+        "title": "Pivot Bio expands in Hazelwood, investing more than $7 million and creating 40 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/pivot-bio-expands-hazelwood-investing-more-7-million-and-creating-40-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/pivot-bio-expands-hazelwood-investing-more-7-million-and-creating-40-new-jobs",
+        "publishedAt": "2026-04-28T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Pivot Bio announced a Hazelwood manufacturing and innovation expansion.",
+        "keyPoints": [
+          "The release describes more than $7 million in investment and 40 new jobs.",
+          "The company develops crop-nutrition technology; product-performance claims remain attributable to the company."
+        ],
+        "jurisdictions": [
+          "Hazelwood",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "c22c13e9e459ecc13e0a592dad1aa23f3d6ce6ef65da6ec36607fa62619491de",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/pivot-bio-expands-hazelwood-investing-more-7-million-and-creating-40-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "49b3ee49e7632785ea81657d153e64493e8f454760766096bdfb99ba8a3c227c",
+        "title": "Blevins Asphalt opens new facility in Mount Vernon, investing more than $2.8 million and creating 2 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/blevins-asphalt-opens-new-facility-mount-vernon-investing-more-28-million-and-creating-2",
+        "canonicalUrl": "https://ded.mo.gov/press-room/blevins-asphalt-opens-new-facility-mount-vernon-investing-more-28-million-and-creating-2",
+        "publishedAt": "2026-04-27T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Blevins Asphalt opened a maintenance facility in Mount Vernon.",
+        "keyPoints": [
+          "The state release describes more than $2.8 million in investment and two new jobs.",
+          "The facility is intended to improve equipment servicing for construction operations."
+        ],
+        "jurisdictions": [
+          "Mount Vernon",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "0289609862a5ca91b8738eaad03cd6ee3bcc3fc436fff0264c26faf43b0797ec",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/blevins-asphalt-opens-new-facility-mount-vernon-investing-more-28-million-and-creating-2",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "474868682075a27787db1eb978424e756959109ecb1d8e8cb5226975f4eccbfa",
+        "title": "ServMO Honors Volunteers at 24th Annual Show Me Service Awards",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/servmo-honors-volunteers-24th-annual-show-me-service-awards",
+        "canonicalUrl": "https://ded.mo.gov/press-room/servmo-honors-volunteers-24th-annual-show-me-service-awards",
+        "publishedAt": "2026-04-21T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "ServMO recognized volunteer contributions at its annual Show Me Service Awards.",
+        "keyPoints": [
+          "The program includes individual, AmeriCorps, community and business categories.",
+          "The catalogue summarizes the public service program without republishing the recipient list."
+        ],
+        "jurisdictions": [
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "449559155f52d6ced64f3306ce5634c7d8e682425300aeee91243c697b11d47f",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/servmo-honors-volunteers-24th-annual-show-me-service-awards",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "3e0a9f752e48aedb4d4ab4177d1a194f0c59bb7ab4613d9330482a5284b53121",
+        "title": "Central Ozark Machine expands in Alton, investing $125,000 and creating 2 new jobs",
+        "sourceName": "Missouri Department of Economic Development",
+        "sourceUrl": "https://ded.mo.gov/press-room/central-ozark-machine-expands-alton-investing-125000-and-creating-2-new-jobs",
+        "canonicalUrl": "https://ded.mo.gov/press-room/central-ozark-machine-expands-alton-investing-125000-and-creating-2-new-jobs",
+        "publishedAt": "2026-04-17T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "Central Ozark Machine announced an Alton expansion adding production equipment and capacity.",
+        "keyPoints": [
+          "The release describes a $125,000 investment and two additional jobs.",
+          "The company supplies aerospace components and has operated in Oregon County since 1981."
+        ],
+        "jurisdictions": [
+          "Alton",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "Missouri Department of Economic Development",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "312482b02e68e9ae831d18e5dfa7c7bbe61c54038eeca096a7c1e0dd8e60f696",
+        "status": 200,
+        "finalUrl": "https://ded.mo.gov/press-room/central-ozark-machine-expands-alton-investing-125000-and-creating-2-new-jobs",
+        "dateBasis": "official archive publication date, checked against article",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ad8d80bf59c3ed88fab7b3b5cfab635ad5fc43f06cc9be4afa3c566699f8cc9f",
+        "title": "Quick Hike Challenge",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2677",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2677",
+        "publishedAt": "2026-01-27T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County Parks promoted a self-paced challenge covering 27 local hikes.",
+        "keyPoints": [
+          "Participants can record completed trails using the county brochure.",
+          "The announcement describes approximately half-hour hikes with no completion deadline."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "402b2958cda2b43a4486ee276f8adb4cecd4891023e9edf4613c37c442a9669b",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2677",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "f0fcbc7076242f5ffdc66e2852208070e5b2d02f74dfc0f1d6306edc4db917d7",
+        "title": "Notice of Finding of No Significant Impact and Notice of Intent to Request Release of Funds",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2800",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2800",
+        "publishedAt": "2026-11-24T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles Urban County published an environmental finding and intent to seek release of community-development funds.",
+        "keyPoints": [
+          "The notice describes a $1,088,014 allocation including home repair and rental rehabilitation activities.",
+          "It identifies environmental-review records and public-comment procedures; the funding request was prospective."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "af854d1ec187cfa6b9bdcf00d1f32cfd92626c1296d8fa1f39c2782d975310ce",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2800",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "9a8c4e202987da679ede3d355451c0f98a0d961d9ba0ba2a21a4d8a056b224b8",
+        "title": "County Executive, chamber, and local mayors urge people to shop local",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2799",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2799",
+        "publishedAt": "2026-11-16T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County officials encouraged holiday shoppers to support local businesses.",
+        "keyPoints": [
+          "The announcement connects local spending with sales-tax revenue for public services.",
+          "Economic multiplier figures in the original release are attributed to the regional chamber."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "0f51070a160b2b5bc66d1531e502cdf8786129a2b3b80a11b608aec68f5f6615",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2799",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "354fb1c0219acbf65c04964c9e7af226061eb479550a301227b2e3b17aaefe4f",
+        "title": "Finding Young People Jobs That Can Lead to Careers",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2798",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2798",
+        "publishedAt": "2026-11-10T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County announced a youth career-exploration open house and described its Charge! program.",
+        "keyPoints": [
+          "The program serves eligible county residents ages 16–24 and can offer work experience and training support.",
+          "The November 16 open house has passed; readers can check the county workforce office for ongoing services."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement",
+          "Education"
+        ],
+        "relatedIssueIds": [
+          "education-career-and-technical-education"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-11-16T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4ef14e4a11f2e57d0c44895a015545da144da5c2529621fc0a6a9890b021a158",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2798",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "96e7f675ecd5993a9c6317decebd7ff899eb653ae2f74577015e11a7b209e13b",
+        "title": "Public Invited to Josephville Road Construction Info Meeting",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2797",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2797",
+        "publishedAt": "2026-11-09T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County invited feedback on the next Josephville Road improvement phase.",
+        "keyPoints": [
+          "The preliminary $2.9 million project covers about one mile north of Mexico Road.",
+          "The notice anticipated easement work in 2027 and possible construction in 2028."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-municipal-infrastructure-planning"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial",
+        "eventDate": "2026-11-17T00:00:00.000Z"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "b25f9424f1b292df18cee6e6c71ee105df6f26427fc7f6aac52f45d8dcb8b9cb",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2797",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "ba28d1f62b40a3979dcf9bfc6958eb9ee445c7e73fa3fba920bbbee34642590e",
+        "title": "New Tornado Warning System",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2692",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2692",
+        "publishedAt": "2026-02-04T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County described a new four-zone system for outdoor storm-warning sirens.",
+        "keyPoints": [
+          "The system targets sirens to zones in a storm’s projected path rather than sounding every county siren.",
+          "The release also recommends multiple ways to receive official weather warnings."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement",
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-extreme-weather-preparedness"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "4bd5bbb3f2938e76a76b5644e8090e894c418a2b2723e4f1d98793eefc64f964",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2692",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "df5d48f6b68b47acf21f53a31b901862a2f773d038074ce77f3192424521d865",
+        "title": "Winter Weather Prep: Safety Tips",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2520",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2520",
+        "publishedAt": "2025-01-03T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County published winter-storm preparation and outage-safety information.",
+        "keyPoints": [
+          "The resource covers emergency supplies, power outages and checking on neighbors.",
+          "This is a January 2025 preparedness article, not a current weather forecast or active emergency alert."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement",
+          "Environment"
+        ],
+        "relatedIssueIds": [
+          "environment-extreme-weather-preparedness"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "46fbe1d271c7d524977d9ed1ffab8ba5b4f5ae91523460da54d2d136f54d58db",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2520",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "8b6e9f5141db9df82635b7a26395c58cba631be2b08b191fd19f22203a8b5471",
+        "title": "Fatal Drug Overdoses Trending Down Again in 2026",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2807",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2807",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County reported a decline in preliminary fatal-overdose figures compared with recent years.",
+        "keyPoints": [
+          "The release reports 32 deaths from January through September 2026 versus 54 during all of 2025.",
+          "The periods differ and the cause is uncertain; the report does not establish reduced drug use or a causal effect of any program."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Mental Health"
+        ],
+        "relatedIssueIds": [
+          "mental-health-youth-substance-use-prevention-policy"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "878f800537537bd613dcf71664dcbc393222d472a3f13df0babc844308fecc5f",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2807",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "be9e5ec6929441add866689a7f9d25f82096f91fcd4146c57f23b36b247d1448",
+        "title": "County Council Debates 2027 Budget",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2806",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2806",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County Council was considering a draft $111 million operating budget for 2027.",
+        "keyPoints": [
+          "The release discusses limited revenue growth, staffing requests and school-resource-officer funding.",
+          "The article anticipated a December 21 vote; it does not report an adopted final budget."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-local-government-budgeting"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "13495499916b69e042d2e94bc089d7f2523c6ca661f97f41b47c41ac5bb18bc0",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2806",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    },
+    {
+      "article": {
+        "id": "5bf88a01c2b14df6b1a8f33ea81bf0dcc5d808f26ef8e5d77137bca14337c133",
+        "title": "Tax Bills 2026: New Library Drop Boxes, Senior Tax Relief Renewal Changes, and How to Avoid Late Fee",
+        "sourceName": "St. Charles County Government",
+        "sourceUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2805",
+        "canonicalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2805",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "excerpt": "",
+        "summary": "St. Charles County announced library tax-payment drop boxes and changes to senior tax-relief renewals.",
+        "keyPoints": [
+          "The release lists seven library branches offering check and money-order drop boxes December 8–30.",
+          "Readers should confirm payment requirements and eligibility directly with the Collector; the article also explains automatic renewal for enrolled seniors."
+        ],
+        "jurisdictions": [
+          "St. Charles County",
+          "Missouri"
+        ],
+        "tags": [
+          "Government and Civic Engagement"
+        ],
+        "relatedIssueIds": [
+          "government-and-civic-engagement-local-government-budgeting"
+        ],
+        "governingBody": "St. Charles County Government",
+        "evidence": [],
+        "sourceCheckedAt": "2026-12-06T00:00:00.000Z",
+        "curationMethod": "source-checked-editorial"
+      },
+      "sourceAudit": {
+        "sourceTextHash": "82a15da33a88e46f69b0db1281926ea41d1976811de9ba6536ab838e0e6c2d18",
+        "status": 200,
+        "finalUrl": "https://www.sccmo.org/m/newsflash/Home/Detail/2805",
+        "dateBasis": "article Posted on date",
+        "checkedOn": "2026-12-06",
+        "method": "Source page retrieved and editorial summary checked; no independent reporting or model evidence spans claimed."
+      }
+    }
+  ]
+}

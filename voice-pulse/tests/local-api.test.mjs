@@ -13,7 +13,8 @@ test('preview exposes labeled fixtures and the non-preview adapter stays empty',
   assert.match(fixture.articles[0].title, /preview fixture/i);
   assert.equal((await handlePreviewApi(request(`/api/news/${fixture.articles[0].id}`), true)).status, 200);
   assert.equal((await handlePreviewApi(request('/api/news/unknown'), true)).status, 404);
-  assert.equal((await handlePreviewApi(request('/api/news?limit=51'), true)).status, 400);
+  assert.equal((await handlePreviewApi(request('/api/news?limit=201'), true)).status, 400);
+  assert.equal((await handlePreviewApi(request('/api/news?limit=200'), true)).status, 200);
   assert.deepEqual(await (await handlePreviewApi(request('/api/news'), false)).json(), { articles: [], lastUpdatedAt: null });
   assert.equal((await handlePreviewApi(new Request('https://preview.test/api/ai', { method: 'POST' }), false)).status, 503);
   assert.equal((await handlePreviewApi(request('/api/review/news'), true)).status, 404);

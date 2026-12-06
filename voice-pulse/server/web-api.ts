@@ -37,8 +37,8 @@ export async function handleWebApi(request: Request, options: WebApiOptions, pat
   if (pathname === '/api/news') {
     if (request.method !== 'GET') return methodNotAllowed('GET');
     const limit = url.searchParams.get('limit') ?? '30';
-    if (!/^(?:[1-9]|[1-4][0-9]|50)$/.test(limit)) {
-      return json({ error: 'Choose a news limit from 1 to 50.' }, 400);
+    if (!/^[1-9]\d{0,2}$/.test(limit) || Number(limit) > 200) {
+      return json({ error: 'Choose a news limit from 1 to 200.' }, 400);
     }
     return json(await options.loadNews(Number(limit)));
   }

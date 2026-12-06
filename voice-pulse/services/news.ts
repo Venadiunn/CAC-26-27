@@ -20,7 +20,7 @@ export async function getCachedNews(cause: unknown): Promise<NewsFeed | null> {
 }
 
 export async function getNews(): Promise<NewsFeed> {
-  const feed = await requestApi<NewsFeed>('/api/news');
+  const feed = await requestApi<NewsFeed>('/api/news?limit=200');
   if (!Array.isArray(feed.articles)) {
     throw new ApiError('The news feed could not be loaded. Try again in a moment.', 502);
   }

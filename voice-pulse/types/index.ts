@@ -54,6 +54,10 @@ export type Article = {
   canonicalUrl: string;
   publishedAt: string | null;
   excerpt: string;
+  summary?: string;
+  keyPoints?: string[];
+  sourceCheckedAt?: string;
+  curationMethod?: 'source-checked-editorial';
   jurisdictions: string[];
   tags: string[];
   evidence?: { kind: string; text: string; start: number; end: number }[];

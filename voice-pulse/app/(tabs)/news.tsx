@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text } from 'react-native-paper';
+import { useEffect, useMemo, useState } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Button, Card, Chip, Text } from 'react-native-paper';
+import { selectNews, type NewsSort } from '../../data/news-catalogue';
 import { aiMode } from '../../services/ai';
 import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnabled } from '../../services/news';
 import { colors, layout, radii, spacing } from '../../theme';
@@ -14,6 +15,13 @@ export default function NewsScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reviewer, setReviewer] = useState(false);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const [sort, setSort] = useState<NewsSort>('newest');
+  const [visibleCount, setVisibleCount] = useState(20);
+  const articles = useMemo(() => selectNews(feed?.articles ?? [], query, category, sort), [feed, query, category, sort]);
+  const categories = useMemo(() => [...new Set(feed?.articles.flatMap((article) => article.tags) ?? [])].sort(), [feed]);
+  useEffect(() => setVisibleCount(20), [query, category, sort]);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +56,24 @@ export default function NewsScreen() {
         <Text style={styles.meta}>Reviewed civic updates from across Missouri.</Text>
         {aiMode === 'fixture' ? <Text style={styles.meta}>This preview contains sample stories for testing.</Text> : null}
         {updated ? <Text style={styles.meta}>Last published update {updated}</Text> : null}
+        <TextInput placeholder="Search news, places or publishers" accessibilityLabel="Search civic news" value={query} onChangeText={setQuery}
+          placeholderTextColor={colors.muted} style={styles.search} autoCorrect={false} returnKeyType="search" />
+        <View style={styles.controls}>
+          <Chip showSelectedCheck={false} selected={!category} style={!category ? styles.selectedChip : styles.chip}
+            textStyle={!category ? styles.selectedChipText : styles.chipText} onPress={() => setCategory('')}>All topics</Chip>
+          {categories.map((topic) => <Chip showSelectedCheck={false} key={topic} selected={category === topic}
+            style={category === topic ? styles.selectedChip : styles.chip} textStyle={category === topic ? styles.selectedChipText : styles.chipText}
+            onPress={() => setCategory(topic)}>{topic}</Chip>)}
+        </View>
+        <Text style={styles.meta}>Sort stories</Text>
+        <View style={styles.controls}>
+          {([['newest', 'Newest first'], ['oldest', 'Oldest first'], ['title', 'Title A–Z']] as const).map(([value, label]) => (
+            <Chip showSelectedCheck={false} key={value} selected={sort === value} style={sort === value ? styles.selectedChip : styles.chip}
+              textStyle={sort === value ? styles.selectedChipText : styles.chipText} onPress={() => setSort(value)}>{label}</Chip>
+          ))}
+        </View>
+        {feed ? <Text accessibilityLiveRegion="polite" style={styles.meta}>{articles.length} of {feed.articles.length} stories{query.trim() ? ` matching “${query.trim()}”` : ''}</Text> : null}
+        {feed?.articles.length ? <Text style={styles.meta}>Dates refer to the original publication. Older notices may describe past events or closed application periods.</Text> : null}
         {reviewer ? <Button onPress={() => router.push('/review')}>Review incoming stories</Button> : null}
         {error ? (
           <Card style={styles.card}>
@@ -68,7 +94,11 @@ export default function NewsScreen() {
             </Card.Content>
           </Card>
         ) : null}
-        {feed?.articles.map((article) => (
+        {!loading && Boolean(feed?.articles.length) && !articles.length ? <View>
+          <Text style={styles.heading}>No stories match your search.</Text>
+          <Button onPress={() => { setQuery(''); setCategory(''); }}>Clear search and topic</Button>
+        </View> : null}
+        {articles.slice(0, visibleCount).map((article) => (
           <Card
             key={article.id}
             style={styles.card}
@@ -78,10 +108,11 @@ export default function NewsScreen() {
               <Text variant="titleMedium" style={styles.heading}>{article.title}</Text>
               <Text style={styles.meta}>{[article.sourceName, formatNewsDate(article.publishedAt)].filter(Boolean).join(' · ')}</Text>
               {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
-              {article.excerpt ? <Text numberOfLines={3} style={styles.meta}>{article.excerpt}</Text> : null}
+              {article.summary || article.excerpt ? <Text numberOfLines={3} style={styles.meta}>{article.summary || article.excerpt}</Text> : null}
             </Card.Content>
           </Card>
         ))}
+        {articles.length > visibleCount ? <Button mode="outlined" onPress={() => setVisibleCount((count) => count + 20)}>Show more stories ({articles.length - visibleCount} remaining)</Button> : null}
       </View>
     </ScrollView>
   );
@@ -93,5 +124,12 @@ const styles = StyleSheet.create({
   inner: { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center', paddingHorizontal: spacing.md, gap: spacing.sm },
   heading: { color: colors.text, fontWeight: '700' },
   meta: { color: colors.muted, lineHeight: 22 },
+  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chip: { backgroundColor: colors.surfaceAlt },
+  selectedChip: { backgroundColor: colors.primary },
+  chipText: { color: colors.text },
+  selectedChipText: { color: colors.onPrimary },
+  search: { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1,
+    borderRadius: radii.lg, paddingHorizontal: spacing.md, minHeight: 50, fontSize: 16 },
   card: { backgroundColor: colors.surface, borderRadius: radii.lg, borderColor: colors.border, borderWidth: 1 },
 });

@@ -28,6 +28,11 @@ export type NewsEnv = {
 type CandidateHints = Pick<Article, 'eventDate' | 'governingBody'>;
 
 type ReviewSnapshot = {
+  tags?: string[];
+  summary?: string;
+  keyPoints?: string[];
+  sourceCheckedAt?: string;
+  curationMethod?: Article['curationMethod'];
   publishedAt: string | null;
   eventDate?: string;
   governingBody: string;
@@ -95,8 +100,10 @@ function toArticle(row: ArticleRow): Article {
     canonicalUrl: row.canonical_url,
     publishedAt: review ? review.publishedAt : row.published_at,
     excerpt: evidence.find((item) => ['civic_event', 'decision'].includes(item.kind))?.text ?? '',
+    ...(review?.summary && { summary: review.summary, keyPoints: review.keyPoints,
+      sourceCheckedAt: review.sourceCheckedAt, curationMethod: review.curationMethod }),
     jurisdictions: [...new Set([review?.jurisdiction ?? row.jurisdiction, 'Missouri'])],
-    tags: [...new Set(issueCatalog.filter((item) => relatedIssueIds.includes(item.id)).map((item) => item.category))],
+    tags: review?.tags ?? [...new Set(issueCatalog.filter((item) => relatedIssueIds.includes(item.id)).map((item) => item.category))],
     evidence,
     relatedIssueIds,
     ...(review && { eventDate: review.eventDate, governingBody: review.governingBody, supportingSources: review.supportingSources }),

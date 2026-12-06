@@ -106,6 +106,7 @@ export default function StoryDetailScreen() {
         {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
         {article.governingBody ? <Text style={styles.meta}>{article.governingBody}</Text> : null}
         {article.eventDate ? <Text style={styles.meta}>Event date · {formatNewsDate(article.eventDate)}</Text> : null}
+        {article.sourceCheckedAt ? <Text style={styles.meta}>Source checked · {formatNewsDate(article.sourceCheckedAt)}</Text> : null}
         {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
 
         <View style={styles.actionRow}>
@@ -122,6 +123,18 @@ export default function StoryDetailScreen() {
           <Button key={source.url} onPress={() => void Linking.openURL(source.url)
             .catch(() => setError('Could not open the supporting source.'))}>{source.title}</Button>
         ))}
+
+        {article.summary ? <Card style={styles.card}>
+          <Card.Content>
+            <Text variant="titleMedium" style={styles.sectionTitle}>Summary</Text>
+            <Text style={styles.bodyText}>{article.summary}</Text>
+            {article.keyPoints?.length ? <>
+              <Text variant="titleSmall" style={styles.bodyText}>Key details</Text>
+              {article.keyPoints.map((point) => <Text key={point} style={styles.listItem}>• {point}</Text>)}
+            </> : null}
+            <Text style={styles.caption}>VOICE Pulse editorial summary based on the linked source. This is not an independent verification of every publisher claim. Check the original for changes, deadlines and eligibility.</Text>
+          </Card.Content>
+        </Card> : null}
 
         {relatedIssues.length ? (
           <Card style={styles.card}>
