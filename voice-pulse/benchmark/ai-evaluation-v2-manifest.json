@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "datasetDigest": "6a66613770e728fcc17316df9a829d6bb0f691e1addc12ef340ccdb18a131bad",
+  "answerable": 40,
+  "guardrails": 12,
+  "reviewedConversationCases": 4,
+  "requiredGrades": 44,
+  "minimumCorrectAnswerable": 36,
+  "liveQualityGatePassed": false,
+  "previousVersion": "archive/ai-evaluation-v1.json"
+}

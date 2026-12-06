@@ -1,0 +1,10 @@
+{
+  "day": "2026-12-06",
+  "calls": 45,
+  "reservedNeurons": 2973,
+  "testerCalls": 45,
+  "testerLimit": 50,
+  "computeLimit": 8000,
+  "settledCalls": 35,
+  "resetAt": "2026-12-07T00:00:00.000Z"
+}

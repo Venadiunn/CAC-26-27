@@ -18,7 +18,7 @@ export type NewsSource = {
   discovery_note?: string | null;
 };
 
-export type FeedEntry = { canonicalUrl: string; title: string; publishedAt: string | null };
+export type FeedEntry = { canonicalUrl: string; title: string; publishedAt: string | null; eventDate?: string };
 export type ExtractionEvidence = { kind: string; text: string; start: number; end: number };
 
 const crawler = 'VOICEPulseNews';

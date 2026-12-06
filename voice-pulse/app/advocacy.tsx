@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Share, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
 import { Copy, Sparkles } from 'lucide-react-native';
@@ -7,7 +7,7 @@ import { getSavedDrafts, removeDraft, saveDraft, updateDraft } from '../lib/stor
 import BackButton from '../components/BackButton';
 import AiResponseDetails from '../components/AiResponseDetails';
 import { aiNotice, generateAdvocacyDraft, liveAiEnabled } from '../services/ai';
-import { getIssueById } from '../services/issues';
+import { useIssueCatalog } from '../services/issue-catalog';
 import { getOfficials } from '../services/officials';
 import { useAuth } from '../lib/auth-context';
 import { colors, layout, radii, shadows, spacing } from '../theme';
@@ -16,7 +16,8 @@ import type { GenerateAdvocacyResponse, Official } from '../types';
 export default function AdvocacyScreen() {
   const router = useRouter();
   const { issueId, articleId } = useLocalSearchParams<{ issueId?: string; articleId?: string }>();
-  const issue = issueId ? getIssueById(issueId) : undefined;
+  const { records } = useIssueCatalog();
+  const issue = records.find((record) => record.id === issueId);
   const { session, loading: authLoading, syncing } = useAuth();
   const [officials, setOfficials] = useState<Pick<Official, 'id' | 'fullName' | 'officeTitle' | 'jurisdiction' | 'email' | 'sourceUrl'>[]>([]);
   const [selectedOfficial, setSelectedOfficial] = useState('');
@@ -26,6 +27,7 @@ export default function AdvocacyScreen() {
   const [tone, setTone] = useState<'professional' | 'persuasive' | 'concise' | 'community-focused'>('professional');
   const [subject, setSubject] = useState('Student priorities on local civic issues');
   const [body, setBody] = useState('');
+  const issueTemplate = useRef({ subject: 'Student priorities on local civic issues', body: '' });
   const [drafts, setDrafts] = useState<{ id: string; subject: string; body: string; createdAt: string }[]>([]);
   const [editingDraftId, setEditingDraftId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState('');
@@ -70,17 +72,14 @@ export default function AdvocacyScreen() {
   }, [session?.user.id, authLoading, syncing]);
 
   useEffect(() => {
-    if (!issueId) {
-      return;
-    }
-
     if (!issue) {
       return;
     }
 
-    setSubject(`Student perspective on ${issue.title}`);
-    setBody(
-      [
+    const previous = issueTemplate.current;
+    const next = {
+      subject: `Student perspective on ${issue.title}`,
+      body: [
         'Dear [Official Name],',
         '',
         `I am writing to express concern about ${issue.title}.`,
@@ -90,8 +89,11 @@ export default function AdvocacyScreen() {
         '',
         'Thank you for your time and service.',
       ].join('\n'),
-    );
-  }, [issue, issueId]);
+    };
+    setSubject((current) => current === previous.subject ? next.subject : current);
+    setBody((current) => current === previous.body ? next.body : current);
+    issueTemplate.current = next;
+  }, [issue]);
 
   const handleGenerate = async (useAi: boolean) => {
     setSaveError('');

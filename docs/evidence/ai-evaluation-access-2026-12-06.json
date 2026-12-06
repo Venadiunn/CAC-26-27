@@ -1,0 +1,39 @@
+{
+  "observedOn": "2026-12-06",
+  "authenticatedHealth": { "ok": true, "service": "VOICE Pulse", "reviewer": true },
+  "restrictedRoutes": {
+    "/api/news": { "error": "Route not found." },
+    "/api/review/stories": { "error": "Route not found." }
+  },
+  "usageReportingCorrection": {
+    "beforeTesterCalls": 0,
+    "cause": "Reviewer usage requests did not forward the hashed actor through the inference service",
+    "inferenceDeployment": "f2ac6f3d16564f598c3af1a337c51f37",
+    "gatewayDeployment": "0d8ef3a8a6a64d38b05314a607a952f2",
+    "after": {
+      "day": "2026-12-06",
+      "calls": 37,
+      "reservedNeurons": 2790,
+      "testerCalls": 37,
+      "testerLimit": 50,
+      "computeLimit": 8000,
+      "settledCalls": 27,
+      "resetAt": "2026-12-07T00:00:00.000Z"
+    }
+  },
+  "verification": {
+    "focusedTestsPassed": 7,
+    "lintPassed": true,
+    "cloudflareTypeCheckPassed": true,
+    "workerBuildsPassed": true,
+    "liveModelCalls": 0,
+    "countersReset": false,
+    "liveAiEnabled": false
+  },
+  "pending": [
+    "Authenticated POST disabled-AI check",
+    "Enable isolated live AI after preflight",
+    "Paced live campaign, limited by remaining tester and shared compute allowances",
+    "Manual grading and remaining release gates"
+  ]
+}

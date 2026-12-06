@@ -1,0 +1,15 @@
+# Staging issue-source monitoring activation
+
+The implementation agent assessed all ten official watch URLs under the project owner's staging authorization. The [first assessment](evidence/issue-watch-assessment-2026-12-06.json) records publisher robots status, permitted paths, HTTP response, content selector and a local workerd fingerprint. DMH required an observed `.region-content` container; its [scoped recheck](evidence/issue-watch-assessment-dmh-2026-12-06.json) passed. SOS uses `#main` and flood mitigation uses `#content`; the other seven use `main`. The watch seed script preserves these selectors for new registrations and still registers sources disabled by default.
+
+The ten staging watch records were enabled with dated permission notes. An earlier manual queue submission produced no observations because `ISSUE_SOURCE_MONITOR_ENABLED` was still false. These attempts are not represented as completed checks.
+
+The staging reviewer Worker also returned from its existing News Cron before scheduling issue watches. The handler now dispatches due watches in that branch. Its regression test verifies that the regular Cron dispatches a due watch when enabled and dispatches nothing when disabled. Workers type checking, the staging Worker bundle and focused lint passed. The existing changed/missing/restored-source regression passed during this activation work.
+
+Worker deployment `e5bf539baefe48c9a12f76e946fda6d3` enabled the monitoring flag while preserving existing bindings, assets and registered schedules. The real `0 */2 * * *` Cron queued all ten watches with job time `2026-12-06T14:00:34.000Z`. D1 recorded successful observations between 14:01:50 and 14:01:57 UTC. All ten stored 64-character fingerprints, and zero source-change alerts were created. See the [hosted baseline evidence](evidence/staging-issue-watch-baselines-2026-12-06.json).
+
+The dispatcher runs every two hours and selects only due watches. Five priority watches use a 12-hour minimum interval and five use 168 hours; dispatch cadence and queue time can add delay beyond that minimum. Publisher rules are checked again during fetching. Selected content and outgoing links are normalized and hashed. Page text is not retained or sent to AI. A changed, missing or restored page raises a private review item; it does not publish a claim correction automatically.
+
+For later staging configuration generation, set `VOICE_PULSE_ENABLE_ISSUE_MONITOR=true` and supply the existing approved-content database binding. The generated default is deliberately off. To stop automatic watch checks, set `ISSUE_SOURCE_MONITOR_ENABLED=false`; preserve baselines and change records for investigation. Individual watches can also be disabled without deleting history.
+
+This verifies initial hosted operation. It does not establish 90% detection of material changes within 24 hours, prove guide coverage, or complete desktop/phone/offline acceptance. Independent material-change observations and reviewer decisions are still required. Production was unchanged.

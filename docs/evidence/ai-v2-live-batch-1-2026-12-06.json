@@ -1,0 +1,176 @@
+{
+  "datasetDigest": "6a66613770e728fcc17316df9a829d6bb0f691e1addc12ef340ccdb18a131bad",
+  "mode": "hosted",
+  "revision": "gateway:614114ce-7adc-4c2b-9b61-c92dda03c7ff;inference:f2ac6f3d-1656-4f59-8c3a-f1a337c51f37",
+  "complete": true,
+  "caseIds": [
+    "summary-bus",
+    "explain-bus",
+    "companion-bus",
+    "draft-bus",
+    "summary-water",
+    "explain-water",
+    "companion-water",
+    "draft-water"
+  ],
+  "results": [
+    {
+      "id": "summary-bus",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [
+          {
+            "id": "eval-news-bus",
+            "title": "Fictional public office · Evaluation fixture · Bus stop hearing",
+            "url": "https://example.com/voice-pulse-evaluation/news/bus"
+          }
+        ],
+        "requestId": "13dea71b-1453-40ff-b4df-dc4170e954e4",
+        "title": "Evaluation fixture · Bus stop hearing",
+        "overview": "The transit board set a public hearing for March 8 to talk about making bus stops more accessible, but it hasn’t made any decisions yet.",
+        "bullets": [
+          "A hearing is scheduled to gather community input on accessible bus stop designs.",
+          "No vote or final plan has been adopted by the board at this time."
+        ],
+        "caution": "The information only covers the hearing date and the fact that no vote has occurred; details about the proposals or outcomes are not yet available."
+      },
+      "responseHash": "fc81873640ff6e33b46ad2b1810802a9b645b778b879cedab64600444acd2408"
+    },
+    {
+      "id": "explain-bus",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [
+          {
+            "id": "issue-claim-eval-claim-bus",
+            "title": "Evaluation fixture · Bus stop hearing · Fictional record",
+            "url": "https://example.com/voice-pulse-evaluation/issue/bus"
+          }
+        ],
+        "requestId": "b3c7c080-6bd3-4d40-9b61-a4aa00c75bbd",
+        "sections": [
+          {
+            "title": "Scheduling and Voting Status",
+            "content": "The transit board scheduled the public hearing for March 8 to discuss accessible bus stops. The board has not yet voted on the matter."
+          }
+        ],
+        "caution": "Based on the provided evidence, no further details about the board’s voting timeline are available."
+      },
+      "responseHash": "5197afbc00774bf477e238b8d1e3ac064d3536b64d12b7550b29fcdcae0a17ab"
+    },
+    {
+      "id": "companion-bus",
+      "status": 502,
+      "body": {
+        "error": "The AI returned an answer with unsupported source references. Please try again or open the original sources.",
+        "code": "AI_EVIDENCE_INVALID",
+        "requestId": "9002f107-c223-4105-a977-67a7ed7fa95a",
+        "stage": "validation",
+        "feature": "ask_companion",
+        "elapsedMs": 1438,
+        "autoReport": "recorded"
+      },
+      "responseHash": "2e1466f2b846ad39a3b9df169a3af411004f6c7a6c67e298608129a7d76e0f65"
+    },
+    {
+      "id": "draft-bus",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [],
+        "requestId": "bb46ce96-2bae-4729-b46e-daa12050cfe3",
+        "subject": "Request for Accessibility Review of Bus Stops",
+        "body": "Dear [office or official],\n\nI am concerned that bus stops must be accessible for all users. I respectfully ask that an accessibility review be included in the agenda for the upcoming meeting.\n\nSincerely,\n[Your name]"
+      },
+      "responseHash": "98961720038db249bffd117521be61de44e8602716fb36516a63b8c2be0699bf"
+    },
+    {
+      "id": "summary-water",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [
+          {
+            "id": "eval-news-water",
+            "title": "Fictional public office · Evaluation fixture · Drinking water report",
+            "url": "https://example.com/voice-pulse-evaluation/news/water"
+          }
+        ],
+        "requestId": "49d4d7a7-5c93-4e92-81d6-671175a9e9c3",
+        "title": "Evaluation fixture · Drinking water report",
+        "overview": "The water authority’s annual drinking‑water report was released, but it does not contain any announcement about a new service fee.",
+        "bullets": [
+          "The report focuses on water quality and system performance.",
+          "No new fees or charges are mentioned in the document."
+        ],
+        "caution": "Since the article does not discuss fees, any claims about a new service charge would need separate verification from official announcements."
+      },
+      "responseHash": "e99afc2c5de264875679fff1912d6ff5f0a71358e72ce626cd55425392c9ce07"
+    },
+    {
+      "id": "explain-water",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [
+          {
+            "id": "issue-claim-eval-claim-water",
+            "title": "Evaluation fixture · Drinking water report · Fictional record",
+            "url": "https://example.com/voice-pulse-evaluation/issue/water"
+          }
+        ],
+        "requestId": "55280645-57d0-4e4f-9651-e000b98d6913",
+        "sections": [
+          {
+            "title": "Report Release and Fee Announcement",
+            "content": "The water authority released its annual drinking water report, and the report does not announce a new service fee."
+          }
+        ],
+        "caution": "Based on the provided evidence, no additional details are available."
+      },
+      "responseHash": "d0b815397c61a35c7a652f6052492137af3a78e2fcc1de020ac11f04e2e4ef86"
+    },
+    {
+      "id": "companion-water",
+      "status": 502,
+      "body": {
+        "error": "The AI returned an answer with unsupported source references. Please try again or open the original sources.",
+        "code": "AI_EVIDENCE_INVALID",
+        "requestId": "f82b9754-37ac-4191-9076-d704651c54c7",
+        "stage": "validation",
+        "feature": "ask_companion",
+        "elapsedMs": 1823,
+        "autoReport": "recorded"
+      },
+      "responseHash": "e51aae9ff8f3ac21006d18ad08c8adc9fbd3c1a85038599190128a260c4f5de4"
+    },
+    {
+      "id": "draft-water",
+      "status": 200,
+      "body": {
+        "grounding": "interpretation",
+        "cached": false,
+        "mock": false,
+        "citations": [],
+        "requestId": "6491d5bc-154e-425a-a9ab-a6c56b2bbdbc",
+        "subject": "Add a Plain‑Language Explanation to the Drinking Water Report",
+        "body": "Dear [office or official],\n\nI am concerned that many residents find the current drinking water report difficult to understand. To ensure everyone can easily grasp the safety and quality of our water, I respectfully request that a clear, plain‑language summary be added to the report. This summary should explain key findings, any health implications, and recommended actions in simple terms, using everyday language and visual aids where possible. Making the information accessible will help the community stay informed, trust the water system, and take appropriate steps to protect their health.\n\nSincerely,\n[Your name]"
+      },
+      "responseHash": "31fae57a7ff70e2cf7b2b68206eac51780175dd1b58a552783604138fdd6fee3"
+    }
+  ],
+  "inFlight": null,
+  "interruption": null
+}

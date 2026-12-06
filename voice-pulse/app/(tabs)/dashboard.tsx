@@ -6,6 +6,7 @@ import { Bookmark, FileText, Newspaper, UserRound } from 'lucide-react-native';
 import { useAuth } from '../../lib/auth-context';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { getSavedArticles, getSavedDrafts, getSavedIssues, removeSavedIssue } from '../../lib/storage';
+import { useIssueCatalog } from '../../services/issue-catalog';
 import type { IssueRecord } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Article } from '../../types';
@@ -17,6 +18,8 @@ export default function DashboardScreen() {
   const [savedIssues, setSavedIssues] = useState<IssueRecord[]>([]);
   const [drafts, setDrafts] = useState<{ id: string; subject: string; body: string; createdAt: string }[]>([]);
   const [loadError, setLoadError] = useState('');
+  const catalog = useIssueCatalog();
+  const catalogById = new Map(catalog.records.map((issue) => [issue.id, issue]));
 
   const removeUnavailableIssue = async (issueId: string) => {
     try {
@@ -122,25 +125,29 @@ export default function DashboardScreen() {
                 <Button mode="text" onPress={() => router.push('/issues')} style={styles.emptyAction}>Browse issues</Button>
               </View>
             ) : (
-              savedIssues.map((issue) => (
-                <View key={issue.id} style={styles.savedIssueRow}>
-                  {issue.catalogMissing ? (
-                    <>
-                      <Text style={styles.empty}>{issue.title}</Text>
-                      <Button mode="text" onPress={() => void removeUnavailableIssue(issue.id)}>Remove saved record</Button>
-                    </>
-                  ) : (
-                    <Button
-                      mode="text"
-                      onPress={() => router.push({ pathname: '/issues/[id]', params: { id: issue.id } })}
-                      style={styles.rowButton}
-                      labelStyle={styles.rowButtonLabel}
-                    >
-                      {issue.title}
-                    </Button>
-                  )}
-                </View>
-              ))
+              savedIssues.map((issue) => {
+                const latest = catalogById.get(issue.id);
+                const available = latest || (!issue.catalogMissing && catalog.source === 'bundled');
+                return (
+                  <View key={issue.id} style={styles.savedIssueRow}>
+                    {!available ? (
+                      <>
+                        <Text style={styles.empty}>{issue.title}</Text>
+                        <Button mode="text" onPress={() => void removeUnavailableIssue(issue.id)}>Remove saved record</Button>
+                      </>
+                    ) : (
+                      <Button
+                        mode="text"
+                        onPress={() => router.push({ pathname: '/issues/[id]', params: { id: issue.id } })}
+                        style={styles.rowButton}
+                        labelStyle={styles.rowButtonLabel}
+                      >
+                        {latest?.title ?? issue.title}
+                      </Button>
+                    )}
+                  </View>
+                );
+              })
             )}
           </Card.Content>
         </Card>

@@ -1,20 +1,38 @@
-import { Link, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { Link, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text } from 'react-native-paper';
 import BackButton from '../../components/BackButton';
+import { issueClaimStatus } from '../../data/issue-claims';
 import { getSavedIssues, removeSavedIssue, saveIssue } from '../../lib/storage';
 import { useAuth } from '../../lib/auth-context';
-import { getIssueById, type IssueRecord } from '../../services/issues';
+import { useIssueCatalog } from '../../services/issue-catalog';
+import { requestApi } from '../../services/client-api';
+import type { IssueRecord } from '../../services/issues';
+import { formatNewsDate } from '../../services/news';
+import type { Article } from '../../types';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
 export default function IssueDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, loading: authLoading, syncing } = useAuth();
-  const [issue, setIssue] = useState<IssueRecord | null>(null);
+  const { records, source, downloadedAt, loading: catalogLoading } = useIssueCatalog();
+  const issue = records.find((record) => record.id === id);
   const [saved, setSaved] = useState(false);
   const [storageError, setStorageError] = useState('');
+  const [related, setRelated] = useState<{ issueId: string; stories: Pick<Article, 'id' | 'title' | 'sourceName' | 'publishedAt'>[] }>();
+
+  useFocusEffect(useCallback(() => {
+    if (!id) return;
+    let active = true;
+    setRelated(undefined);
+    void requestApi<{ relatedStories: NonNullable<typeof related>['stories'] }>(`/api/issues/${encodeURIComponent(id)}`, undefined, 5_000)
+      .then(({ relatedStories }) => {
+        if (active && Array.isArray(relatedStories)) setRelated({ issueId: id, stories: relatedStories });
+      }).catch(() => undefined);
+    return () => { active = false; };
+  }, [id]));
 
   useEffect(() => {
     if (authLoading || syncing) {
@@ -25,9 +43,6 @@ export default function IssueDetailScreen() {
     setSaved(false);
     setStorageError('');
     void (async () => {
-      const selected = id ? getIssueById(id) : undefined;
-      setIssue(selected ?? null);
-
       try {
         const savedIssues = await getSavedIssues<IssueRecord>();
         if (active) {
@@ -48,7 +63,7 @@ export default function IssueDetailScreen() {
     return (
       <View style={styles.emptyState}>
         <BackButton />
-        <Text variant="headlineMedium">Issue not found</Text>
+        <Text variant="headlineMedium">{catalogLoading ? 'Loading issue…' : 'Issue not found'}</Text>
       </View>
     );
   }
@@ -81,6 +96,12 @@ export default function IssueDetailScreen() {
         <BackButton />
         <Text variant="headlineMedium" style={styles.heading}>{issue.title}</Text>
         <Text style={styles.category}>{issue.category}</Text>
+        <Text style={styles.caption}>{source === 'cached' ? 'Saved catalog copy · ' : ''}
+          {issue.claims?.length ? 'Source checks are shown for each claim' : 'Awaiting individual verification'}</Text>
+        {source === 'cached' ? <Text accessibilityLiveRegion="polite" style={styles.caption}>
+          {downloadedAt ? `Last downloaded ${new Date(downloadedAt).toLocaleString()}. ` : 'Download date unavailable. '}
+          {catalogLoading ? 'Checking for updates…' : 'Updates could not be checked. Reconnect to check for updates.'}
+        </Text> : null}
 
         <View style={styles.actionRow}>
           <Button mode="contained" buttonColor={saved ? colors.secondary : colors.primary} onPress={() => void toggleSave()} style={styles.primaryButton}>
@@ -98,6 +119,47 @@ export default function IssueDetailScreen() {
             <Text style={styles.bodyText}>{issue.summary}</Text>
           </Card.Content>
         </Card>
+
+        {related?.issueId === issue.id && related.stories.length ? (
+          <Card style={styles.card}>
+            <Card.Content style={styles.cardContent}>
+              <Text variant="titleMedium" style={styles.sectionTitle}>Related Civic News</Text>
+              {related.stories.map((story) => (
+                <View key={story.id}>
+                  <Link href={{ pathname: '/story/[id]', params: { id: story.id } }} style={styles.backLink}>{story.title}</Link>
+                  <Text style={styles.caption}>{[story.sourceName, formatNewsDate(story.publishedAt)].filter(Boolean).join(' · ')}</Text>
+                </View>
+              ))}
+            </Card.Content>
+          </Card>
+        ) : null}
+
+        {issue.claims?.length ? (
+          <Card style={styles.card}>
+            <Card.Content style={styles.cardContent}>
+              <Text variant="titleMedium" style={styles.sectionTitle}>Reviewed claims</Text>
+              {issue.claims.map((claim) => {
+                const status = issueClaimStatus(claim);
+                return (
+                  <View key={claim.id}>
+                    <Text style={styles.bodyText}>{claim.statement}</Text>
+                    <Text style={styles.caption}>Source checked {formatNewsDate(claim.verifiedAt)} · {claim.sourceLocation}</Text>
+                    {claim.closesOn ? <Text style={styles.caption}>Closes {formatNewsDate(claim.closesOn)}</Text> : null}
+                    {status !== 'current' ? <Text style={styles.caption}>
+                      {status === 'expired' ? 'Participation closed' : 'Source check due'}
+                    </Text> : null}
+                    {!claim.participation || status === 'current' ? (
+                      <Button mode="text" onPress={() => void Linking.openURL(claim.sourceUrl)}
+                        style={styles.sourceButton} labelStyle={styles.linkText}>
+                        {claim.participation ? 'Open official participation page' : 'Open official source'}
+                      </Button>
+                    ) : null}
+                  </View>
+                );
+              })}
+            </Card.Content>
+          </Card>
+        ) : null}
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>

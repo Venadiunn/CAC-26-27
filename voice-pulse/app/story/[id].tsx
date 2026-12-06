@@ -7,12 +7,15 @@ import AiResponseDetails from '../../components/AiResponseDetails';
 import { getSavedArticles, removeSavedArticle, saveArticle } from '../../lib/storage';
 import { aiMode, aiNotice, generateArticleSummary, liveAiEnabled, type ArticleSummary } from '../../services/ai';
 import { formatNewsDate, getArticleById, getCachedNews } from '../../services/news';
+import { ApiError } from '../../services/client-api';
+import { useIssueCatalog } from '../../services/issue-catalog';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Article } from '../../types';
 
 export default function StoryDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { records } = useIssueCatalog();
   const [article, setArticle] = useState<Article | null>(null);
   const [summary, setSummary] = useState<ArticleSummary | null>(null);
   const [saved, setSaved] = useState(false);
@@ -34,11 +37,12 @@ export default function StoryDetailScreen() {
       try {
         const selected = id ? await getArticleById(id) : undefined;
         if (!active) return;
-        setArticle(selected ?? local ?? null);
+        setArticle(selected ?? null);
         setCurrent(Boolean(selected));
       } catch (cause) {
         if (!active) return;
-        const cached = local ?? (await getCachedNews(cause))?.articles.find((item) => item.id === id);
+        const restricted = cause instanceof ApiError && (cause.status === 401 || cause.status === 403);
+        const cached = restricted ? undefined : local ?? (await getCachedNews(cause))?.articles.find((item) => item.id === id);
         if (!active) return;
         setArticle(cached ?? null);
         setCurrent(false);
@@ -59,6 +63,10 @@ export default function StoryDetailScreen() {
         <BackButton />
         <Text variant="headlineMedium">{loading ? 'Loading story…' : error || 'Story not found'}</Text>
         {error ? <Button onPress={() => setReload((value) => value + 1)}>Try again</Button> : null}
+        {saved && !loading && id ? <Button onPress={() => {
+          void removeSavedArticle<Article>((item) => item.id === id)
+            .then(() => setSaved(false)).catch(() => setError('Could not remove the saved story.'));
+        }}>Remove saved story</Button> : null}
       </View>
     );
   }
@@ -86,6 +94,7 @@ export default function StoryDetailScreen() {
   };
   const date = formatNewsDate(article.publishedAt);
   const canSummarize = liveAiEnabled && current && (aiMode === 'fixture' || Boolean(article.evidence?.length));
+  const relatedIssues = current ? records.filter(({ id }) => article.relatedIssueIds?.includes(id)) : [];
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -113,6 +122,17 @@ export default function StoryDetailScreen() {
           <Button key={source.url} onPress={() => void Linking.openURL(source.url)
             .catch(() => setError('Could not open the supporting source.'))}>{source.title}</Button>
         ))}
+
+        {relatedIssues.length ? (
+          <Card style={styles.card}>
+            <Card.Content style={styles.cardContent}>
+              <Text variant="titleMedium" style={styles.sectionTitle}>Related issues</Text>
+              {relatedIssues.map((issue) => (
+                <Link key={issue.id} href={{ pathname: '/issues/[id]', params: { id: issue.id } }} style={styles.link}>{issue.title}</Link>
+              ))}
+            </Card.Content>
+          </Card>
+        ) : null}
 
         {article.evidence?.length ? <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>

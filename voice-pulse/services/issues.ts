@@ -1,4 +1,5 @@
 import { issueCatalog, issueCategories } from '../data/issues-data.js';
+import type { IssueGuide } from '../types';
 
 export type IssueSource = {
   name: string;
@@ -18,10 +19,14 @@ export type IssueRecord = {
   sources: IssueSource[];
   relatedIssues: string[];
   lastVerified: string;
+  verificationStatus?: IssueGuide['verificationStatus'];
+  claims?: IssueGuide['claims'];
   catalogMissing?: boolean;
 };
 
-export const issueRecords: IssueRecord[] = issueCatalog as IssueRecord[];
+export const issueRecords: IssueRecord[] = issueCatalog.map((issue) => ({
+  ...issue, lastVerified: '', verificationStatus: 'awaiting-review',
+}));
 export const ISSUE_CATEGORIES = issueCategories;
 
 export function getIssueById(id: string): IssueRecord | undefined {
@@ -93,10 +98,14 @@ function matchesNormalizedText(sourceText: string, query: string): boolean {
   });
 }
 
-export function searchIssues(query: string, filters: { category?: string; governmentLevel?: string; subtopic?: string; affectedGroup?: string } = {}) {
+export function searchIssues(
+  query: string,
+  filters: { category?: string; governmentLevel?: string; subtopic?: string; affectedGroup?: string } = {},
+  records = issueRecords,
+) {
   const normalizedQuery = normalizeIssueText(query);
 
-  const filtered = issueRecords.filter((issue) => {
+  const filtered = records.filter((issue) => {
     if (filters.category && issue.category !== filters.category) {
       return false;
     }

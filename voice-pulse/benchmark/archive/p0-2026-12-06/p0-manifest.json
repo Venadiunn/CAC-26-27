@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "p0-2026-12-06",
+  "frozenOn": "2026-12-06",
+  "files": {
+    "sources.json": "96ac6af741372e956a7a47075744136c57996ff07e82d31fc3bb0411d6bacce1",
+    "cases.json": "5ca2dea94c6bbb34264d9b0dcb28fca5691037c82bdc2bb8d051de8959f566db",
+    "document-holdout.json": "ccbc1b4bc7e66e0c19eaf542a4487a6e765642c7db722704070fb6727085dd73"
+  },
+  "coreDigest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+  "withDocumentsDigest": "8b1db6aadaa6027cf29ba813d10d26cfae59755bec3d9ea57fe07920d8a0c507",
+  "historicalRuns": "Keep older result digests unchanged; they are not current paired evidence."
+}

@@ -1,3 +1,51 @@
+export type IssueClaimDraft = {
+  statement: string;
+  sourceUrl: string;
+  sourceLocation: string;
+  participation: boolean;
+  closesOn: string | null;
+};
+
+export type IssueClaim = IssueClaimDraft & { id: string; verifiedAt: string };
+
+export type IssueClaimProposal = {
+  id: string;
+  issueId: string;
+  issueTitle: string;
+  previous: IssueClaim | null;
+  proposed: IssueClaimDraft | null;
+  stale: boolean;
+};
+
+export type IssueSourceChange = {
+  id: number;
+  issueId: string;
+  issueTitle: string;
+  sourceUrl: string;
+  kind: 'content' | 'missing' | 'restored';
+  detectedAt: string;
+};
+
+export type IssueSummary = {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  verificationStatus: 'awaiting-review' | 'has-reviewed-claims';
+  lastVerifiedAt: string | null;
+};
+
+export type IssueGuide = IssueSummary & {
+  subtopics: string[];
+  keywords: string[];
+  governmentLevels: string[];
+  affectedGroups: string[];
+  policyQuestions: string[];
+  sources: { name: string; url: string }[];
+  relatedIssues: string[];
+  claims: IssueClaim[];
+};
+
 export type Article = {
   id: string;
   title: string;

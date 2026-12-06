@@ -1,0 +1,173 @@
+{
+  "environment": "staging",
+  "auditEndpoint": "https://review-staging.voicepulse.us/api/review/issue-claim-audit",
+  "auditAsOf": "2026-12-06T07:23:46.619Z",
+  "method": "Current official pages read by the implementation agent; exact claims submitted and approved through owner-authorized protected UI. Summary transcribed from the live protected audit.",
+  "claimsChecked": 10,
+  "claimsVerified": 10,
+  "passesClaimFreshnessCheck": true,
+  "fullP3GatePassed": false,
+  "productionCutover": false,
+  "guides": [
+    {
+      "id": "education-school-funding-formulas",
+      "revision": 108,
+      "claims": [
+        {
+          "id": "5a6f2786-9008-4153-a16f-1c19758e21b6",
+          "statement": "Missouri DESE’s School Finance section calculates and distributes Basic Formula payments to local school districts and charter schools.",
+          "sourceUrl": "https://dese.mo.gov/financial-admin-services/school-finance",
+          "sourceLocation": "School Finance, introductory paragraph",
+          "verifiedAt": "2026-12-06T07:20:11.578Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "education-student-voice-in-school-policy",
+      "revision": 109,
+      "claims": [
+        {
+          "id": "c0230a65-2927-4718-94d5-7216120c9c47",
+          "statement": "Missouri’s Special Education Advisory Panel holds quarterly public meetings with time for public comment. This is a state special-education panel, not a local school board. Its comment instructions say to leave out information that identifies a child or other individuals. Check the panel page for current meeting details.",
+          "sourceUrl": "https://dese.mo.gov/contact-special-education-advisory-panel",
+          "sourceLocation": "Public Comments to Missouri’s Special Education Advisory Panel",
+          "verifiedAt": "2026-12-06T07:20:41.429Z",
+          "participation": true,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "environment-drinking-water-quality",
+      "revision": 114,
+      "claims": [
+        {
+          "id": "02865386-06de-4776-ad79-0239bba8afaf",
+          "statement": "Missouri DNR provides a lookup for Consumer Confidence Reports from public water systems. Use its Find your Public Water System Consumer Confidence Report link to locate the report for your system.",
+          "sourceUrl": "https://dnr.mo.gov/water/what-were-doing/reports/consumer-confidence",
+          "sourceLocation": "Search Consumer Confidence Reports",
+          "verifiedAt": "2026-12-06T07:22:03.255Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "environment-flood-mitigation",
+      "revision": 115,
+      "claims": [
+        {
+          "id": "3ad496ac-8ac3-4875-a17f-fb432db2396b",
+          "statement": "Missouri’s State Emergency Management Agency directs residents interested in mitigation grants, such as flood buyouts, to ask their local government. Check with that government about the current process and available programs.",
+          "sourceUrl": "https://sema.dps.mo.gov/programs/mitigation_management.php",
+          "sourceLocation": "Mitigation Management overview: guidance for the general public",
+          "verifiedAt": "2026-12-06T07:22:22.364Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "government-and-civic-engagement-legislative-bill-tracking",
+      "revision": 107,
+      "claims": [
+        {
+          "id": "a37eecd2-32cc-4722-bba3-09ed937d4fb0",
+          "statement": "The Missouri Senate Bill Search lets you search by bill number without spaces, a word or phrase without quotation marks, a statute reference, or a legislative research (LR) number. Use the session selector when searching legislation from a different session.",
+          "sourceUrl": "https://www.senate.mo.gov/billtracking/bills/billsearch",
+          "sourceLocation": "Bill Search: session selector and search instructions",
+          "verifiedAt": "2026-12-06T07:15:56.977Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "government-and-civic-engagement-public-comment-processes",
+      "revision": 106,
+      "claims": [
+        {
+          "id": "20f5287d-06f5-43e3-8461-e48ec532355a",
+          "statement": "For a proposed Missouri administrative rule, submit comments to the agency proposing the rule, not to the Secretary of State Administrative Rules Division. The proposal gives the receiving agency or entity, submission address, and comment deadline. Check that specific proposal before sending comments.",
+          "sourceUrl": "https://www.sos.mo.gov/adrules/faqs",
+          "sourceLocation": "Administrative Rules FAQs, Filing Rules, question 12",
+          "verifiedAt": "2026-12-06T07:15:29.475Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "mental-health-community-mental-health-funding",
+      "revision": 110,
+      "claims": [
+        {
+          "id": "73f3ee91-f55f-4d6c-b7cc-1dc16c9c3134",
+          "statement": "Community coalitions must register annually with Missouri’s Division of Behavioral Health to be considered for its state funding. A coalition can contact its Prevention Resource Center to start registration and get help completing the application.",
+          "sourceUrl": "https://dmh.mo.gov/behavioral-health/prevention/community-coalition-registration",
+          "sourceLocation": "Policy, Process, and Application",
+          "verifiedAt": "2026-12-06T07:20:58.072Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "mental-health-school-counselor-availability",
+      "revision": 111,
+      "claims": [
+        {
+          "id": "47f7fa87-f7e8-4a27-8969-254727234005",
+          "statement": "Missouri DESE’s school counseling curriculum covers academic, career, and interpersonal and intrapersonal development. DESE describes school counselors and teachers working together to deliver it.",
+          "sourceUrl": "https://oembed-dese.mo.gov/college-career-readiness/school-counseling",
+          "sourceLocation": "K-12 Missouri School Counseling Learning Standards and School Counseling Curriculum",
+          "verifiedAt": "2026-12-06T07:21:15.273Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "technology-and-ai-ai-use-in-classrooms",
+      "revision": 113,
+      "claims": [
+        {
+          "id": "55e80dc7-857c-4014-8b72-1cfa910e8b71",
+          "statement": "Missouri DESE’s computer science page links AI literacy implementation resources and artificial intelligence guidance for education agencies. Check your district’s own policies for classroom requirements.",
+          "sourceUrl": "https://dese.mo.gov/college-career-readiness/curriculum/computer-science",
+          "sourceLocation": "Artificial Intelligence Literacy and Artificial Intelligence Guidance",
+          "verifiedAt": "2026-12-06T07:21:46.883Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    },
+    {
+      "id": "technology-and-ai-broadband-access-and-the-digital-divide",
+      "revision": 112,
+      "claims": [
+        {
+          "id": "a97d6f64-1405-417c-bb24-d551b8adec88",
+          "statement": "Missouri’s Broadband Equity, Access, and Deployment program uses competitive grants to help expand internet service to unserved and underserved areas and community anchor institutions.",
+          "sourceUrl": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+          "sourceLocation": "Description",
+          "verifiedAt": "2026-12-06T07:21:32.222Z",
+          "participation": false,
+          "closesOn": null,
+          "exactApproval": true
+        }
+      ]
+    }
+  ]
+}

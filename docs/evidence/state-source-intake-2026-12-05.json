@@ -1,0 +1,291 @@
+{
+  "original": {
+    "checkedAt": "2026-12-06T01:33:46.068Z",
+    "results": [
+      {
+        "id": "ded-broadband",
+        "endpoint": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+        "robotStatus": 200,
+        "robotHash": "fbb9e50dc760db7ccf06a498c56f78f170ae0e5cf51d576c0dd2b54831714ede",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 98567,
+        "responseHash": "67362e981aa6500a4a6dedfc6b1bab29702f4b4e5832dd745d5ed1dccc41020d"
+      },
+      {
+        "id": "dese-board",
+        "endpoint": "https://dese.mo.gov/state-board-education/agendas-minutes-recordings",
+        "robotStatus": 200,
+        "robotHash": "6c7562183b5dd492acd49172ae8df6e628d3d6b8b0f6cc16e103700fe364c3ab",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 66271,
+        "responseHash": "b5a9b573ae8cbfb7dc3c5e133d710d56dfc2431be4d3df777307df50cc46473d"
+      },
+      {
+        "id": "dese-finance",
+        "endpoint": "https://dese.mo.gov/school-finance-memos",
+        "robotStatus": 200,
+        "robotHash": "6c7562183b5dd492acd49172ae8df6e628d3d6b8b0f6cc16e103700fe364c3ab",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "id": "dnr-calendar",
+        "endpoint": "https://dnr.mo.gov/calendar",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "id": "dnr-notices",
+        "endpoint": "https://dnr.mo.gov/public-notices-comments",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "fetch failed"
+      },
+      {
+        "id": "mo-dmh",
+        "endpoint": "https://dmh.mo.gov/about/commission/meeting-information",
+        "robotStatus": 200,
+        "robotHash": "fbb9e50dc760db7ccf06a498c56f78f170ae0e5cf51d576c0dd2b54831714ede",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 123811,
+        "responseHash": "f5f6f932b7960bf814c4730f2ada2dcf254367befec0228f7543701cf5e21147"
+      },
+      {
+        "id": "mo-senate",
+        "endpoint": "https://www.senate.mo.gov/BillTracking/Actions/DailyActions?session=R&year=2027",
+        "robotStatus": 200,
+        "robotHash": "6d8c8af5a93aa03abce77b4265821ccf1bd467879fe77c99b76084d78064abaa",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=utf-8",
+        "redirect": null,
+        "bytes": 23948,
+        "responseHash": "dd99f8a7535faa31c77ec1909dc80c6246c4d4b276cd7da61d8b11ca5358f8ec"
+      },
+      {
+        "id": "mo-sos",
+        "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+        "robotStatus": 200,
+        "robotHash": "04f50b1bc52d4ab179745658c45c448e5166f12d4cbead53ce505b04ccef6db2",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "The operation was aborted due to timeout"
+      }
+    ]
+  },
+  "retry": {
+    "checkedAt": "2026-12-06T01:52:30.612Z",
+    "results": [
+      {
+        "id": "dese-finance",
+        "endpoint": "https://dese.mo.gov/school-finance-memos",
+        "robotStatus": 200,
+        "robotHash": "6c7562183b5dd492acd49172ae8df6e628d3d6b8b0f6cc16e103700fe364c3ab",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 76030,
+        "responseHash": "2601f6f69c390177bc83775b7317ea8a2f57c83fb0b77ff622cd7dd69e16f1de"
+      },
+      {
+        "id": "dnr-calendar",
+        "endpoint": "https://dnr.mo.gov/calendar",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 129215,
+        "responseHash": "3916cb348a2d498e1e4725603c60e31fac307c36d148daeaa679b9a0b24d38d0"
+      },
+      {
+        "id": "dnr-notices",
+        "endpoint": "https://dnr.mo.gov/public-notices-comments",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 154750,
+        "responseHash": "7079042ce54d036b3445ec7fafcef2ba0c7d95d09d767afe0fcf54e72a9a0611"
+      },
+      {
+        "id": "mo-sos",
+        "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+        "robotStatus": 200,
+        "robotHash": "04f50b1bc52d4ab179745658c45c448e5166f12d4cbead53ce505b04ccef6db2",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "The operation was aborted due to timeout"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ded-broadband",
+      "endpoint": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+      "eligible": true,
+      "latest": {
+        "id": "ded-broadband",
+        "endpoint": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+        "robotStatus": 200,
+        "robotHash": "fbb9e50dc760db7ccf06a498c56f78f170ae0e5cf51d576c0dd2b54831714ede",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 98567,
+        "responseHash": "67362e981aa6500a4a6dedfc6b1bab29702f4b4e5832dd745d5ed1dccc41020d"
+      }
+    },
+    {
+      "id": "dese-board",
+      "endpoint": "https://dese.mo.gov/state-board-education/agendas-minutes-recordings",
+      "eligible": true,
+      "latest": {
+        "id": "dese-board",
+        "endpoint": "https://dese.mo.gov/state-board-education/agendas-minutes-recordings",
+        "robotStatus": 200,
+        "robotHash": "6c7562183b5dd492acd49172ae8df6e628d3d6b8b0f6cc16e103700fe364c3ab",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 66271,
+        "responseHash": "b5a9b573ae8cbfb7dc3c5e133d710d56dfc2431be4d3df777307df50cc46473d"
+      }
+    },
+    {
+      "id": "dese-finance",
+      "endpoint": "https://dese.mo.gov/school-finance-memos",
+      "eligible": true,
+      "latest": {
+        "id": "dese-finance",
+        "endpoint": "https://dese.mo.gov/school-finance-memos",
+        "robotStatus": 200,
+        "robotHash": "6c7562183b5dd492acd49172ae8df6e628d3d6b8b0f6cc16e103700fe364c3ab",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 76030,
+        "responseHash": "2601f6f69c390177bc83775b7317ea8a2f57c83fb0b77ff622cd7dd69e16f1de"
+      }
+    },
+    {
+      "id": "dnr-calendar",
+      "endpoint": "https://dnr.mo.gov/calendar",
+      "eligible": true,
+      "latest": {
+        "id": "dnr-calendar",
+        "endpoint": "https://dnr.mo.gov/calendar",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 129215,
+        "responseHash": "3916cb348a2d498e1e4725603c60e31fac307c36d148daeaa679b9a0b24d38d0"
+      }
+    },
+    {
+      "id": "dnr-notices",
+      "endpoint": "https://dnr.mo.gov/public-notices-comments",
+      "eligible": true,
+      "latest": {
+        "id": "dnr-notices",
+        "endpoint": "https://dnr.mo.gov/public-notices-comments",
+        "robotStatus": 200,
+        "robotHash": "6d59f13469d5bf4a6cd4e559d15b1aca51ef458310f1492fa067b5c5bd2edb66",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 154750,
+        "responseHash": "7079042ce54d036b3445ec7fafcef2ba0c7d95d09d767afe0fcf54e72a9a0611"
+      }
+    },
+    {
+      "id": "mo-dmh",
+      "endpoint": "https://dmh.mo.gov/about/commission/meeting-information",
+      "eligible": true,
+      "latest": {
+        "id": "mo-dmh",
+        "endpoint": "https://dmh.mo.gov/about/commission/meeting-information",
+        "robotStatus": 200,
+        "robotHash": "fbb9e50dc760db7ccf06a498c56f78f170ae0e5cf51d576c0dd2b54831714ede",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "redirect": null,
+        "bytes": 123811,
+        "responseHash": "f5f6f932b7960bf814c4730f2ada2dcf254367befec0228f7543701cf5e21147"
+      }
+    },
+    {
+      "id": "mo-senate",
+      "endpoint": "https://www.senate.mo.gov/BillTracking/Actions/DailyActions?session=R&year=2027",
+      "eligible": true,
+      "latest": {
+        "id": "mo-senate",
+        "endpoint": "https://www.senate.mo.gov/BillTracking/Actions/DailyActions?session=R&year=2027",
+        "robotStatus": 200,
+        "robotHash": "6d8c8af5a93aa03abce77b4265821ccf1bd467879fe77c99b76084d78064abaa",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "status": 200,
+        "type": "text/html; charset=utf-8",
+        "redirect": null,
+        "bytes": 23948,
+        "responseHash": "dd99f8a7535faa31c77ec1909dc80c6246c4d4b276cd7da61d8b11ca5358f8ec"
+      }
+    },
+    {
+      "id": "mo-sos",
+      "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+      "eligible": false,
+      "latest": {
+        "id": "mo-sos",
+        "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+        "robotStatus": 200,
+        "robotHash": "04f50b1bc52d4ab179745658c45c448e5166f12d4cbead53ce505b04ccef6db2",
+        "allowed": true,
+        "crawlDelaySeconds": 10,
+        "error": "The operation was aborted due to timeout"
+      }
+    }
+  ],
+  "scope": "Staging metadata polling only. No article body retention, model processing, or automatic publication. Robots checks do not establish a reuse license."
+}

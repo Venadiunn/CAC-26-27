@@ -5,7 +5,7 @@ import { Button, Card, Text, TextInput } from 'react-native-paper';
 import BackButton from '../components/BackButton';
 import AiResponseDetails from '../components/AiResponseDetails';
 import { aiNotice, askCompanion, explainIssue, generateArticleSummary, liveAiEnabled } from '../services/ai';
-import { getIssueById, type IssueRecord } from '../services/issues';
+import { useIssueCatalog } from '../services/issue-catalog';
 import { getArticleById } from '../services/news';
 import { colors, layout, radii, shadows, spacing } from '../theme';
 import type { AiResponseDetails as Details, Article } from '../types';
@@ -21,24 +21,29 @@ export default function CompanionScreen() {
   const [responseDetails, setResponseDetails] = useState<Details | null>(null);
   const [loading, setLoading] = useState(false);
   const [article, setArticle] = useState<Article | null>(null);
-  const [issue, setIssue] = useState<IssueRecord | null>(null);
+  const { records } = useIssueCatalog();
+  const issue = records.find((record) => record.id === issueId);
 
   useEffect(() => {
     let active = true;
-    const item = issueId ? getIssueById(issueId) : undefined;
-    setIssue(item ?? null);
     setArticle(null);
-    if (item && !question) setDraft(`What should I know about ${item.title}?`);
     if (articleId) {
       void getArticleById(articleId).then((selected) => {
         if (active) setArticle(selected ?? null);
       }).catch(() => undefined);
     }
     return () => { active = false; };
-  }, [articleId, issueId, question]);
+  }, [articleId]);
+
+  useEffect(() => {
+    if (issue && !question) {
+      setDraft((previous) => previous === 'How does a bill become law in Missouri?'
+        ? `What should I know about ${issue.title}?` : previous);
+    }
+  }, [issue, question]);
 
   if (!liveAiEnabled) {
-    const catalogIssue = issueId ? getIssueById(issueId) : undefined;
+    const catalogIssue = issue;
     return (
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <View style={styles.innerWidth}>

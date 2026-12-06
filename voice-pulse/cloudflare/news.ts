@@ -1,6 +1,7 @@
 import type { Article, NewsReview, PendingArticle } from '../types/index.ts';
 import { issueCatalog } from '../data/issues-data.js';
 import { civicIssuePhrases } from '../data/news-search.ts';
+import { parseOfficialIndex } from './news-official-index.ts';
 import {
   articleText, browserText, modelAllowed, parseFeed, permittedFetch, publicationGroup, publisherLink, readText,
   SourceDenied, verifiedEvidence, waitToRender,
@@ -9,8 +10,10 @@ import {
 
 export type { ExtractionEvidence } from './news-source.ts';
 type FeedJob = { sourceId: string; windowStart: string; limit: number };
+type IntakeSource = NewsSource & { index_adapter: string | null; baseline_json: string | null };
 export type DiscoveryJob = { kind: 'discovery'; day: string; issueId: string };
-export type NewsJob = FeedJob | DiscoveryJob;
+export type IssueSourceJob = { kind: 'issue-source'; watchId: string; observedAt: string };
+export type NewsJob = FeedJob | DiscoveryJob | IssueSourceJob;
 export type NewsExtractor = (text: string) => Promise<unknown>;
 export type NewsEnv = {
   DB: D1Database;
@@ -19,6 +22,7 @@ export type NewsEnv = {
   renderMarkdown?: (url: URL, source: NewsSource) => Promise<string>;
   fetcher?: typeof fetch;
   discover?: (job: DiscoveryJob) => Promise<void>;
+  checkIssueSource?: (job: IssueSourceJob) => Promise<void>;
 };
 
 type CandidateHints = Pick<Article, 'eventDate' | 'governingBody'>;
@@ -71,7 +75,8 @@ const publicationOrder = `ORDER BY COALESCE(
   CASE WHEN v.review_json IS NULL THEN v.published_at ELSE json_extract(v.review_json, '$.publishedAt') END,
   v.approved_at
 ) DESC, a.id`;
-const windowMs = 6 * 60 * 60 * 1000;
+export const newsCron = '0 */2 * * *';
+const windowMs = 2 * 60 * 60 * 1000;
 
 export async function contentHash(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -110,6 +115,17 @@ export async function getNewsUpdatedAt(db: D1Database): Promise<string | null> {
 
 export async function getArticle(db: D1Database, id: string): Promise<Article | null> {
   const row = await db.prepare(`SELECT ${columns} ${fromPublished} AND a.id = ?`).bind(id).first<ArticleRow>();
+  return row ? toArticle(row) : null;
+}
+
+export async function getApprovedNewsVersion(db: D1Database, id: string, hash: string): Promise<Article | null> {
+  const row = await db.prepare(`
+    SELECT ${columns}
+    FROM news_articles a
+    JOIN news_sources s ON s.id = a.source_id
+    JOIN news_versions v ON v.article_id = a.id
+    WHERE a.id = ? AND v.content_hash = ? AND v.approved_at IS NOT NULL AND v.rejected_at IS NULL
+  `).bind(id, hash).first<ArticleRow>();
   return row ? toArticle(row) : null;
 }
 
@@ -209,7 +225,7 @@ export async function approveNews(
       )
     `).bind(id, versionHash, id, versionHash, time),
   ]);
-  return published.meta.changes === 1 ? await getArticle(db, id) ?? 'conflict' : 'conflict';
+  return published.meta.changes > 0 ? await getArticle(db, id) ?? 'conflict' : 'conflict';
 }
 
 export async function rejectNews(db: D1Database, id: string, versionHash: string, reviewer: string, reason: string): Promise<boolean> {
@@ -219,6 +235,21 @@ export async function rejectNews(db: D1Database, id: string, versionHash: string
     AND EXISTS (SELECT 1 FROM news_articles WHERE id = ? AND pending_hash = ?)
   `).bind(new Date().toISOString(), reviewer, reason, id, versionHash, id, versionHash).run();
   return rejected.meta.changes === 1;
+}
+
+export async function withdrawNews(db: D1Database, id: string, versionHash: string, reviewer: string, reason: string): Promise<boolean> {
+  const decisionId = crypto.randomUUID();
+  const [, updated] = await db.batch([
+    db.prepare(`
+      INSERT INTO news_withdrawals (decision_id, article_id, version_hash, reviewer, reason)
+      SELECT ?, id, published_hash, ?, ? FROM news_articles WHERE id = ? AND published_hash = ?
+    `).bind(decisionId, reviewer, reason, id, versionHash),
+    db.prepare(`
+      UPDATE news_articles SET published_hash = NULL WHERE id = ? AND published_hash = ?
+      AND EXISTS (SELECT 1 FROM news_withdrawals WHERE decision_id = ?)
+    `).bind(id, versionHash, decisionId),
+  ]);
+  return updated.meta.changes > 0;
 }
 
 export function reviewDate(value: string): string | null {
@@ -232,10 +263,18 @@ export function isMissouriOffice(url: URL): boolean {
 }
 
 export async function scheduleNews(env: NewsEnv, scheduledTime = Date.now()): Promise<number> {
-  const sources = await env.DB.prepare('SELECT id FROM news_sources WHERE enabled = 1 ORDER BY id LIMIT 10').all<{ id: string }>();
+  const windowStart = new Date(Math.floor(scheduledTime / windowMs) * windowMs).toISOString();
+  const utcHour = new Date(windowStart).getUTCHours();
+  const sources = await env.DB.prepare(`
+    SELECT s.id FROM news_sources s LEFT JOIN news_official_indexes i ON i.source_id = s.id
+    WHERE s.enabled = 1 AND (i.adapter IS NULL OR (
+      s.publisher_kind = 'official' AND s.usage_mode = 'link_only' AND length(trim(coalesce(s.permission_note, ''))) > 0
+      AND ? % i.poll_hours = 0
+    ))
+    ORDER BY s.id LIMIT 10
+  `).bind(utcHour).all<{ id: string }>();
   const count = sources.results.length;
   if (!count) return 0;
-  const windowStart = new Date(Math.floor(scheduledTime / windowMs) * windowMs).toISOString();
   await env.NEWS_QUEUE.sendBatch(sources.results.map(({ id }, index) => ({
     body: { sourceId: id, windowStart, limit: Math.floor(10 / count) + Number(index < 10 % count) },
   })));
@@ -255,13 +294,14 @@ function relatedIssues(title: string): string[] {
     .some((term) => term.length >= 8 && normalized.includes(term.toLowerCase()))).slice(0, 4).map((issue) => issue.id);
 }
 
-async function feedSelection(env: NewsEnv, source: NewsSource, job: FeedJob): Promise<FeedEntry[]> {
-  const headers = new Headers({ Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml' });
-  if (!modelAllowed(source)) {
+async function feedSelection(env: NewsEnv, source: IntakeSource, job: FeedJob): Promise<FeedEntry[]> {
+  const headers = new Headers({ Accept: source.index_adapter ? 'text/html'
+    : 'application/rss+xml, application/atom+xml, application/xml, text/xml' });
+  if (!source.index_adapter && !modelAllowed(source)) {
     if (source.etag) headers.set('If-None-Match', source.etag);
     if (source.last_modified) headers.set('If-Modified-Since', source.last_modified);
   }
-  const { response } = await permittedFetch(
+  const { response, url } = await permittedFetch(
     env.DB, source, source.feed_url, new URL(source.feed_url).pathname, headers, env.fetcher ?? fetch,
   );
   if (response.status === 304) return [];
@@ -270,26 +310,39 @@ async function feedSelection(env: NewsEnv, source: NewsSource, job: FeedJob): Pr
     if (response.status === 429 || response.status >= 500) throw new Error('The news source is temporarily unavailable.');
     throw new SourceDenied('The news feed is unavailable.');
   }
-  const items = parseFeed(await readText(response), source);
-  const eligible = [];
-  for (const item of items.slice(0, 60)) {
-    if (!modelAllowed(source)) {
-      const hash = await contentHash(JSON.stringify({ ...item, text: '' }));
-      const existing = await env.DB.prepare(`
-        SELECT 1 FROM news_versions v JOIN news_articles a ON a.id = v.article_id
-        WHERE a.canonical_url = ? AND v.content_hash = ?
-      `).bind(item.canonicalUrl, hash).first();
-      if (existing) continue;
+  const items = source.index_adapter ? await parseOfficialIndex(response, url, source, source.index_adapter, job.windowStart)
+    : parseFeed(await readText(response), source);
+  const scan = items.slice(0, 250);
+  let eligible = scan;
+  if (!modelAllowed(source) && scan.length) {
+    const versions = await Promise.all(scan.map(async (item) => ({
+      id: await contentHash(item.canonicalUrl),
+      hash: await contentHash(JSON.stringify({ ...item, text: '' })),
+    })));
+    if (source.index_adapter && source.baseline_json === null) {
+      const { meta } = await env.DB.prepare(`
+        UPDATE news_official_indexes
+        SET baseline_json = ?, baseline_at = ?
+        WHERE source_id = ? AND baseline_json IS NULL
+      `).bind(JSON.stringify(versions.map(({ hash }) => hash)), job.windowStart, source.id).run();
+      if (meta.changes) return [];
+      throw new Error('The index baseline changed while this check was running.');
     }
-    eligible.push(item);
-    if (eligible.length === job.limit) break;
+    const existing = await env.DB.prepare(`
+      SELECT v.article_id, v.content_hash FROM json_each(?) j
+      JOIN news_versions v ON v.article_id = json_extract(j.value, '$.id')
+        AND v.content_hash = json_extract(j.value, '$.hash')
+    `).bind(JSON.stringify(versions)).all<{ article_id: string; content_hash: string }>();
+    const known = new Set(existing.results.map((row) => row.content_hash));
+    for (const hash of JSON.parse(source.baseline_json ?? '[]') as string[]) known.add(hash);
+    eligible = scan.filter((_, index) => !known.has(versions[index].hash));
   }
-  // Avoid treating a full slice as the end of a backlog. The next run can read the same XML.
-  if (!eligible.length && items.length <= 60) {
+  // Persist validators after the feed's backlog is drained so later windows can catch up.
+  if (!source.index_adapter && !eligible.length && items.length === scan.length) {
     await env.DB.prepare('UPDATE news_sources SET etag = ?, last_modified = ? WHERE id = ?')
       .bind(response.headers.get('etag'), response.headers.get('last-modified'), source.id).run();
   }
-  return eligible;
+  return eligible.slice(0, job.limit);
 }
 
 export async function extractPublisherText(env: NewsEnv, source: NewsSource, url: URL, response: Response): Promise<string> {
@@ -354,12 +407,12 @@ export async function stageNewsVersion(env: NewsEnv, source: NewsSource, item: F
       )
     `).bind(hash, observedAt, articleId, observedAt, articleId, hash, fetched),
   ]);
-  return inserted.meta.changes === 1 && queued.meta.changes === 1;
+  return inserted.meta.changes > 0 && queued.meta.changes > 0;
 }
 
-async function processEntry(env: NewsEnv, source: NewsSource, item: FeedEntry, windowStart: string): Promise<void> {
+async function processEntry(env: NewsEnv, source: IntakeSource, item: FeedEntry, windowStart: string): Promise<void> {
   let text = '';
-  if (env.extract && modelAllowed(source)) {
+  if (!source.index_adapter && env.extract && modelAllowed(source)) {
     try {
       const { url, response } = await permittedFetch(
         env.DB, source, item.canonicalUrl, source.article_path, { Accept: 'text/html' }, env.fetcher ?? fetch,
@@ -369,13 +422,25 @@ async function processEntry(env: NewsEnv, source: NewsSource, item: FeedEntry, w
       if (!(error instanceof SourceDenied)) throw error;
     }
   }
-  await stageNewsVersion(env, source, item, { observedAt: windowStart, intakeKind: 'feed', text });
+  const senateIndex = source.index_adapter === 'senate-daily-actions';
+  await stageNewsVersion(env, source, item, {
+    observedAt: windowStart, intakeKind: 'feed', text,
+    issueIds: senateIndex ? ['government-and-civic-engagement-legislative-bill-tracking'] : undefined,
+    hints: senateIndex ? { governingBody: 'Missouri Senate', eventDate: item.eventDate } : undefined,
+  });
 }
 
 async function runJob(job: FeedJob, env: NewsEnv): Promise<void> {
   if (!validJob(job)) return;
   const { DB } = env;
-  const source = await DB.prepare('SELECT * FROM news_sources WHERE id = ? AND enabled = 1').bind(job.sourceId).first<NewsSource>();
+  const source = await DB.prepare(`
+    SELECT s.*, i.adapter AS index_adapter, i.baseline_json
+    FROM news_sources s LEFT JOIN news_official_indexes i ON i.source_id = s.id
+    WHERE s.id = ? AND s.enabled = 1 AND (i.adapter IS NULL OR (
+      s.publisher_kind = 'official' AND s.usage_mode = 'link_only' AND length(trim(coalesce(s.permission_note, ''))) > 0
+      AND ? % i.poll_hours = 0
+    ))
+  `).bind(job.sourceId, new Date(job.windowStart).getUTCHours()).first<IntakeSource>();
   if (!source) return;
   await DB.prepare('INSERT OR IGNORE INTO news_feed_runs (source_id, window_start) VALUES (?, ?)')
     .bind(source.id, job.windowStart).run();
@@ -392,6 +457,8 @@ async function runJob(job: FeedJob, env: NewsEnv): Promise<void> {
     return;
   }
   let completed = false;
+  let outcome = 'retrying';
+  let reason: string | null = 'A temporary intake failure will be retried.';
   try {
     let items: FeedEntry[];
     if (claim.selection_json) {
@@ -403,13 +470,18 @@ async function runJob(job: FeedJob, env: NewsEnv): Promise<void> {
     }
     for (const item of items) await processEntry(env, source, item, job.windowStart);
     completed = true;
+    outcome = 'success';
+    reason = null;
   } catch (error) {
     if (!(error instanceof SourceDenied)) throw error;
     console.warn('News source stopped by publisher or feed policy.', { sourceId: job.sourceId });
     completed = true;
+    outcome = 'manual_review';
+    reason = error.message.slice(0, 240);
   } finally {
-    await DB.prepare('UPDATE news_feed_runs SET completed = ?, lease_until = 0 WHERE source_id = ? AND window_start = ? AND lease_until = ?')
-      .bind(completed ? 1 : 0, source.id, job.windowStart, lease).run();
+    await DB.prepare(`UPDATE news_feed_runs SET completed = ?, lease_until = 0, outcome = ?, reason = ?, finished_at = ?
+      WHERE source_id = ? AND window_start = ? AND lease_until = ?`)
+      .bind(completed ? 1 : 0, outcome, reason, new Date().toISOString(), source.id, job.windowStart, lease).run();
   }
 }
 
@@ -418,12 +490,13 @@ export async function consumeNews(batch: MessageBatch<NewsJob>, env: NewsEnv): P
     try {
       if (message.body && 'kind' in message.body) {
         if (message.body.kind === 'discovery') await env.discover?.(message.body);
+        if (message.body.kind === 'issue-source') await env.checkIssueSource?.(message.body);
       } else {
         await runJob(message.body, env);
       }
       message.ack();
     } catch {
-      console.warn('Retrying a civic news intake job.', { attempt: message.attempts });
+      console.warn('Retrying a civic intake job.', { attempt: message.attempts });
       message.retry({ delaySeconds: Math.min(900, 60 * 2 ** (message.attempts - 1)) });
     }
   }

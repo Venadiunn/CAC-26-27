@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
 import { ArrowRight, Compass, Search, Sparkles } from 'lucide-react-native';
 import { liveAiEnabled } from '../../services/ai';
+import { useIssueCatalog } from '../../services/issue-catalog';
 import { ISSUE_CATEGORIES, searchIssues } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
@@ -11,13 +12,14 @@ const categories = ['All', ...ISSUE_CATEGORIES];
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { records } = useIssueCatalog();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
 
   const featuredIssues = useMemo(() => {
     const issueCategory = activeCategory === 'All' ? undefined : activeCategory;
-    return searchIssues(query, issueCategory ? { category: issueCategory } : {}).slice(0, 3);
-  }, [activeCategory, query]);
+    return searchIssues(query, { category: issueCategory }, records).slice(0, 3);
+  }, [activeCategory, query, records]);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -34,6 +36,10 @@ export default function HomeScreen() {
             Browse issues
           </Button>
         </View>
+
+        <Button mode="text" onPress={() => router.push('/progress')} style={{ alignSelf: 'flex-start' }}>
+          See our development progress
+        </Button>
 
         <TextInput
           mode="outlined"
@@ -97,7 +103,9 @@ export default function HomeScreen() {
                       mode="contained"
                       icon={liveAiEnabled ? ({ size, color }) => <Sparkles size={size} color={color} /> : undefined}
                       contentStyle={styles.iconLabelContent}
-                      onPress={() => router.push({ pathname: '/companion', params: { issueId: featuredIssues[0].id, question: featuredIssues[0].title, feature: 'explain' } })}
+                      onPress={() => router.push(liveAiEnabled
+                        ? { pathname: '/companion', params: { issueId: featuredIssues[0].id, question: featuredIssues[0].title, feature: 'explain' } }
+                        : { pathname: '/issues/[id]', params: { id: featuredIssues[0].id } })}
                       style={styles.featuredPrimaryAction}
                     >
                       {liveAiEnabled ? 'Understand issue' : 'Read issue overview'}

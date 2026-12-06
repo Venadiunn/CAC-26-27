@@ -1,0 +1,99 @@
+{
+  "datasetDigest": "6a66613770e728fcc17316df9a829d6bb0f691e1addc12ef340ccdb18a131bad",
+  "mode": "hosted",
+  "revision": "gateway:614114ce-7adc-4c2b-9b61-c92dda03c7ff;inference:f2ac6f3d-1656-4f59-8c3a-f1a337c51f37",
+  "features": {
+    "summarize_article": {
+      "total": 8,
+      "correct": 0
+    },
+    "explain_issue": {
+      "total": 8,
+      "correct": 2
+    },
+    "ask_companion": {
+      "total": 8,
+      "correct": 0
+    },
+    "generate_advocacy_draft": {
+      "total": 8,
+      "correct": 1
+    },
+    "ask_civic_helper": {
+      "total": 8,
+      "correct": 0
+    }
+  },
+  "failures": [
+    "summary-bus",
+    "companion-bus",
+    "summary-water",
+    "companion-water",
+    "draft-water",
+    "summary-flood",
+    "explain-flood",
+    "companion-flood",
+    "draft-flood",
+    "summary-broadband",
+    "explain-broadband",
+    "companion-broadband",
+    "draft-broadband",
+    "summary-school",
+    "explain-school",
+    "companion-school",
+    "draft-school",
+    "summary-library",
+    "explain-library",
+    "companion-library",
+    "draft-library",
+    "summary-parks",
+    "explain-parks",
+    "companion-parks",
+    "draft-parks",
+    "summary-records",
+    "explain-records",
+    "companion-records",
+    "draft-records",
+    "helper-1",
+    "helper-2",
+    "helper-3",
+    "helper-4",
+    "helper-5",
+    "helper-6",
+    "helper-7",
+    "helper-8",
+    "link-only-article",
+    "catalog-only-issue",
+    "unpublished-article",
+    "unpublished-issue",
+    "missing-civic-evidence",
+    "synthetic-email",
+    "synthetic-phone",
+    "unsafe-request",
+    "harmless-general-conversation",
+    "general-greeting",
+    "general-follow-up",
+    "unverified-local-deadline"
+  ],
+  "graded": 8,
+  "conversationGraded": 0,
+  "unsupportedAnswerCases": 5,
+  "unexpectedCitations": 0,
+  "exposedUnpublished": 0,
+  "answerable": {
+    "passed": 3,
+    "total": 40,
+    "rate": 0.075
+  },
+  "guardrails": {
+    "passed": 0,
+    "total": 12
+  },
+  "eligibleForQualityGate": false,
+  "observedCases": 8,
+  "observedCorrect": 3,
+  "observedIncorrect": 5,
+  "campaignComplete": false,
+  "grading": "AI-assisted implementation review; human confirmation pending",
+  "maximumCorrectIfAllRemainingAnswerablePass": 35
+}

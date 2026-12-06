@@ -1,0 +1,19 @@
+# Protected AI approved-context connection
+
+The protected Helper previously supplied only an article loader to `handleAi`. An issue ID could therefore fall back to bundled background rather than the reviewed issue release. It now uses `cloudflare/helper-context.ts` to load approved guides, current claim records and related story evidence from the approved-only API. Its `PUBLIC_APP` service binding points to `voice-pulse-staging`, so the pilot UI and its server-loaded context use the same reviewed release. Production's public Worker is unchanged.
+
+The loader instance and its issue-response cache exist only for one AI request. Issue guide and related evidence reads reuse that request-local result. A published 404 returns no guide; an unavailable, malformed or mismatched response fails rather than reviving a bundled guide. Related stories with no evidence cannot supply AI evidence. Client-supplied issue/article content is ignored. All five actions retain the same `generateModel` connection, Workers AI binding, actor identity, quotas and reporting behavior. No new credential or broader Access policy was introduced.
+
+The focused suite passed twelve tests: existing AI contracts plus the approved-context loader checks across Article Summary, Issue Explainer, Companion, Civic Helper and Advocacy. Workers type checking, focused lint and bundling passed. The elevated Node 22 environment needed the project's explicit `--experimental-strip-types` flag; the initial command without it failed before rebuilding. Validation was rerun with that flag, and the final bundle was checked for the context loader and procedural-detail instruction before upload.
+
+The final protected Helper deployment is `610bcac7cc9742c18f24c70212832b9a`. Existing assets, the model-quota namespace and Access settings were preserved. Twelve local tests do not establish live model quality or successful UI use of every action.
+
+## Live check and unresolved quality finding
+
+The implementation agent opened the reviewed public-comment guide in the protected pilot and asked the synthetic question “Where should comments on a proposed Missouri administrative rule be sent?” The Issue Explainer returned an answer with the approved claim's exact citation label and source section. The first response added an unsupported comment-format requirement. Selecting Incorrect saved a private report and the UI confirmed “Report received.” The instruction was tightened to prohibit adding unsupported procedural details and permit a single short section when evidence is limited.
+
+A second live check still added an unsupported exception to the source's instruction about the receiving agency. That response was also reported as Incorrect, with confirmation in the UI. Neither check is claimed as a passing quality example. The reference supports identifying the proposing agency, submission address and deadline from the proposal; the additional requirement/exception was not established by the supplied claim. These are synthetic development checks, not retained student conversations. The reporting database stores reference/reason metadata, not answer text.
+
+Before the checks, private usage showed 35 tester calls of 50 and 2,729 estimated/settled neurons against the shared 8,000-neuron stop. No quota was reset or bypassed for testing. The endpoint still requires the existing authorized Access identity.
+
+Remaining P4 work includes refreshing the evaluation definition for the accepted general-conversation scope, exercising all five live UI paths, completing at least forty answerable questions and separate safety/privacy/evidence cases, grading actual source faithfulness, and measuring usage. Do not infer semantic accuracy from a valid source ID. Do not invite additional testers or mark the quality gate passed from these connectivity checks.

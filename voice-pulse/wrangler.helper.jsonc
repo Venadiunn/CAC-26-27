@@ -1,0 +1,53 @@
+{
+  "ai": {
+    "binding": "AI"
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "directory": "./dist",
+    "run_worker_first": true
+  },
+  "main": "cloudflare/helper.ts",
+  "exports": {
+    "ModelQuota": {
+      "storage": "sqlite",
+      "type": "durable-object"
+    }
+  },
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AI_QUOTA",
+        "class_name": "ModelQuota"
+      }
+    ]
+  },
+  "name": "voice-pulse-helper",
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "services": [
+    {
+      "binding": "PUBLIC_APP",
+      "service": "voice-pulse-staging"
+    }
+  ],
+  "vars": {
+    "CF_ACCESS_AUD": "8fd22c3668653c1e7dc4c882f47f299016fb0ff10e3bd6ea1423e7345ab498b8",
+    "CF_ACCESS_TEAM_ORIGIN": "https://restless-water-dbdd.cloudflareaccess.com"
+  },
+  "d1_databases": [
+    {
+      "database_id": "41e9efbe-9e8e-49f1-ad83-bd8e3d85c781",
+      "binding": "REPORTS_DB",
+      "database_name": "voice-pulse-news"
+    }
+  ]
+}

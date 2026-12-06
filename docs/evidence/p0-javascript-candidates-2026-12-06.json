@@ -1,0 +1,34 @@
+{
+  "observedOn": "2026-12-06",
+  "milestone": "P0",
+  "scope": "Discovery only; none added to the frozen corpus",
+  "candidates": [
+    {
+      "url": "https://www.sos.mo.gov/adrules/search/query",
+      "publisher": "sos",
+      "observation": "Administrative Rules search controls are visible in the returned page",
+      "decision": "Not an independently labeled civic record; a search form is not an eligible JavaScript acquisition success"
+    },
+    {
+      "url": "https://www.sos.mo.gov/adrules/search/queryReg.asp",
+      "publisher": "sos",
+      "observation": "Register search and year-range controls are visible in the returned page",
+      "decision": "Not an independently labeled civic record; no browser-dependent record established"
+    },
+    {
+      "url": "https://modnr.maps.arcgis.com/apps/webappviewer/index.html?id=f261c6069e324f48a8cbc6ce74343f41",
+      "publisher": "dnr",
+      "discoveredFrom": "https://dnr.mo.gov/waste-recycling/what-were-doing/public-involvement",
+      "observation": "Official link reaches an application shell; ArcGIS item metadata request returned HTTP 200 with resource error 403 GWM_0003",
+      "decision": "No accessible independently labeled record established; no authentication bypass attempted"
+    },
+    {
+      "url": "https://dnr.mo.gov/waste-recycling/data-e-services/environmental-site-tracking-research-tool-e-start",
+      "publisher": "dnr",
+      "observation": "Static introductory page links to an interactive map and data; its linked-view terms include an acknowledgement",
+      "decision": "Introductory page is not a JavaScript record; linked application and terms were not entered or accepted"
+    }
+  ],
+  "newEligibleCases": 0,
+  "officialAcquisitionAdoptionGatePassed": false
+}

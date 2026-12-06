@@ -1,0 +1,239 @@
+{
+  "observedOn": "2026-12-06",
+  "activeMilestone": "P0",
+  "milestoneComplete": false,
+  "responsible": "Implementation agent",
+  "coreDigest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+  "withDocumentsDigest": "8b1db6aadaa6027cf29ba813d10d26cfae59755bec3d9ea57fe07920d8a0c507",
+  "comparisonCodeHash": "5b589117397f64008ab6a94be3fddfea42a72357eed4b46839d47a6c755e6067",
+  "configuredEndpoints": 10,
+  "coreCases": 60,
+  "officialReferenceCases": 20,
+  "controlledRegressionCases": 40,
+  "supplementalDocuments": 10,
+  "acquisition": {
+    "mode": "acquisition",
+    "eligible": 0,
+    "attemptedByBoth": 0,
+    "comparablePairs": 0,
+    "excludedPairs": [],
+    "minimumCases": 10,
+    "baselineUsable": 0,
+    "candidateUsable": 0,
+    "lostUsable": [],
+    "recallGain": null,
+    "timedPairs": 0,
+    "baselineMedianReviewSeconds": null,
+    "candidateMedianReviewSeconds": null,
+    "reviewTimeReduction": null,
+    "pairs": [],
+    "meetsToolThreshold": false
+  },
+  "extraction": {
+    "mode": "extraction",
+    "eligible": 11,
+    "attemptedByBoth": 0,
+    "comparablePairs": 0,
+    "excludedPairs": [
+      {
+        "id": "register-2026-23",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "dnr-sdwc-2026-01-13-packet",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "dnr-cwc-2024-07-10-packet",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "dnr-cwc-2025-10-08-packet",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "dnr-hwmc-2025-12-18-agenda",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-51-01-educator-certification",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-51-18-clean-water-fees",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-51-19-extended-employment",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-51-21-operating-permits",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-51-22-filing-calendar",
+        "reason": "missing-observation"
+      },
+      {
+        "id": "sos-rulemaking-manual-timeline-example",
+        "reason": "missing-observation"
+      }
+    ],
+    "minimumCases": 10,
+    "baselineUsable": 0,
+    "candidateUsable": 0,
+    "lostUsable": [],
+    "recallGain": 0,
+    "timedPairs": 0,
+    "baselineMedianReviewSeconds": null,
+    "candidateMedianReviewSeconds": null,
+    "reviewTimeReduction": null,
+    "pairs": [
+      {
+        "id": "register-2026-23",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "dnr-sdwc-2026-01-13-packet",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "dnr-cwc-2024-07-10-packet",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "dnr-cwc-2025-10-08-packet",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "dnr-hwmc-2025-12-18-agenda",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-51-01-educator-certification",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-51-18-clean-water-fees",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-51-19-extended-employment",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-51-21-operating-permits",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-51-22-filing-calendar",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      },
+      {
+        "id": "sos-rulemaking-manual-timeline-example",
+        "attempted": false,
+        "comparable": false,
+        "exclusion": "missing-observation",
+        "baselineUsable": false,
+        "candidateUsable": false,
+        "baselineElapsedMs": null,
+        "candidateElapsedMs": null,
+        "baselineReviewSeconds": null,
+        "candidateReviewSeconds": null
+      }
+    ],
+    "meetsToolThreshold": false
+  },
+  "focusedComparisonTestsPassed": 3,
+  "adoptCrawl4AI": false,
+  "adoptLangExtract": false,
+  "decisionStatus": "Deferred: no qualifying paired official-source runs; retain simpler path pending completed P0 evidence",
+  "nextRequired": [
+    "Resolve current corpus digest versus historical artifacts without relabeling old results",
+    "Record permission and versioned captures for applicable official inputs",
+    "Complete paired acquisition measurements on at least ten applicable held-out JavaScript records, or document the absence of qualifying candidates without claiming an adoption trial passed",
+    "Run both extractors on identical permitted document text and collect independently timed review results",
+    "Record final P0 tool decisions against original thresholds before progressing to P1"
+  ]
+}

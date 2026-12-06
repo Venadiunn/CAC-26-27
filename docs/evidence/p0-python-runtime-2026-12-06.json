@@ -1,0 +1,33 @@
+{
+  "observedOn": "2026-12-06",
+  "milestone": "P0",
+  "runtime": ".wrangler/p0-python313/Scripts/python.exe",
+  "python": "3.13.14",
+  "isolated": true,
+  "installation": "Existing launcher created a new project-local venv; pip used --require-hashes --only-binary=:all: with the existing lock",
+  "requirementsLock": "extractor/requirements.txt",
+  "requirementsSha256": "a7eabe8bc9a7fab031ab2b3a2ccd6a8f16ded1a4259aa725123d592080d2253a",
+  "packages": {
+    "langextract": "1.7.2",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5"
+  },
+  "checks": {
+    "pythonProvenanceTests": 2,
+    "extractorContractTests": 2,
+    "pipCheck": "No broken requirements found",
+    "syntaxChecks": [
+      "benchmark/provenance.py",
+      "benchmark/test_provenance.py",
+      "benchmark/check-browser.py",
+      "benchmark/materialize.py"
+    ]
+  },
+  "coreDigest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+  "withDocumentsDigest": "8b1db6aadaa6027cf29ba813d10d26cfae59755bec3d9ea57fe07920d8a0c507",
+  "priorFailure": "Cached native Pydantic dependency did not import correctly; old folder preserved",
+  "liveModelCalls": 0,
+  "toolAdoptionGatePassed": false,
+  "crawlerAndFixtureDependenciesVerified": false
+}

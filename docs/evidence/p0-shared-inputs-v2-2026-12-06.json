@@ -1,0 +1,324 @@
+{
+  "digest": "8b486f0e8b7536edf08bbfc1d689fdd3586e36441e02807ba908d6fa2d71f9d6",
+  "sourceCaptureDigest": "8b1db6aadaa6027cf29ba813d10d26cfae59755bec3d9ea57fe07920d8a0c507",
+  "captureLineage": "Same case IDs, URLs and verified PDF bytes; v2 changes only source-verified labels/locators",
+  "cleaning": "pypdf 7.3.0 layout; NFC; LF; remove NUL; collapse horizontal whitespace; omit blank lines; explicit page headers",
+  "pagePlanHash": "0be028ab9c191a35bd97be0b6ebcff4a767d1c4ae359987d38da2ba6560753bd",
+  "expectedAnswersIncluded": false,
+  "remoteModelUse": false,
+  "publicReuse": false,
+  "results": [
+    {
+      "id": "register-2026-23",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n23Dec1/v51n23.pdf",
+      "sourceHash": "6ca9d0d64f6b61e808b683662fc951e73047ef68f1ffebc6161f3b6c71ea6f12",
+      "inputHash": "b563954e480442bfe4b192465283adcdb1dc3fd4f422d7904f7020b55ed5f109",
+      "path": "register-2026-23.txt",
+      "characters": 307,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1595",
+          "start": 37,
+          "end": 305
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-51-01-educator-certification",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n1Jan2/v51n1.pdf",
+      "sourceHash": "7d83fd86a1f8ff991f27d5fff92b9f111a068bf5e78844b07863beb1a1588992",
+      "inputHash": "e74388095e36650d0cb47add89140d47033c7db4d6e238ca0689617f41eeb45e",
+      "path": "sos-51-01-educator-certification.txt",
+      "characters": 3776,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1",
+          "start": 34,
+          "end": 295
+        },
+        {
+          "pdfPage": 7,
+          "pageLabel": "7",
+          "start": 331,
+          "end": 3774
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-51-18-clean-water-fees",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n18Sept15/v51n18.pdf",
+      "sourceHash": "32c45c2a91cda2e479841747e58ec00f3bce4545c53c4565d994ad3f9d41d8d0",
+      "inputHash": "24141b19c73690b26ac6ff2058f794ad3519ca46163b137b9786a9ea4cb2d7de",
+      "path": "sos-51-18-clean-water-fees.txt",
+      "characters": 27374,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1153",
+          "start": 37,
+          "end": 307
+        },
+        {
+          "pdfPage": 14,
+          "pageLabel": "1166",
+          "start": 347,
+          "end": 4042
+        },
+        {
+          "pdfPage": 15,
+          "pageLabel": "1167",
+          "start": 4082,
+          "end": 11242
+        },
+        {
+          "pdfPage": 16,
+          "pageLabel": "1168",
+          "start": 11282,
+          "end": 18476
+        },
+        {
+          "pdfPage": 17,
+          "pageLabel": "1169",
+          "start": 18516,
+          "end": 25159
+        },
+        {
+          "pdfPage": 18,
+          "pageLabel": "1170",
+          "start": 25199,
+          "end": 27372
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-51-19-extended-employment",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n19Oct1/v51n19.pdf",
+      "sourceHash": "e71f35816194a7cf9dc88bf82bcbfd6dc4b441ee0bc69f16725239f3933c5f49",
+      "inputHash": "1a95a3cd870733eb04f76fd77baf446a4aa0e9f88903240c598b7383016044f6",
+      "path": "sos-51-19-extended-employment.txt",
+      "characters": 9990,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1207",
+          "start": 37,
+          "end": 304
+        },
+        {
+          "pdfPage": 9,
+          "pageLabel": "1215",
+          "start": 343,
+          "end": 4122
+        },
+        {
+          "pdfPage": 10,
+          "pageLabel": "1216",
+          "start": 4162,
+          "end": 9988
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-51-21-operating-permits",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n21Nov2/v51n21.pdf",
+      "sourceHash": "c1b929dd247b7770ba96cc55e7e534c1e18f11eb3c42196429d64882fefa4e5d",
+      "inputHash": "4f7dc276d8401e6e120344fa3cecc6cde46d59aaa3fd405376c665fcf8321cd6",
+      "path": "sos-51-21-operating-permits.txt",
+      "characters": 6549,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1405",
+          "start": 37,
+          "end": 305
+        },
+        {
+          "pdfPage": 18,
+          "pageLabel": "1422",
+          "start": 345,
+          "end": 6547
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-51-22-filing-calendar",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/moreg/2026/v51n22Nov16/v51n22.pdf",
+      "sourceHash": "58c88d2456b6101f553b0be3bc7e474f8ee4789468d203c0864b87d204db5fe8",
+      "inputHash": "4a195cadda378d531f40eafe1819a9afba9da6445570c3418e4a3090aeb0c879",
+      "path": "sos-51-22-filing-calendar.txt",
+      "characters": 3999,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1553",
+          "start": 37,
+          "end": 306
+        },
+        {
+          "pdfPage": 3,
+          "pageLabel": "1555",
+          "start": 345,
+          "end": 3997
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "sos-rulemaking-manual-timeline-example",
+      "sourceUrl": "https://www.sos.mo.gov/CMSImages/AdRules/main/manual/2026RulemakingManual.pdf",
+      "sourceHash": "6b5d218a2b1fb634a3ebbeb17cd72c6fce42725a3f3044fe51f3e07fde76d590",
+      "inputHash": "9d7ab8f720f19d00f2e3b30d8b522c934e23eb1e2094d747c8e601a92f6bd829",
+      "path": "sos-rulemaking-manual-timeline-example.txt",
+      "characters": 4077,
+      "pageSpans": [
+        {
+          "pdfPage": 112,
+          "pageLabel": "112",
+          "start": 38,
+          "end": 1960
+        },
+        {
+          "pdfPage": 113,
+          "pageLabel": "113",
+          "start": 2000,
+          "end": 4075
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "dnr-sdwc-2026-01-13-packet",
+      "sourceUrl": "https://dnr.mo.gov/sites/dnr/files/vfc/2025/12/main/briefing-packet-web-version-20260113.pdf",
+      "sourceHash": "39dfe5b847d8021ef061a830c367e1800bfec6b26df017a5411ab6e0fc64088a",
+      "inputHash": "528415b9d6010ea06480e93b46c6cd63fc8883ebb612f4d3e0b7154518f9cf96",
+      "path": "dnr-sdwc-2026-01-13-packet.txt",
+      "characters": 1205,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1",
+          "start": 34,
+          "end": 208
+        },
+        {
+          "pdfPage": 2,
+          "pageLabel": "2",
+          "start": 244,
+          "end": 1203
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "dnr-cwc-2024-07-10-packet",
+      "sourceUrl": "https://dnr.mo.gov/sites/dnr/files/vfc/2024/06/main/clean-water-commission-20240710-briefing-packet-cw-web-version.pdf",
+      "sourceHash": "c78b0b10bf1e095cb8854cb3b7a75ff8ec4fc938235c16806ec257c5caa96d21",
+      "inputHash": "abe76b06077ef75cefb35e6bd768b3c1cd323f7e4f83e6216d64976cbda07121",
+      "path": "dnr-cwc-2024-07-10-packet.txt",
+      "characters": 2583,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1",
+          "start": 34,
+          "end": 204
+        },
+        {
+          "pdfPage": 2,
+          "pageLabel": "2",
+          "start": 240,
+          "end": 1066
+        },
+        {
+          "pdfPage": 3,
+          "pageLabel": "3",
+          "start": 1102,
+          "end": 2581
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "dnr-cwc-2025-10-08-packet",
+      "sourceUrl": "https://dnr.mo.gov/sites/dnr/files/vfc/2025/10/main/clean-water-commission-briefing-packet-july-9-2025-web-version.pdf",
+      "sourceHash": "2e91802b81d9325711724c1f4561ac6a87a1eee749008557fbcd2327611e75cd",
+      "inputHash": "f0cbd2d95f1daee1a55487c7c4c48f572002d6f9bb767f047adb4f679f67b1ce",
+      "path": "dnr-cwc-2025-10-08-packet.txt",
+      "characters": 1152,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1",
+          "start": 34,
+          "end": 206
+        },
+        {
+          "pdfPage": 2,
+          "pageLabel": "2",
+          "start": 242,
+          "end": 1150
+        }
+      ],
+      "remoteModelUse": false
+    },
+    {
+      "id": "dnr-hwmc-2025-12-18-agenda",
+      "sourceUrl": "https://dnr.mo.gov/sites/dnr/files/vfc/2025/12/main/A.%20Dec_18_2025_Agenda.pdf",
+      "sourceHash": "28875a9084fbc8e6da5d18a4d4fe282cc75513e7364e8600e667f7ceb2a90fb3",
+      "inputHash": "68b939e8635aa165b207e517af973993dd9b841ea8430be720b24402f987a3e3",
+      "path": "dnr-hwmc-2025-12-18-agenda.txt",
+      "characters": 2014,
+      "pageSpans": [
+        {
+          "pdfPage": 1,
+          "pageLabel": "1",
+          "start": 34,
+          "end": 942
+        },
+        {
+          "pdfPage": 2,
+          "pageLabel": "2",
+          "start": 978,
+          "end": 2012
+        }
+      ],
+      "remoteModelUse": false
+    }
+  ],
+  "verification": {
+    "independentlyRehashedInputs": 11,
+    "pageSpans": 27,
+    "expectedAnswerKeysIncluded": false,
+    "remoteModelCalls": 0
+  },
+  "corrections": [
+    {
+      "id": "sos-rulemaking-manual-timeline-example",
+      "kind": "locator",
+      "before": "Printed pp. 110-111",
+      "after": "Printed pp. 112-113; extended-comment example on 113",
+      "verification": "Local extracted text and rendered page 113"
+    },
+    {
+      "id": "dnr-hwmc-2025-12-18-agenda",
+      "kind": "unsupported-status-word",
+      "before": "draft agenda with public comment",
+      "after": "agenda with public comment",
+      "verification": "Complete text and rendered pages 1-2; no draft designation"
+    },
+    {
+      "id": "sos-51-18-clean-water-fees",
+      "kind": "notice-association",
+      "before": "Register p. 1166 heading and hearing notice",
+      "after": "Register pp. 1166-1170; proposed rule own notice at 1170",
+      "verification": "Rendered pages 1166 and 1170 distinguish rescission and proposed-rule notices"
+    }
+  ]
+}

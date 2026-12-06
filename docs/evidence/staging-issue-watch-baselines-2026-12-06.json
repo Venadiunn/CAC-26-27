@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-06T14:02:12.222Z",
+  "worker": "voice-pulse-review-staging",
+  "deployment": "e5bf539baefe48c9a12f76e946fda6d3",
+  "monitorFlag": true,
+  "dispatchCron": "0 */2 * * *",
+  "jobObservedAt": "2026-12-06T14:00:34.000Z",
+  "activationMethod": "Existing registered Cron dispatched all ten due watches. No manually supplied fingerprints.",
+  "watches": [
+    {
+      "id": "education-school-funding-formulas",
+      "selector": "main",
+      "poll_hours": 12,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:50.560Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "education-student-voice-in-school-policy",
+      "selector": "main",
+      "poll_hours": 12,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:51.110Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "environment-drinking-water-quality",
+      "selector": "main",
+      "poll_hours": 168,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:51.636Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "environment-flood-mitigation",
+      "selector": "#content",
+      "poll_hours": 168,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:53.206Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "government-and-civic-engagement-legislative-bill-tracking",
+      "selector": "main",
+      "poll_hours": 12,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:53.533Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "government-and-civic-engagement-public-comment-processes",
+      "selector": "#main",
+      "poll_hours": 12,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:53.877Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "mental-health-community-mental-health-funding",
+      "selector": ".region-content",
+      "poll_hours": 168,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:54.284Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "mental-health-school-counselor-availability",
+      "selector": "main",
+      "poll_hours": 168,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:55.705Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "technology-and-ai-ai-use-in-classrooms",
+      "selector": "main",
+      "poll_hours": 168,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:56.056Z",
+      "fingerprint_length": 64
+    },
+    {
+      "id": "technology-and-ai-broadband-access-and-the-digital-divide",
+      "selector": "main",
+      "poll_hours": 12,
+      "last_status": "ok",
+      "last_checked_at": "2026-12-06T14:00:34.000Z",
+      "observed_at": "2026-12-06T14:01:57.454Z",
+      "fingerprint_length": 64
+    }
+  ],
+  "sourceChanges": 0,
+  "countsAsLiveMaterialChangeDetection": false,
+  "productionChanged": false
+}

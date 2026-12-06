@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-06T07:29:17.028Z",
+  "runtime": "workerd",
+  "bodyRetention": false,
+  "modelUse": false,
+  "results": [
+    {
+      "id": "mental-health-community-mental-health-funding",
+      "url": "https://dmh.mo.gov/behavioral-health/prevention/community-coalition-registration",
+      "pollHours": 168,
+      "robotsStatus": 200,
+      "allowed": true,
+      "crawlDelaySeconds": 10,
+      "httpStatus": 200,
+      "elapsedMs": 256,
+      "selector": ".region-content",
+      "fingerprint": "77bd8c8ceec565f88219a1926946d2cdcf7dd2af9683e1c9a96f0adf7612ed3a",
+      "outcome": "eligible"
+    }
+  ]
+}

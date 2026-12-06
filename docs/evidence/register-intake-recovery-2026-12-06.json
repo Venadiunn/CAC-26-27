@@ -1,0 +1,15 @@
+{
+  "sourceId": "mo-sos",
+  "scope": "staging metadata only",
+  "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+  "crawler": "VOICEPulseNews",
+  "robots": {"status": 200, "indexAllowed": true, "detailAllowed": true, "retainedPacingSeconds": 10},
+  "directFetch": {"status": 200, "elapsedMs": 392, "type": "text/html; charset=utf-8"},
+  "workerdParser": {"eligibleCount": 22, "latestUrl": "https://www.sos.mo.gov/default.aspx?PageID=10691", "latestPublishedAt": "2026-12-01T00:00:00.000Z", "futureDatedExcluded": true},
+  "hostedOnboardingJob": {"sourceId": "mo-sos", "windowStart": "2026-12-06T06:00:00.000Z", "completed": true, "outcome": "success", "finishedAt": "2026-12-06T07:11:07.612Z", "baselineCount": 22, "sourceArticles": 0},
+  "enabledPilotSources": 10,
+  "sourceBodyRetention": false,
+  "modelProcessing": false,
+  "publications": 0,
+  "freshnessGateEligible": false
+}

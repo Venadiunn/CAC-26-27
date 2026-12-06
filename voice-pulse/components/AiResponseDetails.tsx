@@ -29,6 +29,7 @@ export default function AiResponseDetails({ result }: { result: Details }) {
 
   return (
     <View style={styles.details}>
+      {result.grounding === 'model_knowledge' ? <Text style={styles.note}>General conversation · not verified against sources</Text> : null}
       {result.mock ? <Text style={styles.note}>Sample response for preview testing</Text> : null}
       {result.grounding === 'insufficient' ? <Text style={styles.note}>More source evidence is needed.</Text> : null}
       {result.citations?.map((source) => (
@@ -61,7 +62,7 @@ export default function AiResponseDetails({ result }: { result: Details }) {
 }
 
 const styles = StyleSheet.create({
-  details: { marginTop: spacing.sm, alignItems: 'flex-start' },
+  details: { marginTop: spacing.md, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, alignSelf: 'stretch', alignItems: 'flex-start', gap: 4 },
   note: { color: colors.muted, lineHeight: 20 },
   reasons: { flexDirection: 'row', flexWrap: 'wrap' },
 });

@@ -1,13 +1,24 @@
 import { DurableObject } from 'cloudflare:workers';
-import { DEFAULT_AI_MODEL, handleAi } from '../server/ai.ts';
+import { recordAiFailure, recordAiReceipt, reportAiResponse } from './ai-reports.ts';
+import { DEFAULT_AI_MODEL } from '../server/ai.ts';
 import { handleWebApi, json, methodNotAllowed, notFound } from '../server/web-api.ts';
 import { getIdentity, isSameOrigin } from './access.ts';
+import { availabilityCron, collectAvailability, handleAvailability } from './release-availability.ts';
+import { publicationCron, publishContent } from './content-publication.ts';
+import { auditPublication } from './publication-audit.ts';
+import { handleIssueReview } from './issue-review.ts';
+import { checkIssueSource, scheduleIssueSources } from './issue-source-monitor.ts';
+import { exportIssueSourceChanges, handleIssueSourceReview } from './issue-source-review.ts';
+import { auditIssueClaims } from './issue-claim-audit.ts';
 import { renderMarkdown, type BrowserBinding } from './news-browser.ts';
 import { newsApi } from './news-api.ts';
 import { runDiscovery, scheduleDiscovery } from './news-discovery.ts';
-import { handleNewsReview, requestObject } from './news-review.ts';
+import { handleNewsReview } from './news-review.ts';
+import { handleNewsShadowExport } from './news-shadow.ts';
 import { readText, verifiedEvidence } from './news-source.ts';
-import { consumeNews, contentHash, getIssueNews, scheduleNews,
+import { publishedIssuesApi } from './published-issues.ts';
+import { publishedNewsApi } from './published-news.ts';
+import { consumeNews, contentHash, newsCron, scheduleNews,
   type NewsEnv, type NewsJob } from './news.ts';
 import { ModelQuota, reserveModelCall } from './quota.ts';
 
@@ -16,6 +27,8 @@ export { ModelQuota };
 type Env = {
   ASSETS: Fetcher;
   DB: D1Database;
+  PUBLISHED_DB?: D1Database;
+  INFERENCE?: Fetcher;
   NEWS_QUEUE: Queue<NewsJob>;
   EXTRACTOR?: DurableObjectNamespace;
   AI_QUOTA?: DurableObjectNamespace;
@@ -29,9 +42,14 @@ type Env = {
   EXTRACTOR_REVISION?: string;
   EXTRACTION_PROMPT_JSON?: string;
   LIVE_AI_ENABLED?: string;
+  AI_EVALUATION_MODE?: string;
   NEWS_EXTRACTION_ENABLED?: string;
   NEWS_INGESTION_ENABLED?: string;
+  ISSUE_SOURCE_MONITOR_ENABLED?: string;
   NEWS_DISCOVERY_ENABLED?: string;
+  RELEASE_PROBE_ORIGIN?: string;
+  RELEASE_PROBE_STORY_ID?: string;
+  RELEASE_PROBE_ISSUE_ID?: string;
   BRAVE_SEARCH_API_KEY?: string;
 };
 
@@ -81,7 +99,6 @@ export class NewsExtractorContainer extends DurableObject<Env> {
   }
 }
 
-const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 function configured(env: Env): boolean {
   return Boolean(env.AI_QUOTA && env.WORKERS_AI_API_TOKEN && /^[a-f0-9]{32}$/.test(env.CF_ACCOUNT_ID ?? ''));
 }
@@ -116,12 +133,46 @@ function ingestion(env: Env): NewsEnv {
   if (searchKey && env.NEWS_DISCOVERY_ENABLED === 'true') {
     options.discover = (job) => runDiscovery({ ...options, searchKey }, job);
   }
+  if (env.PUBLISHED_DB && env.ISSUE_SOURCE_MONITOR_ENABLED === 'true') {
+    options.checkIssueSource = (job) => checkIssueSource(options, job);
+  }
   return options;
 }
 
 async function review(request: Request, env: Env, actor: string): Promise<Response> {
   const path = new URL(request.url).pathname;
+  if (path === '/api/review/availability') return handleAvailability(request, env);
+  if (path === '/api/review/issues') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return handleIssueReview(request, env.DB, actor);
+  }
+  if (path === '/api/review/issue-sources') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return handleIssueSourceReview(request, env.DB, actor);
+  }
+  if (path === '/api/review/issue-source-shadow') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return exportIssueSourceChanges(request, env.DB);
+  }
+  if (path === '/api/review/issue-claim-audit') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return auditIssueClaims(request, env.DB, env.PUBLISHED_DB);
+  }
+  if (path === '/api/review/news-shadow') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return handleNewsShadowExport(request, env.DB);
+  }
+  if (path === '/api/review/publication-audit') {
+    if (!env.PUBLISHED_DB) return notFound();
+    return auditPublication(request, env.DB, env.PUBLISHED_DB);
+  }
   const options = ingestion(env);
+  if (path === '/api/review/publish') {
+    if (request.method !== 'POST') return methodNotAllowed('POST');
+    if (!env.PUBLISHED_DB) return json({ error: 'Approved-only publication is not configured.' }, 503);
+    const result = await publishContent(env.DB, env.PUBLISHED_DB);
+    return json(result, result.failed ? 503 : 200);
+  }
   if (path === '/api/review/poll') {
     if (request.method !== 'POST') return methodNotAllowed('POST');
     return json({ scheduled: await scheduleNews(options) }, 202);
@@ -134,60 +185,54 @@ async function review(request: Request, env: Env, actor: string): Promise<Respon
 
   if (path === '/api/review/smoke') {
     if (request.method !== 'POST') return methodNotAllowed('POST');
-    if (!env.EXTRACTOR || !configured(env)) return json({ error: 'The model is unavailable.' }, 503);
-    const sample = 'The Example City Council will hold a public meeting on March 8 to discuss a park plan.';
-    const evidence = verifiedEvidence(await extract(sample, env), sample);
-    if (!evidence.length) return json({ error: 'The extraction check returned no exact evidence.' }, 502);
-    const reply = await handleAi(new Request('https://pilot.internal/api/ai', {
+    if (!env.INFERENCE && (!env.EXTRACTOR || !configured(env))) return json({ error: 'The model is unavailable.' }, 503);
+    let extractionPassed: boolean | null = null;
+    if (env.EXTRACTOR && configured(env)) {
+      const sample = 'The Example City Council will hold a public meeting on March 8 to discuss a park plan.';
+      extractionPassed = verifiedEvidence(await extract(sample, env), sample).length > 0;
+      if (!extractionPassed) return json({ error: 'The extraction check returned no exact evidence.' }, 502);
+    }
+    if (!env.INFERENCE) return json({ extractionPassed, aiPassed: null });
+    const reply = await callInference(new Request('https://pilot.internal/api/ai', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind: 'ask_civic_helper', question: 'How does a bill become law in Missouri?' }),
-    }), aiOptions(env, actor));
+    }), env.INFERENCE, actor);
     const result = await reply.json<{ grounding?: string }>();
-    return json({ extractionPassed: true, aiPassed: reply.ok && result.grounding === 'interpretation' },
+    return json({ extractionPassed, aiPassed: reply.ok && result.grounding === 'interpretation' },
       reply.ok && result.grounding === 'interpretation' ? 200 : 502);
+  }
+  if (path === '/api/review/ai-usage' && env.INFERENCE) {
+    return request.method === 'GET' ? env.INFERENCE.fetch('https://inference.internal/usage', {
+      headers: { 'X-Voice-Actor': actor },
+    }) : methodNotAllowed('GET');
   }
   return handleNewsReview(request, options, actor, {
     searchEnabled: Boolean(options.discover),
-    modelCheck: Boolean(env.EXTRACTOR && configured(env)),
+    modelCheck: Boolean(env.INFERENCE || env.EXTRACTOR && configured(env)),
+    issueReview: Boolean(env.PUBLISHED_DB),
+    availabilityEnabled: Boolean(env.RELEASE_PROBE_ORIGIN),
   });
 }
 
-function aiOptions(env: Env, actor: string) {
-  return {
-    mode: 'pilot' as const,
-    actor,
-    token: env.WORKERS_AI_API_TOKEN,
-    accountId: env.CF_ACCOUNT_ID,
-    model: env.AI_MODEL,
-    loadArticle: newsApi(env.DB).loadArticle,
-    loadIssueEvidence: (id: string) => getIssueNews(env.DB, id),
-    reserve: (id: string) => env.AI_QUOTA ? reserveModelCall(env.AI_QUOTA, id) : Promise.resolve(false),
-  };
-}
-
-async function report(request: Request, env: Env, actor: string): Promise<Response> {
-  if (request.method !== 'POST') return methodNotAllowed('POST');
-  const data = await requestObject(request);
-  if (typeof data?.requestId !== 'string' || !uuid.test(data.requestId) || typeof data.reason !== 'string'
-    || !['incorrect', 'unsafe', 'other'].includes(data.reason)) {
-    return json({ error: 'Choose a report reason for a recent AI response.' }, 400);
-  }
-  const receipt = await env.DB.prepare(`
-    SELECT 1 FROM ai_response_receipts WHERE id = ? AND actor = ?
-      AND julianday(created_at) >= julianday('now', '-7 days')
-  `).bind(data.requestId, actor).first();
-  if (!receipt) return json({ error: 'This response can no longer be reported.' }, 404);
-  await env.DB.prepare('INSERT OR IGNORE INTO ai_reports (request_id, reason) VALUES (?, ?)')
-    .bind(data.requestId, data.reason).run();
-  return json({ ok: true }, 202);
+function callInference(request: Request, service: Fetcher, actor: string): Promise<Response> {
+  const headers = new Headers({ 'X-Voice-Actor': actor });
+  const contentType = request.headers.get('Content-Type');
+  if (contentType) headers.set('Content-Type', contentType);
+  return service.fetch('https://inference.internal/api/ai', {
+    method: request.method, body: request.body, headers,
+  });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const identity = await getIdentity(request, env);
     if (!identity) return json({ error: 'Sign in to the VOICE Pulse pilot.' }, 401);
+    if (env.AI_EVALUATION_MODE === 'true' && !identity.reviewer) return json({ error: 'Evaluation reviewer access required.' }, 403);
     const pathname = new URL(request.url).pathname;
+    if (env.AI_EVALUATION_MODE === 'true' && !['/api/ai', '/api/ai/report', '/api/review/ai-usage', '/api/health'].includes(pathname)) {
+      return notFound();
+    }
     if (request.method === 'POST' && !isSameOrigin(request)) {
       return json({ error: 'This request must come from the pilot site.' }, 403);
     }
@@ -199,25 +244,42 @@ export default {
       if (pathname.startsWith('/api/review/')) {
         return identity.reviewer ? await review(request, env, actor) : json({ error: 'Reviewer access required.' }, 403);
       }
-      if (pathname === '/api/ai/report') return await report(request, env, actor);
+      if (pathname === '/api/ai/report') return await reportAiResponse(request, env.DB, actor);
+      if (pathname === '/api/ai' && env.LIVE_AI_ENABLED === 'true' && env.INFERENCE) {
+        const response = await callInference(request, env.INFERENCE, actor);
+        await recordAiReceipt(response, env.DB, actor).catch(() => undefined);
+        return recordAiFailure(response, env.DB);
+      }
+      const news = env.PUBLISHED_DB ? publishedNewsApi(env.PUBLISHED_DB) : newsApi(env.DB);
+      const issues = env.PUBLISHED_DB ? publishedIssuesApi(env.PUBLISHED_DB) : {};
       return await handleWebApi(request, {
-        ...newsApi(env.DB),
+        ...news,
+        ...issues,
         reviewer: identity.reviewer,
-        ai: env.LIVE_AI_ENABLED === 'true' && configured(env) ? aiOptions(env, actor) : { mode: 'disabled' },
-        onAiResult: async (response) => {
-          const result = await response.json<{ requestId?: string }>();
-          if (result.requestId && uuid.test(result.requestId)) {
-            await env.DB.prepare('INSERT OR IGNORE INTO ai_response_receipts (id, actor) VALUES (?, ?)')
-              .bind(result.requestId, actor).run();
-          }
-        },
+        ai: { mode: 'disabled' },
       });
     } catch {
       return json({ error: 'The pilot service is temporarily unavailable.' }, 503);
     }
   },
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    if (controller.cron === availabilityCron) {
+      await collectAvailability(env, controller.scheduledTime, 'scheduled');
+      return;
+    }
+    if (controller.cron === publicationCron) {
+      if (env.PUBLISHED_DB) {
+        const result = await publishContent(env.DB, env.PUBLISHED_DB);
+        if (result.failed) console.warn('Approved civic publication will retry.', result.failed);
+      }
+      return;
+    }
     const options = ingestion(env);
+    if (controller.cron === newsCron) {
+      if (env.NEWS_INGESTION_ENABLED === 'true') await scheduleNews(options, controller.scheduledTime);
+      if (options.checkIssueSource) await scheduleIssueSources(options, controller.scheduledTime);
+      return;
+    }
     if (controller.cron === '0 13 * * *') {
       if (options.discover) await scheduleDiscovery(options, controller.scheduledTime);
       return;
@@ -228,7 +290,7 @@ export default {
       env.DB.prepare("DELETE FROM news_feed_runs WHERE completed = 1 AND julianday(window_start) < julianday('now', '-14 days')"),
       env.DB.prepare("DELETE FROM news_discovery_runs WHERE day < date('now', '-30 days')"),
     ]);
-    if (env.NEWS_INGESTION_ENABLED === 'true') await scheduleNews(options, controller.scheduledTime);
+    if (options.checkIssueSource) await scheduleIssueSources(options, controller.scheduledTime);
   },
   async queue(batch: MessageBatch<NewsJob>, env: Env): Promise<void> {
     await consumeNews(batch, ingestion(env));

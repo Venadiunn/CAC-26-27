@@ -40,8 +40,8 @@ export function askCompanion(question: string, context?: ContextIds): Promise<As
   return requestApi('/api/ai', { kind: 'ask_companion', question: question.trim(), ...context });
 }
 
-export function askCivicHelper(question: string, context?: ContextIds): Promise<AskCompanionResponse> {
-  return requestApi('/api/ai', { kind: 'ask_civic_helper', question: question.trim(), ...context });
+export function askCivicHelper(question: string, context?: ContextIds, history?: { role: 'user' | 'assistant'; content: string }[]): Promise<AskCompanionResponse> {
+  return requestApi('/api/ai', { kind: 'ask_civic_helper', question: question.trim(), ...context, history });
 }
 
 export function generateAdvocacyDraft(input: GenerateAdvocacyRequest): Promise<GenerateAdvocacyResponse> {

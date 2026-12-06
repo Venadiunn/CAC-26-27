@@ -1,0 +1,20 @@
+{
+  "name": "voice-pulse-staging",
+  "main": "cloudflare/public.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [{
+    "binding": "PUBLISHED_DB",
+    "database_name": "voice-pulse-approved-staging",
+    "database_id": "d722883b-10ae-4f36-aee5-5b918b146bea"
+  }],
+  "observability": {"enabled": false}
+}

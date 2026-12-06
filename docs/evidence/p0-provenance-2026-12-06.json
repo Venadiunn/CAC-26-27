@@ -1,0 +1,11 @@
+{
+  "observedOn": "2026-12-06",
+  "activeMilestone": "P0",
+  "snapshot": "p0-2026-12-06",
+  "currentCoreDigest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+  "reconstructedBeforeRegisterPath": "83008e4a5c69e04871cccfde7726d90959cb6965733bf04fab10ae2662b4831d",
+  "matchesDocumentedPreviousRegistry": true,
+  "change": "Removal of the single /default.aspx source record path; current case bytes unchanged",
+  "historicalArtifactsRelabeled": false,
+  "adoptionTrialsComplete": false
+}

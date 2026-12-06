@@ -60,9 +60,13 @@ export async function canReviewNews(): Promise<boolean> {
 }
 
 export type NewsReviewQueue = {
+  intake?: { sourceId: string; name: string; windowStart: string | null; outcome: 'unknown' | 'success' | 'manual_review' | 'retrying' | null;
+    reason: string | null; finishedAt: string | null; leaseUntil: number | null; baselineAt: string | null; baselineItems: number | null }[];
   articles: PendingArticle[];
   searchEnabled: boolean;
   modelCheck: boolean;
+  issueReview?: boolean;
+  availabilityEnabled?: boolean;
   discovery: { day: string; searches: number; scheduled: number; failed: number; inProgress: number; candidates: number } | null;
 };
 

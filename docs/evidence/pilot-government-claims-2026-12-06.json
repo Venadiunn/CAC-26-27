@@ -1,0 +1,32 @@
+{
+  "environment": "staging",
+  "reviewMethod": "Implementation agent checked current official sources and used the owner-authorized protected review UI for exact-change submission and approval.",
+  "publicationResult": {"approvedRevisions": 2, "failed": 0},
+  "claims": [
+    {
+      "issueId": "government-and-civic-engagement-public-comment-processes",
+      "claimId": "20f5287d-06f5-43e3-8461-e48ec532355a",
+      "revision": 106,
+      "verifiedAt": "2026-12-06T07:15:29.475Z",
+      "sourceUrl": "https://www.sos.mo.gov/adrules/faqs",
+      "sourceLocation": "Administrative Rules FAQs, Filing Rules, question 12",
+      "statement": "For a proposed Missouri administrative rule, submit comments to the agency proposing the rule, not to the Secretary of State Administrative Rules Division. The proposal gives the receiving agency or entity, submission address, and comment deadline. Check that specific proposal before sending comments.",
+      "anonymousApiStatus": 200,
+      "renderedInBrowser": true
+    },
+    {
+      "issueId": "government-and-civic-engagement-legislative-bill-tracking",
+      "claimId": "a37eecd2-32cc-4722-bba3-09ed937d4fb0",
+      "revision": 107,
+      "verifiedAt": "2026-12-06T07:15:56.977Z",
+      "sourceUrl": "https://www.senate.mo.gov/billtracking/bills/billsearch",
+      "sourceLocation": "Bill Search: session selector and search instructions",
+      "statement": "The Missouri Senate Bill Search lets you search by bill number without spaces, a word or phrase without quotation marks, a statute reference, or a legislative research (LR) number. Use the session selector when searching legislation from a different session.",
+      "anonymousApiStatus": 200,
+      "renderedInBrowser": false
+    }
+  ],
+  "fullTenGuideGatePassed": false,
+  "monitoringEnabledByThisChange": false,
+  "productionCutover": false
+}

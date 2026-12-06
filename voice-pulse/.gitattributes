@@ -1,0 +1,5 @@
+# Preserve the exact bytes pinned by benchmark/p0-manifest.json on Windows checkouts.
+benchmark/sources.json -text
+benchmark/cases.json -text
+benchmark/document-holdout.json -text
+benchmark/archive/p0-*/*.json -text

@@ -1,5 +1,6 @@
 import type { Official } from '../types';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { createOfficialDirectory } from './official-directory';
 
 const rosterCsv = `FirstName,LastName,LeadershipPositionCurrent,Party,Phone,Room,District,YearEnter,Floor,Gender,HomeTown
 Bill,Allen,,Republican,573-751-1218,235-BA,017,2022,2,M,Kansas City
@@ -195,7 +196,7 @@ export const missouriHouseOfficials: Official[] = parseCsv(rosterCsv)
     ];
   });
 
-export async function getOfficials(): Promise<Official[]> {
+async function loadOfficials(): Promise<Official[]> {
   if (process.env.EXPO_PUBLIC_USE_SEED_DATA !== 'false') {
     return missouriHouseOfficials;
   }
@@ -213,12 +214,8 @@ export async function getOfficials(): Promise<Official[]> {
   if (error) {
     throw new Error(`Could not load officials from Supabase: ${error.message}`);
   }
-  if (!data?.length) {
-    return missouriHouseOfficials;
-  }
-
   const validLevels = ['city', 'county', 'state', 'federal'];
-  return data.flatMap((row) => {
+  return (data ?? []).flatMap((row) => {
     if (!validLevels.includes(row.level)) {
       return [];
     }
@@ -237,6 +234,6 @@ export async function getOfficials(): Promise<Official[]> {
   });
 }
 
-export async function getOfficialById(id: string): Promise<Official | undefined> {
-  return missouriHouseOfficials.find((official) => official.id === id);
-}
+const directory = createOfficialDirectory(loadOfficials);
+export const getOfficials = directory.list;
+export const getOfficialById = directory.find;

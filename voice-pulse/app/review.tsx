@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text, TextInput } from 'react-native-paper';
 import BackButton from '../components/BackButton';
+import IssueClaimReview from '../components/IssueClaimReview';
 import NewsReviewCard, { ReviewIssuePicker } from '../components/NewsReviewCard';
 import { newsSearchQuery } from '../data/news-search';
 import { requestApi } from '../services/client-api';
@@ -62,19 +63,44 @@ export default function ReviewScreen() {
         </Text>
         {queue ? (
           <>
+            <Card style={styles.card}><Card.Content>
+              <Text variant="titleMedium">Latest source checks</Text>
+              {(queue.intake ?? []).map((source) => <View key={source.sourceId} style={{ marginTop: spacing.sm }}>
+                <Text>{source.name}</Text>
+                <Text style={styles.note}>{source.leaseUntil && source.leaseUntil > Date.now() ? 'Running'
+                  : source.outcome === 'success' ? 'Check succeeded'
+                    : source.outcome === 'manual_review' ? 'Manual review required'
+                      : source.outcome === 'retrying' ? 'Waiting for retry'
+                        : source.windowStart ? 'Older check has no recorded outcome' : 'Not checked yet'}</Text>
+                {source.reason ? <Text style={styles.note}>{source.reason}</Text> : null}
+                {source.finishedAt ? <Text style={styles.note}>Checked {formatNewsDate(source.finishedAt)}</Text> : null}
+                {source.baselineAt ? <Text style={styles.note}>Baseline contains {source.baselineItems ?? 0} records.</Text> : null}
+              </View>)}
+            </Card.Content></Card>
             <View style={styles.buttons}>
               <Button disabled={busy} onPress={() => void run(async () => {
                 const result = await requestApi<{ scheduled: number }>('/api/review/poll', {});
                 return `Queued ${result.scheduled} feed checks. Refresh after the queue runs.`;
               })}>Check feeds</Button>
               <Button disabled={busy} onPress={() => setRefresh((value) => value + 1)}>Refresh queue</Button>
+              {queue.availabilityEnabled ? <Button disabled={busy} onPress={() => void run(async () => {
+                const result = await requestApi<{ recorded: boolean; results?: { ok: boolean }[] }>('/api/review/availability', {});
+                return result.recorded
+                  ? `Manual API check: ${result.results?.filter((check) => check.ok).length ?? 0}/3 routes passed. Manual checks are excluded from scheduled availability evidence.`
+                  : 'A manual check is already recorded for this quarter-hour. Scheduled measurements continue separately.';
+              })}>Check release API</Button> : null}
               {queue.searchEnabled ? <Button disabled={busy} onPress={() => void run(async () => {
                 await requestApi('/api/review/search', {});
                 return 'Queued today’s topic searches. Categories already checked are skipped.';
               })}>Run today’s searches</Button> : null}
+              {queue.issueReview ? <Button disabled={busy} onPress={() => void run(async () => {
+                const result = await requestApi<{ applied: number; failed: number }>('/api/review/publish', {});
+                return `Published ${result.applied} approved revisions. ${result.failed} failed.`;
+              })}>Publish approved changes</Button> : null}
               {queue.modelCheck ? <Button disabled={busy} onPress={() => void run(async () => {
-                await requestApi('/api/review/smoke', {}, 75_000);
-                return 'The synthetic extraction and interactive model checks passed.';
+                const result = await requestApi<{ extractionPassed: boolean | null; aiPassed: boolean | null }>('/api/review/smoke', {}, 75_000);
+                return [result.extractionPassed && 'Synthetic extraction passed.', result.aiPassed && 'Interactive inference passed.']
+                  .filter(Boolean).join(' ');
               })}>Test model</Button> : null}
             </View>
             {queue.searchEnabled ? <Text style={styles.note}>{queue.discovery
@@ -118,6 +144,7 @@ export default function ReviewScreen() {
               article={article} alternatives={articles.filter((item) => item.id !== article.id)} busy={busy} run={run} />)}
           </View>
         ))}
+        {queue?.issueReview ? <IssueClaimReview refresh={refresh} busy={busy} run={run} /> : null}
       </View>
     </ScrollView>
   );

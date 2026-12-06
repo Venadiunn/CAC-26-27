@@ -2,8 +2,9 @@ import { issueCatalog } from '../data/issues-data.js';
 import { json, methodNotAllowed, notFound } from '../server/web-api.ts';
 import type { NewsReview } from '../types/index.ts';
 import { discoveryStatus } from './news-discovery.ts';
+import { newsIntakeStatus } from './news-intake-status.ts';
 import { publisherLink, readText, type NewsSource } from './news-source.ts';
-import { approveNews, contentHash, getPendingNews, isMissouriOffice, rejectNews, reviewDate, stageNewsVersion, type NewsEnv } from './news.ts';
+import { approveNews, contentHash, getPendingNews, isMissouriOffice, rejectNews, reviewDate, stageNewsVersion, withdrawNews, type NewsEnv } from './news.ts';
 
 const sha256 = /^[a-f0-9]{64}$/;
 
@@ -70,13 +71,13 @@ async function submitLink(env: NewsEnv, data: Record<string, unknown>): Promise<
 }
 
 export async function handleNewsReview(
-  request: Request, env: NewsEnv, reviewer: string, capabilities: { searchEnabled: boolean; modelCheck: boolean },
+  request: Request, env: NewsEnv, reviewer: string, capabilities: { searchEnabled: boolean; modelCheck: boolean; issueReview?: boolean; availabilityEnabled?: boolean },
 ): Promise<Response> {
   const path = new URL(request.url).pathname;
   if (path !== '/api/review/news' && path !== '/api/review/news/submit') return notFound();
   if (path === '/api/review/news' && request.method === 'GET') {
-    const [articles, discovery] = await Promise.all([getPendingNews(env.DB), discoveryStatus(env.DB)]);
-    return json({ articles, discovery, ...capabilities });
+    const [articles, discovery, intake] = await Promise.all([getPendingNews(env.DB), discoveryStatus(env.DB), newsIntakeStatus(env.DB)]);
+    return json({ articles, discovery, intake, ...capabilities });
   }
   if (request.method !== 'POST') return methodNotAllowed(path.endsWith('/submit') ? 'POST' : 'GET, POST');
   const data = await requestObject(request);
@@ -87,6 +88,11 @@ export async function handleNewsReview(
     return json({ error: 'Select the exact story version.' }, 400);
   }
   const conflict = () => json({ error: 'This version changed, was reviewed, or already has published lead coverage. Refresh the queue.' }, 409);
+  if (data.action === 'withdraw') {
+    const reason = field(data.reason, 400);
+    if (!reason) return json({ error: 'Enter a short withdrawal reason.' }, 400);
+    return await withdrawNews(env.DB, data.id, data.versionHash, reviewer, reason) ? json({ withdrawn: true }) : conflict();
+  }
   if (data.action === 'reject') {
     const reason = field(data.reason, 400);
     if (!reason) return json({ error: 'Enter a short rejection reason.' }, 400);

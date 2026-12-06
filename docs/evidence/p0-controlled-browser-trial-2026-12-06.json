@@ -1,0 +1,682 @@
+{
+  "observedOn": "2026-12-06",
+  "milestone": "P0",
+  "scope": "controlled-regression-only",
+  "runtime": {
+    "python": "3.13.14",
+    "packages": {
+      "crawl4ai": "0.9.6",
+      "pillow": "13.0.0",
+      "reportlab": "5.1.3",
+      "playwright": "1.65.3",
+      "beautifulsoup4": "4.15.0"
+    }
+  },
+  "chromeVersion": "158.0.8127.108",
+  "dependencyLock": "benchmark/requirements-crawler-win-py313.txt",
+  "dependencyLockHash": "8bb328439d9e4129941f865f1401febc89e02256f981de1f27546bab3c8e73aa",
+  "dependencyCount": 98,
+  "scriptHashes": {
+    "fixture_inputs.py": "87906b08303eb2c1279ef10966302e2852f1926056e63b4075f10d885164963f",
+    "materialize.py": "cae4f5c9d710ce32b638093a0d2bbe6a2bdc3c5d18a3208d47bc987c83aed5e5",
+    "check-browser.py": "8dddd5f8c462a1823585f978f341429ebcb18f2900fbebebf0c3a45326db628e"
+  },
+  "direct": {
+    "digest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+    "adapter": "plain-html",
+    "results": [
+      {
+        "id": "fixture-javascript-1",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.5,
+        "traceVerified": false,
+        "sourceHash": "018e01ef0b8477f0a1ca06aca665a88410e5936a2464df5d769a3c5fa7877308"
+      },
+      {
+        "id": "fixture-javascript-2",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.2,
+        "traceVerified": false,
+        "sourceHash": "3aedf7ccef7a3aabd106eff51705c14a44ae413fd8be7bd79044c7c38f8c92ab"
+      },
+      {
+        "id": "fixture-javascript-3",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.1,
+        "traceVerified": false,
+        "sourceHash": "e836167fe063f22c6e6605bf528608c8aff891002d521b2839fd6b10c8f77002"
+      },
+      {
+        "id": "fixture-javascript-4",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.1,
+        "traceVerified": false,
+        "sourceHash": "95ca0d437138b156567f86cea33f3f566f613cb375a501e2e63688a74c9ea838"
+      },
+      {
+        "id": "fixture-javascript-5",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.3,
+        "traceVerified": false,
+        "sourceHash": "e8823385a3d112f903df2209f7ef1c49c15704f86129fb3939ddc04cd0656823"
+      },
+      {
+        "id": "fixture-javascript-6",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.3,
+        "traceVerified": false,
+        "sourceHash": "3ddf40c12df3dc0fc44a2b40b58fca11eda276f37a81468e136975f8251bdd65"
+      },
+      {
+        "id": "fixture-javascript-7",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.7,
+        "traceVerified": false,
+        "sourceHash": "b603d3b12cf4bf3a0c0f51843caa9988262594b6e8cc1fe3088ff94106deab8f"
+      },
+      {
+        "id": "fixture-javascript-8",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.3,
+        "traceVerified": false,
+        "sourceHash": "2d7a892eda156e62f7f6a821e77ac9b2b6b80cccc092c13d0fd82bec655c8e7b"
+      },
+      {
+        "id": "fixture-javascript-9",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.2,
+        "traceVerified": false,
+        "sourceHash": "eda5f200dcd1d1ecd1cc37c2d0c4ee34364db7116ab25eff7fb0be9ce99ed7d3"
+      },
+      {
+        "id": "fixture-javascript-10",
+        "outcome": "follow-up",
+        "fields": {},
+        "elapsedMs": 0.2,
+        "traceVerified": false,
+        "sourceHash": "55cd2874a6dfbf1d7b591274f067c9db999ec6e2c38f74b151fa5337faefd74c"
+      }
+    ]
+  },
+  "rendered": {
+    "digest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+    "adapter": "crawl4ai-local",
+    "results": [
+      {
+        "id": "fixture-javascript-1",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 1",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-11"
+        },
+        "elapsedMs": 303.4,
+        "traceVerified": true,
+        "sourceHash": "018e01ef0b8477f0a1ca06aca665a88410e5936a2464df5d769a3c5fa7877308"
+      },
+      {
+        "id": "fixture-javascript-2",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 2",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-12"
+        },
+        "elapsedMs": 195.5,
+        "traceVerified": true,
+        "sourceHash": "3aedf7ccef7a3aabd106eff51705c14a44ae413fd8be7bd79044c7c38f8c92ab"
+      },
+      {
+        "id": "fixture-javascript-3",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 3",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-13"
+        },
+        "elapsedMs": 210,
+        "traceVerified": true,
+        "sourceHash": "e836167fe063f22c6e6605bf528608c8aff891002d521b2839fd6b10c8f77002"
+      },
+      {
+        "id": "fixture-javascript-4",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 4",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-14"
+        },
+        "elapsedMs": 188.5,
+        "traceVerified": true,
+        "sourceHash": "95ca0d437138b156567f86cea33f3f566f613cb375a501e2e63688a74c9ea838"
+      },
+      {
+        "id": "fixture-javascript-5",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 5",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-15"
+        },
+        "elapsedMs": 188.6,
+        "traceVerified": true,
+        "sourceHash": "e8823385a3d112f903df2209f7ef1c49c15704f86129fb3939ddc04cd0656823"
+      },
+      {
+        "id": "fixture-javascript-6",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 6",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-16"
+        },
+        "elapsedMs": 198.6,
+        "traceVerified": true,
+        "sourceHash": "3ddf40c12df3dc0fc44a2b40b58fca11eda276f37a81468e136975f8251bdd65"
+      },
+      {
+        "id": "fixture-javascript-7",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 7",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-17"
+        },
+        "elapsedMs": 201,
+        "traceVerified": true,
+        "sourceHash": "b603d3b12cf4bf3a0c0f51843caa9988262594b6e8cc1fe3088ff94106deab8f"
+      },
+      {
+        "id": "fixture-javascript-8",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 8",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-18"
+        },
+        "elapsedMs": 200.6,
+        "traceVerified": true,
+        "sourceHash": "2d7a892eda156e62f7f6a821e77ac9b2b6b80cccc092c13d0fd82bec655c8e7b"
+      },
+      {
+        "id": "fixture-javascript-9",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 9",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-19"
+        },
+        "elapsedMs": 203.4,
+        "traceVerified": true,
+        "sourceHash": "eda5f200dcd1d1ecd1cc37c2d0c4ee34364db7116ab25eff7fb0be9ce99ed7d3"
+      },
+      {
+        "id": "fixture-javascript-10",
+        "outcome": "review",
+        "fields": {
+          "title": "Planning Commission hearing 10",
+          "body": "Example Civic Board",
+          "eventOn": "2026-11-20"
+        },
+        "elapsedMs": 211,
+        "traceVerified": true,
+        "sourceHash": "55cd2874a6dfbf1d7b591274f067c9db999ec6e2c38f74b151fa5337faefd74c"
+      }
+    ]
+  },
+  "directScore": {
+    "digest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+    "endpoints": 10,
+    "cases": 60,
+    "holdoutPublishers": [
+      "dnr",
+      "sos"
+    ],
+    "splits": {
+      "development": 13,
+      "holdout": 7,
+      "regression": 40
+    },
+    "adapter": "plain-html",
+    "scores": {
+      "development": {
+        "total": 13,
+        "attempted": 0,
+        "missing": 13,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 31,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "holdout": {
+        "total": 7,
+        "attempted": 0,
+        "missing": 7,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 21,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "regression": {
+        "total": 40,
+        "attempted": 10,
+        "missing": 30,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 89,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": 0.7,
+        "medianReviewSeconds": null
+      }
+    },
+    "holdoutByFormat": {
+      "feed": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "html": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 18,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "javascript": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-text": {
+        "total": 1,
+        "attempted": 0,
+        "missing": 1,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 3,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-scan": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "policy": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      }
+    },
+    "regressionByFormat": {
+      "feed": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 12,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "html": {
+        "total": 8,
+        "attempted": 0,
+        "missing": 8,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "javascript": {
+        "total": 10,
+        "attempted": 10,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 30,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": 0.7,
+        "medianReviewSeconds": null
+      },
+      "pdf-text": {
+        "total": 5,
+        "attempted": 0,
+        "missing": 5,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-scan": {
+        "total": 5,
+        "attempted": 0,
+        "missing": 5,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "policy": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 2,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      }
+    }
+  },
+  "renderedScore": {
+    "digest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+    "endpoints": 10,
+    "cases": 60,
+    "holdoutPublishers": [
+      "dnr",
+      "sos"
+    ],
+    "splits": {
+      "development": 13,
+      "holdout": 7,
+      "regression": 40
+    },
+    "adapter": "crawl4ai-local",
+    "scores": {
+      "development": {
+        "total": 13,
+        "attempted": 0,
+        "missing": 13,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 31,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "holdout": {
+        "total": 7,
+        "attempted": 0,
+        "missing": 7,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 21,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "regression": {
+        "total": 40,
+        "attempted": 10,
+        "missing": 30,
+        "matchingOutcomes": 10,
+        "matchingFields": 30,
+        "expectedFields": 89,
+        "usable": 10,
+        "traceVerified": 10,
+        "p95ElapsedMs": 303.4,
+        "medianReviewSeconds": null
+      }
+    },
+    "holdoutByFormat": {
+      "feed": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "html": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 18,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "javascript": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-text": {
+        "total": 1,
+        "attempted": 0,
+        "missing": 1,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 3,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-scan": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "policy": {
+        "total": 0,
+        "attempted": 0,
+        "missing": 0,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 0,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      }
+    },
+    "regressionByFormat": {
+      "feed": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 12,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "html": {
+        "total": 8,
+        "attempted": 0,
+        "missing": 8,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "javascript": {
+        "total": 10,
+        "attempted": 10,
+        "missing": 0,
+        "matchingOutcomes": 10,
+        "matchingFields": 30,
+        "expectedFields": 30,
+        "usable": 10,
+        "traceVerified": 10,
+        "p95ElapsedMs": 303.4,
+        "medianReviewSeconds": null
+      },
+      "pdf-text": {
+        "total": 5,
+        "attempted": 0,
+        "missing": 5,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "pdf-scan": {
+        "total": 5,
+        "attempted": 0,
+        "missing": 5,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 15,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      },
+      "policy": {
+        "total": 6,
+        "attempted": 0,
+        "missing": 6,
+        "matchingOutcomes": 0,
+        "matchingFields": 0,
+        "expectedFields": 2,
+        "usable": 0,
+        "traceVerified": 0,
+        "p95ElapsedMs": null,
+        "medianReviewSeconds": null
+      }
+    }
+  },
+  "officialComparison": {
+    "digest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+    "endpoints": 10,
+    "cases": 60,
+    "holdoutPublishers": [
+      "dnr",
+      "sos"
+    ],
+    "splits": {
+      "development": 13,
+      "holdout": 7,
+      "regression": 40
+    },
+    "baseline": "plain-html",
+    "candidate": "crawl4ai-local",
+    "comparison": {
+      "mode": "acquisition",
+      "eligible": 0,
+      "attemptedByBoth": 0,
+      "comparablePairs": 0,
+      "excludedPairs": [],
+      "minimumCases": 10,
+      "baselineUsable": 0,
+      "candidateUsable": 0,
+      "lostUsable": [],
+      "recallGain": null,
+      "timedPairs": 0,
+      "baselineMedianReviewSeconds": null,
+      "candidateMedianReviewSeconds": null,
+      "reviewTimeReduction": null,
+      "pairs": [],
+      "meetsToolThreshold": false
+    }
+  },
+  "verification": {
+    "pythonIntegrityTestsPassed": 3,
+    "pipCheckPassed": true,
+    "fixturesMaterialized": 40,
+    "javascriptFixturesVerifiedBeforeExecution": 10,
+    "liveModelCalls": 0,
+    "publisherDocumentBodiesFetched": 0,
+    "independentReviewTimesCollected": false
+  },
+  "adoptionGatePassed": false
+}

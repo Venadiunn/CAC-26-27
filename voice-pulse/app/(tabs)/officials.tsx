@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Card, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Text, TextInput } from 'react-native-paper';
 import { ExternalLink, MapPin, Phone, Search } from 'lucide-react-native';
 import { getOfficials } from '../../services/officials';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Official } from '../../types';
 
 export default function OfficialsScreen() {
+  const router = useRouter();
   const [officials, setOfficials] = useState<Official[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -116,6 +118,9 @@ export default function OfficialsScreen() {
                 ) : null}
               </View>
               {official.lastVerifiedOn ? <Text style={styles.verified}>Source checked {official.lastVerifiedOn}</Text> : null}
+              <Button mode="text" onPress={() => router.push({ pathname: '/officials/[id]', params: { id: official.id } })}>
+                View office details
+              </Button>
             </Card.Content>
           </Card>
         ))}

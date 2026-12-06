@@ -1,0 +1,97 @@
+{
+  "checkedWindow": "2026-12-06T06:00:00.000Z",
+  "indexes": [
+    {
+      "source_id": "ded-broadband",
+      "adapter": "ded-broadband",
+      "poll_hours": 12,
+      "baseline_at": null
+    },
+    {
+      "source_id": "dese-board",
+      "adapter": "dese-board",
+      "poll_hours": 12,
+      "baseline_at": null
+    },
+    {
+      "source_id": "dese-finance",
+      "adapter": "dese-finance",
+      "poll_hours": 12,
+      "baseline_at": null
+    },
+    {
+      "source_id": "dnr-calendar",
+      "adapter": "dnr-calendar",
+      "poll_hours": 2,
+      "baseline_at": "2026-12-06T02:00:00.000Z"
+    },
+    {
+      "source_id": "dnr-notices",
+      "adapter": "dnr-notices",
+      "poll_hours": 2,
+      "baseline_at": "2026-12-06T02:00:00.000Z"
+    },
+    {
+      "source_id": "mo-dmh",
+      "adapter": "dmh-commission",
+      "poll_hours": 2,
+      "baseline_at": "2026-12-06T02:00:00.000Z"
+    },
+    {
+      "source_id": "mo-senate",
+      "adapter": "senate-daily-actions",
+      "poll_hours": 2,
+      "baseline_at": "2026-12-06T02:00:00.000Z"
+    },
+    {
+      "source_id": "mo-sos",
+      "adapter": "sos-register",
+      "poll_hours": 2,
+      "baseline_at": null
+    }
+  ],
+  "intake": [
+    {
+      "source_id": "dnr-calendar",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:00:46.392Z"
+    },
+    {
+      "source_id": "dnr-notices",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:00:56.270Z"
+    },
+    {
+      "source_id": "mo-dmh",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:01:07.336Z"
+    },
+    {
+      "source_id": "mo-senate",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:01:18.454Z"
+    },
+    {
+      "source_id": "sccmo-community-development",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:01:29.701Z"
+    },
+    {
+      "source_id": "sccmo-press-releases",
+      "window_start": "2026-12-06T06:00:00.000Z",
+      "outcome": "success",
+      "reason": null,
+      "finished_at": "2026-12-06T06:01:39.515Z"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "observedOn": "2026-12-06",
+  "purpose": "Isolated fictional AI benchmark; no live model calls during provisioning",
+  "editorialDatabase": {
+    "name": "voice-pulse-editorial-evaluation",
+    "id": "c8de256b-0e89-4b9f-aed0-0b0a549a6636",
+    "appliedMigrations": 13,
+    "responseReceipts": 0,
+    "reports": 0,
+    "failures": 0
+  },
+  "approvedDatabase": {
+    "name": "voice-pulse-approved-evaluation",
+    "id": "957ea347-9da1-4ab4-8576-f42bedc840ae",
+    "appliedMigrations": 1,
+    "fictionalIssueRecords": 9,
+    "fictionalNewsRecords": 9
+  },
+  "gateway": {
+    "name": "voice-pulse-evaluation",
+    "deploymentId": "bee22d5261c14478993526ff850b70a2",
+    "origin": "https://voice-pulse-evaluation.kruosboreas.workers.dev",
+    "accessApplicationId": "29772cd5-ed42-4e2c-b29b-bfefbe857453",
+    "accessAudience": "76de3fd0b2b57895fe99e804d498d6c69bde03ba5343d1043132c1030fb50c44",
+    "policy": "Single owner email allow policy, matching staging reviewer; no bypass",
+    "liveAiEnabled": false,
+    "evaluationMode": true,
+    "schedules": [],
+    "previewsEnabled": false,
+    "anonymousHealthStatus": 302,
+    "anonymousAiStatus": 302,
+    "anonymousRedirectHost": "restless-water-dbdd.cloudflareaccess.com"
+  },
+  "inference": {
+    "name": "voice-pulse-inference-evaluation",
+    "deploymentId": "6a595ecb81214401a057e43a400920e0",
+    "workersDevEnabled": false,
+    "schedules": [],
+    "previewsEnabled": false,
+    "anonymousAiStatus": 404,
+    "quotaOwner": "voice-pulse-helper",
+    "quotaNamespaceId": "cd02748f4293456f862cc54c77c2fbab",
+    "matchesDeployedHelperQuota": true
+  },
+  "qualityGatePassed": false,
+  "pending": [
+    "Authenticated reviewer health, route restrictions and disabled-AI behavior",
+    "Inspect remaining shared usage before enabling live evaluation",
+    "Live model campaign and exact-response grading",
+    "Verify all broader release gates independently"
+  ]
+}

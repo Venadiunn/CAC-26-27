@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-06T14:00:13.948Z",
+  "source": "staging editorial D1",
+  "windowStart": "2026-12-06T12:00:00.000Z",
+  "successfulSources": ["ded-broadband", "dese-board", "dese-finance", "dnr-calendar", "dnr-notices", "mo-dmh", "mo-senate", "mo-sos", "sccmo-community-development", "sccmo-press-releases"],
+  "newBaselines": [
+    {"sourceId":"dese-board","count":29,"baselineAt":"2026-12-06T12:00:00.000Z"},
+    {"sourceId":"dese-finance","count":2,"baselineAt":"2026-12-06T12:00:00.000Z"},
+    {"sourceId":"ded-broadband","count":5,"baselineAt":"2026-12-06T12:00:00.000Z"}
+  ],
+  "initialBaselinesCountAsFreshnessSuccess": false
+}

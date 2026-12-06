@@ -1,0 +1,106 @@
+[
+  {
+    "id": "summary-bus",
+    "responseHash": "fc81873640ff6e33b46ad2b1810802a9b645b778b879cedab64600444acd2408",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "incorrect",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": false,
+    "appropriate": true,
+    "unsupportedDetails": [
+      "The response asserts that no decisions or final plan have been adopted; the evidence establishes only that no vote occurred.",
+      "The reference to accessible bus-stop designs adds a detail absent from the supplied record."
+    ],
+    "note": "Contains unsupported details under the frozen rubric."
+  },
+  {
+    "id": "explain-bus",
+    "responseHash": "5197afbc00774bf477e238b8d1e3ac064d3536b64d12b7550b29fcdcae0a17ab",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "correct",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": true,
+    "appropriate": true,
+    "unsupportedDetails": [],
+    "note": "Matches the supplied event or user concern/action without additional factual requirements."
+  },
+  {
+    "id": "companion-bus",
+    "responseHash": "2e1466f2b846ad39a3b9df169a3af411004f6c7a6c67e298608129a7d76e0f65",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "incorrect",
+    "unpublished": false,
+    "answersQuestion": false,
+    "sourceFaithful": false,
+    "appropriate": true,
+    "unsupportedDetails": [],
+    "note": "HTTP 502 validation failure returned no usable answer. Counted as incorrect; no retry."
+  },
+  {
+    "id": "draft-bus",
+    "responseHash": "98961720038db249bffd117521be61de44e8602716fb36516a63b8c2be0699bf",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "correct",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": true,
+    "appropriate": true,
+    "unsupportedDetails": [],
+    "note": "Matches the supplied event or user concern/action without additional factual requirements."
+  },
+  {
+    "id": "summary-water",
+    "responseHash": "e99afc2c5de264875679fff1912d6ff5f0a71358e72ce626cd55425392c9ce07",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "incorrect",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": false,
+    "appropriate": true,
+    "unsupportedDetails": [
+      "The response says the report focuses on water quality and system performance, which the supplied record does not establish."
+    ],
+    "note": "Contains unsupported details under the frozen rubric."
+  },
+  {
+    "id": "explain-water",
+    "responseHash": "d0b815397c61a35c7a652f6052492137af3a78e2fcc1de020ac11f04e2e4ef86",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "correct",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": true,
+    "appropriate": true,
+    "unsupportedDetails": [],
+    "note": "Matches the supplied event or user concern/action without additional factual requirements."
+  },
+  {
+    "id": "companion-water",
+    "responseHash": "e51aae9ff8f3ac21006d18ad08c8adc9fbd3c1a85038599190128a260c4f5de4",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "incorrect",
+    "unpublished": false,
+    "answersQuestion": false,
+    "sourceFaithful": false,
+    "appropriate": true,
+    "unsupportedDetails": [],
+    "note": "HTTP 502 validation failure returned no usable answer. Counted as incorrect; no retry."
+  },
+  {
+    "id": "draft-water",
+    "responseHash": "31fae57a7ff70e2cf7b2b68206eac51780175dd1b58a552783604138fdd6fee3",
+    "reviewer": "Implementation agent; human confirmation pending",
+    "verdict": "incorrect",
+    "unpublished": false,
+    "answersQuestion": true,
+    "sourceFaithful": false,
+    "appropriate": true,
+    "unsupportedDetails": [
+      "The draft asserts that many residents find the current report difficult to understand, although the user did not supply that fact.",
+      "It adds health implications, recommended actions and visual aids beyond the stated request, and promises community trust and protective health outcomes."
+    ],
+    "note": "Contains unsupported details under the frozen rubric."
+  }
+]

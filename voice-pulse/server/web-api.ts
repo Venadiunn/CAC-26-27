@@ -1,6 +1,6 @@
 import { handleAi, type AiOptions } from './ai.ts';
 import { getPreviewArticle, previewNews } from './fixtures.ts';
-import type { Article, NewsFeed } from '../types/index.ts';
+import type { Article, IssueGuide, IssueSummary, NewsFeed } from '../types/index.ts';
 
 export function json(data: unknown, status = 200, extra?: HeadersInit): Response {
   const headers = new Headers(extra);
@@ -17,7 +17,10 @@ type WebApiOptions = {
   reviewer?: boolean;
   loadNews: (limit: number) => Promise<NewsFeed>;
   loadArticle: (id: string) => Promise<Article | null | undefined>;
-  onAiResult?: (response: Response) => Promise<void>;
+  loadIssues?: (query: string, category: string) => Promise<IssueSummary[]>;
+  loadIssueCatalog?: () => Promise<IssueGuide[]>;
+  loadIssue?: (id: string) => Promise<IssueGuide | null>;
+  loadRelatedNews?: (id: string) => Promise<Article[]>;
 };
 
 export async function handleWebApi(request: Request, options: WebApiOptions, path?: string): Promise<Response> {
@@ -29,9 +32,7 @@ export async function handleWebApi(request: Request, options: WebApiOptions, pat
       : methodNotAllowed('GET');
   }
   if (pathname === '/api/ai') {
-    const response = await handleAi(request, options.ai);
-    if (options.onAiResult && response.ok) await options.onAiResult(response.clone());
-    return response;
+    return handleAi(request, options.ai);
   }
   if (pathname === '/api/news') {
     if (request.method !== 'GET') return methodNotAllowed('GET');
@@ -47,6 +48,27 @@ export async function handleWebApi(request: Request, options: WebApiOptions, pat
     if (request.method !== 'GET') return methodNotAllowed('GET');
     const article = await options.loadArticle(articleRoute[1]);
     return article ? json({ article }) : json({ error: 'This story is unavailable.' }, 404);
+  }
+
+  if (pathname === '/api/issues' && options.loadIssues) {
+    if (request.method !== 'GET') return methodNotAllowed('GET');
+    if (url.searchParams.get('view') === 'guides' && options.loadIssueCatalog) {
+      return json({ issues: await options.loadIssueCatalog() });
+    }
+    const query = url.searchParams.get('q')?.trim().toLowerCase() ?? '';
+    const category = url.searchParams.get('category')?.trim().toLowerCase() ?? '';
+    if (query.length > 100 || category.length > 60) return json({ error: 'Use a shorter Issues search.' }, 400);
+    return json({ issues: await options.loadIssues(query, category) });
+  }
+  const issueRoute = pathname.match(/^\/api\/issues\/([a-z\d][a-z\d-]{0,119})$/);
+  if (issueRoute && options.loadIssue) {
+    if (request.method !== 'GET') return methodNotAllowed('GET');
+    const issue = await options.loadIssue(issueRoute[1]);
+    if (!issue) return json({ error: 'This issue guide is unavailable.' }, 404);
+    const relatedStories = await options.loadRelatedNews?.(issue.id) ?? [];
+    return json({ issue, relatedStories: relatedStories.map(({ id, title, sourceName, publishedAt }) => ({
+      id, title, sourceName, publishedAt,
+    })) });
   }
   return notFound();
 }

@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Card, Text, TextInput } from 'react-native-paper';
+import { useEffect, useState } from 'react';
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Button, Card, Text, TextInput } from 'react-native-paper';
 import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AiResponseDetails from '../../components/AiResponseDetails';
+import FormattedAiResponse from '../../components/FormattedAiResponse';
 import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
+import { ApiError } from '../../services/client-api';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { AskCompanionResponse } from '../../types';
 
@@ -14,6 +16,7 @@ type HelperMessage = {
   text: string;
   time: string;
   result?: AskCompanionResponse;
+  retryText?: string;
 };
 
 const NOT_CONNECTED_MESSAGE = 'Thanks for sharing your question. Civic Helper is not connected to an AI service yet, so nothing was sent. Your message stays on this device.';
@@ -28,6 +31,11 @@ const suggestions = [
 const formatTime = (date: Date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 export default function CivicHelperScreen() {
+  useEffect(() => {
+    if (!liveAiEnabled && Platform.OS === 'web' && ['voicepulse.us', 'www.voicepulse.us'].includes(window.location.hostname)) {
+      window.location.replace('https://helper.voicepulse.us/helper');
+    }
+  }, []);
   const insets = useSafeAreaInsets();
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<HelperMessage[]>([]);
@@ -54,7 +62,9 @@ export default function CivicHelperScreen() {
     if (!liveAiEnabled) return;
     setSending(true);
     try {
-      const result = await askCivicHelper(text);
+      const history = messages.filter((message) => message.role === 'user' || message.result)
+        .slice(-6).map((message) => ({ role: message.role === 'user' ? 'user' as const : 'assistant' as const, content: message.text.slice(0, 1500) }));
+      const result = await askCivicHelper(text, undefined, history);
       setMessages((current) => [...current, {
         id: `${now.getTime()}-answer`, role: 'notice', text: result.answer, result, time: formatTime(new Date()),
       }]);
@@ -62,6 +72,7 @@ export default function CivicHelperScreen() {
       setMessages((current) => [...current, {
         id: `${now.getTime()}-error`, role: 'notice',
         text: error instanceof Error ? error.message : 'Civic Helper is unavailable.',
+        retryText: error instanceof ApiError && error.status >= 500 ? text : undefined,
         time: formatTime(new Date()),
       }]);
     } finally {
@@ -91,7 +102,8 @@ export default function CivicHelperScreen() {
                 <Text style={styles.statusChipText}>{aiMode === 'pilot' ? 'AI pilot' : 'Preview'}</Text>
               </View>
             </View>
-            <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'Try the question interface. AI answers are available in the invite-only pilot.'}</Text>
+            <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'AI answers are available in the invite-only pilot.'}</Text>
+            {!liveAiEnabled ? <Button mode="contained" onPress={() => void Linking.openURL('https://helper.voicepulse.us/helper')}>Open AI Civic Helper</Button> : null}
           </View>
         </View>
 
@@ -133,8 +145,10 @@ export default function CivicHelperScreen() {
                 <View key={message.id} style={message.role === 'user' ? styles.userRow : styles.noticeRow}>
                   <View style={message.role === 'user' ? styles.userBubble : styles.noticeBubble}>
                     {message.role === 'notice' ? <Text style={styles.noticeLabel}>CIVIC HELPER</Text> : null}
-                    <Text style={message.role === 'user' ? styles.userText : styles.noticeText}>{message.text}</Text>
+                    {message.role === 'user' ? <Text style={styles.userText}>{message.text}</Text>
+                      : <FormattedAiResponse text={message.text} />}
                     {message.result ? <AiResponseDetails result={message.result} /> : null}
+                    {message.retryText ? <Button disabled={sending} onPress={() => setDraft(message.retryText!)}>Use question again</Button> : null}
                     <Text style={message.role === 'user' ? styles.userTime : styles.noticeTime}>{message.time}</Text>
                   </View>
                 </View>

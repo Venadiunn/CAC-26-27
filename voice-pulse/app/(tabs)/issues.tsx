@@ -1,40 +1,25 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
 import { Search } from 'lucide-react-native';
 import BackButton from '../../components/BackButton';
+import { useIssueCatalog } from '../../services/issue-catalog';
 import { ISSUE_CATEGORIES, searchIssues } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
 export default function IssueBrowserScreen() {
   const router = useRouter();
+  const { records, loading } = useIssueCatalog();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedLevel, setSelectedLevel] = useState('All');
   const [sortMode, setSortMode] = useState<'relevance' | 'title'>('relevance');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
 
   const levelOptions = useMemo(
     () => ['All', 'Local', 'County', 'State', 'Federal', 'School or district'],
     [],
   );
-
-  useEffect(() => {
-    setLoading(true);
-    const timer = setTimeout(() => {
-      try {
-        setError('');
-        setLoading(false);
-      } catch {
-        setError('Unable to load the issue catalog right now.');
-        setLoading(false);
-      }
-    }, 120);
-
-    return () => clearTimeout(timer);
-  }, [query, selectedCategory, selectedLevel, sortMode]);
 
   const visibleIssues = useMemo(() => {
     const filters = {
@@ -42,13 +27,13 @@ export default function IssueBrowserScreen() {
       governmentLevel: selectedLevel === 'All' ? undefined : selectedLevel,
     };
 
-    const results = searchIssues(query, filters);
+    const results = searchIssues(query, filters, records);
     if (sortMode === 'title') {
       return [...results].sort((a, b) => a.title.localeCompare(b.title));
     }
 
     return results;
-  }, [query, selectedCategory, selectedLevel, sortMode]);
+  }, [query, selectedCategory, selectedLevel, sortMode, records]);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -126,16 +111,10 @@ export default function IssueBrowserScreen() {
           </Button>
         </View>
 
-        {loading ? (
+        {loading && !visibleIssues.length ? (
           <Card style={styles.placeholderCard}>
             <Card.Content>
               <Text style={styles.empty}>Loading issue catalog…</Text>
-            </Card.Content>
-          </Card>
-        ) : error ? (
-          <Card style={styles.placeholderCard}>
-            <Card.Content>
-              <Text style={styles.empty}>{error}</Text>
             </Card.Content>
           </Card>
         ) : visibleIssues.length === 0 ? (

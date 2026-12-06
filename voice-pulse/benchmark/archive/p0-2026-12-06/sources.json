@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-12-04",
+  "sources": [
+    {
+      "id": "sccmo-press-releases",
+      "name": "St. Charles County general press releases",
+      "publisher": "sccmo",
+      "endpoint": "https://www.sccmo.org/RSSFeed.aspx?CID=SCCMO-General-Press-Releases-10&ModID=1",
+      "format": "rss",
+      "recordPaths": [
+        "/CivicAlerts.aspx"
+      ],
+      "jurisdiction": "St. Charles County",
+      "intakeMode": "feed-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "sccmo-community-development",
+      "name": "St. Charles County community development public notices",
+      "publisher": "sccmo",
+      "endpoint": "https://www.sccmo.org/RSSFeed.aspx?CID=SCCMO-Community-Development-Public-Notic-24&ModID=1",
+      "format": "rss",
+      "recordPaths": [
+        "/CivicAlerts.aspx"
+      ],
+      "jurisdiction": "St. Charles County",
+      "intakeMode": "feed-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "dese-board",
+      "name": "State Board of Education agendas, minutes and recordings",
+      "publisher": "dese",
+      "endpoint": "https://dese.mo.gov/state-board-education/agendas-minutes-recordings",
+      "format": "html",
+      "recordPaths": [
+        "/state-board-education/",
+        "/media/pdf/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 720,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "dese-finance",
+      "name": "Missouri DESE school finance memos",
+      "publisher": "dese",
+      "endpoint": "https://dese.mo.gov/school-finance-memos",
+      "format": "html",
+      "recordPaths": [
+        "/school-finance-memos"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 720,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "dnr-notices",
+      "name": "Missouri DNR public notices and comments",
+      "publisher": "dnr",
+      "endpoint": "https://dnr.mo.gov/public-notices-comments",
+      "format": "html",
+      "recordPaths": [
+        "/public-notices-comments",
+        "/public-notice/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "dnr-calendar",
+      "name": "Missouri DNR calendar",
+      "publisher": "dnr",
+      "endpoint": "https://dnr.mo.gov/calendar",
+      "format": "html",
+      "recordPaths": [
+        "/calendar/event/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "dmh-commission",
+      "name": "Missouri Mental Health Commission meetings",
+      "publisher": "dmh",
+      "endpoint": "https://dmh.mo.gov/about/commission/meeting-information",
+      "format": "html",
+      "recordPaths": [
+        "/about/commission/meeting-information",
+        "/media/pdf/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "ded-broadband",
+      "name": "Missouri DED broadband notices",
+      "publisher": "ded",
+      "endpoint": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+      "format": "html",
+      "recordPaths": [
+        "/programs/community/broadband-equity-access-and-deployment-bead-program",
+        "/media/pdf/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 720,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "sos-register",
+      "name": "Missouri Register",
+      "publisher": "sos",
+      "endpoint": "https://www.sos.mo.gov/adrules/moreg/moreg",
+      "format": "html",
+      "recordPaths": [
+        "/adrules/moreg/",
+        "/default.aspx",
+        "/CMSImages/AdRules/moreg/"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    },
+    {
+      "id": "senate-bills",
+      "name": "Missouri Senate Daily Actions",
+      "publisher": "senate",
+      "endpoint": "https://www.senate.mo.gov/BillTracking/Actions/DailyActions?session=R&year=2027",
+      "format": "html",
+      "recordPaths": [
+        "/BillTracking/Actions/DailyActions"
+      ],
+      "jurisdiction": "Missouri",
+      "intakeMode": "index-metadata",
+      "pollMinutes": 120,
+      "retainBody": false,
+      "modelUse": false
+    }
+  ]
+}

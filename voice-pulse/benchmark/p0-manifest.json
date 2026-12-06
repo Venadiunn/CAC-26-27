@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "corpusVersion": 2,
+  "snapshot": "p0-2026-12-06-v2",
+  "frozenOn": "2026-12-06",
+  "previousSnapshot": "p0-2026-12-06",
+  "previousWithDocumentsDigest": "8b1db6aadaa6027cf29ba813d10d26cfae59755bec3d9ea57fe07920d8a0c507",
+  "files": {
+    "sources.json": "96ac6af741372e956a7a47075744136c57996ff07e82d31fc3bb0411d6bacce1",
+    "cases.json": "5ca2dea94c6bbb34264d9b0dcb28fca5691037c82bdc2bb8d051de8959f566db",
+    "document-holdout.json": "94bcbe906c238cb9af63746be72b8ce007e800408d7fd12e4057fce10e2c4a39"
+  },
+  "coreDigest": "e7ed4f19e15431bc8ff0430dac44fdd4445d444f7e9384446313e4c972abdbd4",
+  "withDocumentsDigest": "8b486f0e8b7536edf08bbfc1d689fdd3586e36441e02807ba908d6fa2d71f9d6",
+  "changeReason": "Source-verified manual page locator, agenda status and fee-notice association corrections; no model response used to edit labels",
+  "historicalRuns": "Keep prior result digests and source-capture manifests unchanged."
+}
