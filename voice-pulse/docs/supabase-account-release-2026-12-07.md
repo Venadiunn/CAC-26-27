@@ -49,8 +49,8 @@ The owner completed Resend registration. The dedicated `auth.voicepulse.us` doma
 is registered in Resend (North Virginia). Cloudflare's three existing records match
 the exact values supplied by Resend: the `resend._domainkey.auth` TXT and the
 `rsend.auth` and `send.auth` CNAMEs. No existing mail records were replaced. Resend
-was still verifying DKIM/return-path records at the latest check; one sending CNAME
-already displayed verified. Tracking has not been configured.
+now displays **Verified**, **Ready**, and "Your domain is ready to send emails."
+Tracking has not been configured.
 
 The Supabase SMTP form is prepared with the sender, host, port and username below,
 but is not saved or active yet. A Resend key creation form is prepared with Sending
