@@ -52,19 +52,19 @@ the exact values supplied by Resend: the `resend._domainkey.auth` TXT and the
 now displays **Verified**, **Ready**, and "Your domain is ready to send emails."
 Tracking has not been configured.
 
-The Supabase SMTP form is prepared with the sender, host, port and username below,
-but is not saved or active yet. A Resend key creation form is prepared with Sending
-access restricted to `auth.voicepulse.us`. The owner must create the key and enter
-it directly in Supabase's SMTP Password field, then save. No private Resend key has
-been created, read, logged or committed by the agent. Delivery and a real account
-session still need verification after that private step.
+The owner entered the Resend credential privately and saved Supabase's custom SMTP
+configuration. A reload verified that SMTP remains enabled and Supabase displays
+its stored-password notice. The secret was not read, logged or committed by the
+agent. The Resend key form was restricted to Sending access for `auth.voicepulse.us`.
+Resend currently shows no sent emails; delivery has not yet been demonstrated.
+The main app remains signed out, so a user-controlled sign-in is needed before the
+authenticated live AI check.
 
-Supabase custom SMTP is not configured. Its default mailer only delivers to project
-team addresses. Cloudflare's current sending quota reports `verified_only`, which
-also prevents general-user signup delivery without an account upgrade.
+Resend supplies custom SMTP instead of Supabase's team-only default mailer.
+Cloudflare's sending quota remains `verified_only`; it is not the email provider.
 
 Recommended initial provider: Resend Free, with no paid upgrade or overages enabled.
-The account owner must complete registration and credential entry privately.
+The account owner completed registration and credential entry privately.
 
 1. Create/sign in to Resend and add `auth.voicepulse.us` as a sending domain.
 2. Copy the exact supplied DNS records into Cloudflare after checking existing
