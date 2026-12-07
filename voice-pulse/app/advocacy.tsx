@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Share, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Chip, Text, TextInput } from '../components/ui';
 import { Copy, Sparkles } from 'lucide-react-native';
 import { getSavedDrafts, removeDraft, saveDraft, updateDraft } from '../lib/storage';
 import BackButton from '../components/BackButton';
@@ -43,6 +43,8 @@ export default function AdvocacyScreen() {
     }
 
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDrafts([]);
     setLoadError('');
     void Promise.all([
@@ -177,7 +179,7 @@ export default function AdvocacyScreen() {
       const saved = await getSavedDrafts<typeof item>();
       setDrafts(saved);
       setEditingDraftId(null);
-      setSaveMessage('Draft saved. You can return to it from this screen or your Dashboard.');
+      setSaveMessage('Draft saved. You can return to it from this screen or Saved.');
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : 'Could not save this draft.');
     }

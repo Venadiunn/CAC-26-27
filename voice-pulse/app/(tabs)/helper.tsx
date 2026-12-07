@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text, TextInput } from 'react-native-paper';
+import { Button, Card, IconButton, Text, TextInput } from '../../components/ui';
 import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import FormattedAiResponse from '../../components/FormattedAiResponse';
+import DetailSelector from '../../components/DetailSelector';
+import type { DetailLevel } from '../../lib/ai-detail';
 import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
 import { ApiError } from '../../services/client-api';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
@@ -41,6 +43,7 @@ export default function CivicHelperScreen() {
   const [messages, setMessages] = useState<HelperMessage[]>([]);
 
   const [sending, setSending] = useState(false);
+  const [detailLevel, setDetailLevel] = useState<DetailLevel>('standard');
   const canSend = draft.trim().length > 0 && !sending;
 
   const handleSend = async () => {
@@ -64,7 +67,7 @@ export default function CivicHelperScreen() {
     try {
       const history = messages.filter((message) => message.role === 'user' || message.result)
         .slice(-6).map((message) => ({ role: message.role === 'user' ? 'user' as const : 'assistant' as const, content: message.text.slice(0, 1500) }));
-      const result = await askCivicHelper(text, undefined, history);
+      const result = await askCivicHelper(text, undefined, history, detailLevel);
       setMessages((current) => [...current, {
         id: `${now.getTime()}-answer`, role: 'notice', text: result.answer, result, time: formatTime(new Date()),
       }]);
@@ -131,7 +134,7 @@ export default function CivicHelperScreen() {
                       onPress={() => setDraft(label)}
                       style={({ pressed }) => [styles.suggestionChip, pressed && styles.suggestionChipPressed]}
                     >
-                      <Icon size={16} color={colors.primary} />
+                      <Icon size={22} color={colors.primary} />
                       <Text style={styles.suggestionText}>{label}</Text>
                     </Pressable>
                   ))}
@@ -159,6 +162,7 @@ export default function CivicHelperScreen() {
         </ScrollView>
 
         <View style={[styles.composerArea, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
+          {liveAiEnabled ? <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={sending} /> : null}
           {messages.length > 0 ? (
             <Pressable
               accessibilityRole="button"
@@ -191,20 +195,12 @@ export default function CivicHelperScreen() {
                 />
               ) : undefined}
             />
-            <Pressable
-              accessibilityRole="button"
+            <IconButton
               accessibilityLabel="Send message"
-              accessibilityState={{ disabled: !canSend }}
               onPress={() => void handleSend()}
               disabled={!canSend}
-              style={({ pressed }) => [
-                styles.sendButton,
-                !canSend && styles.sendButtonDisabled,
-                pressed && canSend && styles.sendButtonPressed,
-              ]}
-            >
-              <Send size={20} color={canSend ? colors.onPrimary : colors.onDisabled} />
-            </Pressable>
+              icon={(props) => <Send {...props} />}
+            />
           </View>
         </View>
       </View>
@@ -232,12 +228,12 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   headerIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: radii.md,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
-    borderColor: colors.borderStrong,
+    borderColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -330,7 +326,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   suggestionChip: {
-    minHeight: 44,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
@@ -421,7 +417,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   newConversation: {
-    minHeight: 36,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
@@ -429,6 +425,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
     paddingHorizontal: spacing.xs,
     borderRadius: radii.sm,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceAlt,
   },
   newConversationText: {
     color: colors.primary,
@@ -445,20 +444,5 @@ const styles = StyleSheet.create({
     maxHeight: 140,
     backgroundColor: colors.surface,
     borderRadius: radii.lg,
-  },
-  sendButton: {
-    width: 44,
-    height: 44,
-    borderRadius: radii.pill,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
-  },
-  sendButtonPressed: {
-    backgroundColor: colors.primaryHover,
-  },
-  sendButtonDisabled: {
-    backgroundColor: colors.disabled,
   },
 });

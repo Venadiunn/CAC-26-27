@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import { Button } from 'react-native-paper';
+import { Button } from './ui';
 import { colors, spacing } from '../theme';
 
 export default function BackButton() {

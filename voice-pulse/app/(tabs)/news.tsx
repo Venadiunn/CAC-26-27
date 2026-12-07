@@ -1,14 +1,15 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { Button, Card, Chip, Text } from 'react-native-paper';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Search } from 'lucide-react-native';
+import { Button, Card, Chip, Text, TextInput } from '../../components/ui';
 import { selectNews, type NewsSort } from '../../data/news-catalogue';
 import { aiMode } from '../../services/ai';
 import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnabled } from '../../services/news';
 import { colors, layout, radii, spacing } from '../../theme';
 import type { NewsFeed } from '../../types';
 
-export default function NewsScreen() {
+export default function NewsScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const router = useRouter();
   const [feed, setFeed] = useState<NewsFeed | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -19,12 +20,17 @@ export default function NewsScreen() {
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState<NewsSort>('newest');
   const [visibleCount, setVisibleCount] = useState(20);
+  const [showTopics, setShowTopics] = useState(false);
   const articles = useMemo(() => selectNews(feed?.articles ?? [], query, category, sort), [feed, query, category, sort]);
   const categories = useMemo(() => [...new Set(feed?.articles.flatMap((article) => article.tags) ?? [])].sort(), [feed]);
+  // Clear state for the new asynchronous load so stale records are not shown as current.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setVisibleCount(20), [query, category, sort]);
 
   useEffect(() => {
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError(false);
     void getNews()
@@ -52,22 +58,26 @@ export default function NewsScreen() {
       refreshControl={<RefreshControl refreshing={loading} onRefresh={retry} />}
     >
       <View style={styles.inner}>
-        <Text variant="headlineMedium" style={styles.heading}>Civic news</Text>
+        <Text variant={embedded ? 'titleMedium' : 'headlineMedium'} style={styles.heading}>Civic news</Text>
         <Text style={styles.meta}>Reviewed civic updates from across Missouri.</Text>
         {aiMode === 'fixture' ? <Text style={styles.meta}>This preview contains sample stories for testing.</Text> : null}
         {updated ? <Text style={styles.meta}>Last published update {updated}</Text> : null}
         <TextInput placeholder="Search news, places or publishers" accessibilityLabel="Search civic news" value={query} onChangeText={setQuery}
+          left={<TextInput.Icon icon={(props) => <Search {...props} />} />}
           placeholderTextColor={colors.muted} style={styles.search} autoCorrect={false} returnKeyType="search" />
         <View style={styles.controls}>
+          <Button mode={category ? 'contained' : 'outlined'} accessibilityState={{ expanded: showTopics, selected: Boolean(category) }} onPress={() => setShowTopics((value) => !value)}>{showTopics ? 'Hide topics' : category ? `Topic: ${category}` : 'Filter topics'}</Button>
+        </View>
+        {showTopics ? <View style={styles.controls}>
           <Chip showSelectedCheck={false} selected={!category} style={!category ? styles.selectedChip : styles.chip}
             textStyle={!category ? styles.selectedChipText : styles.chipText} onPress={() => setCategory('')}>All topics</Chip>
           {categories.map((topic) => <Chip showSelectedCheck={false} key={topic} selected={category === topic}
             style={category === topic ? styles.selectedChip : styles.chip} textStyle={category === topic ? styles.selectedChipText : styles.chipText}
             onPress={() => setCategory(topic)}>{topic}</Chip>)}
-        </View>
+        </View> : null}
         <Text style={styles.meta}>Sort stories</Text>
         <View style={styles.controls}>
-          {([['newest', 'Newest first'], ['oldest', 'Oldest first'], ['title', 'Title A–Z']] as const).map(([value, label]) => (
+          {([['newest', 'Newest'], ['oldest', 'Oldest'], ['title', 'Title A–Z']] as const).map(([value, label]) => (
             <Chip showSelectedCheck={false} key={value} selected={sort === value} style={sort === value ? styles.selectedChip : styles.chip}
               textStyle={sort === value ? styles.selectedChipText : styles.chipText} onPress={() => setSort(value)}>{label}</Chip>
           ))}

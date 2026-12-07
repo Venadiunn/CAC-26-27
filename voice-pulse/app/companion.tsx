@@ -1,9 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Text, TextInput } from '../components/ui';
 import BackButton from '../components/BackButton';
 import AiResponseDetails from '../components/AiResponseDetails';
+import DetailSelector from '../components/DetailSelector';
+import FormattedAiResponse from '../components/FormattedAiResponse';
+import type { DetailLevel } from '../lib/ai-detail';
 import { aiNotice, askCompanion, explainIssue, generateArticleSummary, liveAiEnabled } from '../services/ai';
 import { useIssueCatalog } from '../services/issue-catalog';
 import { getArticleById } from '../services/news';
@@ -20,12 +23,15 @@ export default function CompanionScreen() {
   const [responseCaution, setResponseCaution] = useState('');
   const [responseDetails, setResponseDetails] = useState<Details | null>(null);
   const [loading, setLoading] = useState(false);
+  const [detailLevel, setDetailLevel] = useState<DetailLevel>('standard');
   const [article, setArticle] = useState<Article | null>(null);
   const { records } = useIssueCatalog();
   const issue = records.find((record) => record.id === issueId);
 
   useEffect(() => {
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setArticle(null);
     if (articleId) {
       void getArticleById(articleId).then((selected) => {
@@ -37,6 +43,8 @@ export default function CompanionScreen() {
 
   useEffect(() => {
     if (issue && !question) {
+      // Initialize the editable draft when asynchronous issue context becomes available.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDraft((previous) => previous === 'How does a bill become law in Missouri?'
         ? `What should I know about ${issue.title}?` : previous);
     }
@@ -81,7 +89,7 @@ export default function CompanionScreen() {
     setResponseDetails(null);
     try {
       if (feature === 'explain' && issue) {
-        const explanation = await explainIssue(issue.id, draft);
+        const explanation = await explainIssue(issue.id, draft, detailLevel);
         setResponseSections(explanation.sections);
         setResponseCaution(explanation.caution);
         setResponseDetails(explanation);
@@ -89,7 +97,7 @@ export default function CompanionScreen() {
         return;
       }
 
-      const answer = await askCompanion(draft, { articleId, issueId });
+      const answer = await askCompanion(draft, { articleId, issueId }, detailLevel);
       setResponse(answer.answer);
       setResponseDetails(answer);
       setResponseLabel(answer.grounding === 'insufficient' ? 'Source check' : 'AI response');
@@ -107,7 +115,7 @@ export default function CompanionScreen() {
     setResponseSections([]);
     setResponseCaution('');
     try {
-      const summary = await generateArticleSummary(id);
+      const summary = await generateArticleSummary(id, detailLevel);
       setResponse([summary.overview, ...summary.bullets.map((item) => `• ${item}`)].join('\n\n'));
       setResponseCaution(summary.caution);
       setResponseDetails(summary);
@@ -173,6 +181,7 @@ export default function CompanionScreen() {
           style={styles.input}
         />
 
+        <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={loading} />
         <Button mode="contained" loading={loading} disabled={loading} onPress={() => void handleSubmit()} style={styles.primaryButton}>
           {loading ? 'Thinking…' : responseLabel === 'AI unavailable' ? 'Retry explanation' : feature === 'explain' ? 'Explain this issue' : 'Ask VOICE'}
         </Button>
@@ -184,9 +193,9 @@ export default function CompanionScreen() {
             {responseSections.length > 0 ? responseSections.map((section) => (
               <View key={section.title} style={styles.responseSection}>
                 <Text style={styles.responseSectionTitle}>{section.title}</Text>
-                <Text style={styles.responseText}>{section.content}</Text>
+                <FormattedAiResponse text={section.content} />
               </View>
-            )) : <Text style={styles.responseText}>{response || 'Your answer will appear here.'}</Text>}
+            )) : <FormattedAiResponse text={response || 'Your answer will appear here.'} />}
             {responseCaution ? <Text style={styles.caution}>{responseCaution}</Text> : null}
             {responseDetails ? <AiResponseDetails result={responseDetails} key={responseDetails.requestId ?? responseLabel} /> : null}
           </Card.Content>

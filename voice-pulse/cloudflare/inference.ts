@@ -3,14 +3,15 @@ import { json, notFound } from '../server/web-api.ts';
 import { publishedIssuesApi } from './published-issues.ts';
 import { getPublishedIssueNews, publishedNewsApi } from './published-news.ts';
 import { ModelQuota, reserveModelUsage, settleModelUsage } from './quota.ts';
+import type { ModelGenerationOptions } from '../lib/ai-detail.ts';
 
 export { ModelQuota };
 
 type Env = { AI: Ai; AI_QUOTA: DurableObjectNamespace; PUBLISHED_DB: D1Database };
-const maxOutputTokens = 1_600;
 const utf8 = new TextEncoder();
 
-export async function generateModel(env: Pick<Env, 'AI' | 'AI_QUOTA'>, messages: ModelMessages, actor: string): Promise<unknown> {
+export async function generateModel(env: Pick<Env, 'AI' | 'AI_QUOTA'>, messages: ModelMessages, actor: string, options: ModelGenerationOptions = { maxOutputTokens: 1_600 }): Promise<unknown> {
+  const maxOutputTokens = options.maxOutputTokens;
   // UTF-8 bytes plus chat-template overhead give a conservative pilot estimate.
   const input = 256 + messages.reduce((bytes, message) => bytes + utf8.encode(message.content).length, 0);
   const neurons = Math.ceil((input * 31_818 + maxOutputTokens * 68_182) / 1_000_000);
@@ -56,7 +57,7 @@ export default {
       loadArticle: publishedNewsApi(db).loadArticle,
       loadIssue: publishedIssuesApi(db).loadIssue,
       loadIssueEvidence: (id) => getPublishedIssueNews(db, id),
-      generate: (messages, subject) => generateModel(env, messages, subject),
+      generate: (messages, subject, options) => generateModel(env, messages, subject, options),
     });
   },
 } satisfies ExportedHandler<Env>;

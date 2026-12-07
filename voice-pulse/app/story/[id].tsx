@@ -1,9 +1,12 @@
-import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text } from 'react-native-paper';
+import { Button, Card, Text } from '../../components/ui';
 import BackButton from '../../components/BackButton';
 import AiResponseDetails from '../../components/AiResponseDetails';
+import FormattedAiResponse from '../../components/FormattedAiResponse';
+import DetailSelector from '../../components/DetailSelector';
+import type { DetailLevel } from '../../lib/ai-detail';
 import { getSavedArticles, removeSavedArticle, saveArticle } from '../../lib/storage';
 import { aiMode, aiNotice, generateArticleSummary, liveAiEnabled, type ArticleSummary } from '../../services/ai';
 import { formatNewsDate, getArticleById, getCachedNews } from '../../services/news';
@@ -24,9 +27,12 @@ export default function StoryDetailScreen() {
   const [current, setCurrent] = useState(false);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
+  const [detailLevel, setDetailLevel] = useState<DetailLevel>('standard');
 
   useEffect(() => {
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setArticle(null);
     setSummary(null);
     setError('');
@@ -85,7 +91,7 @@ export default function StoryDetailScreen() {
     setSummary(null);
     setError('');
     try {
-      setSummary(await generateArticleSummary(article.id));
+      setSummary(await generateArticleSummary(article.id, detailLevel));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not summarize this story.');
     } finally {
@@ -141,7 +147,7 @@ export default function StoryDetailScreen() {
             <Card.Content style={styles.cardContent}>
               <Text variant="titleMedium" style={styles.sectionTitle}>Related issues</Text>
               {relatedIssues.map((issue) => (
-                <Link key={issue.id} href={{ pathname: '/issues/[id]', params: { id: issue.id } }} style={styles.link}>{issue.title}</Link>
+                <Button key={issue.id} mode="outlined" onPress={() => router.push({ pathname: '/issues/[id]', params: { id: issue.id } })}>{issue.title}</Button>
               ))}
             </Card.Content>
           </Card>
@@ -159,6 +165,7 @@ export default function StoryDetailScreen() {
         {canSummarize ? (
           <>
             <Text style={styles.caption}>{aiNotice}</Text>
+            <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={summarizing} />
             <Button mode="contained-tonal" loading={summarizing} disabled={summarizing} onPress={() => void summarize()} style={styles.summaryButton}>
               Generate AI summary
             </Button>
@@ -169,8 +176,8 @@ export default function StoryDetailScreen() {
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
               <Text variant="titleMedium" style={styles.sectionTitle}>AI-generated summary</Text>
-              <Text style={styles.bodyText}>{summary.overview}</Text>
-              {summary.bullets.map((bullet) => <Text key={bullet} style={styles.listItem}>• {bullet}</Text>)}
+              <FormattedAiResponse text={summary.overview} />
+              <FormattedAiResponse text={summary.bullets.map((bullet) => `- ${bullet}`).join('\n')} />
               <Text style={styles.caption}>{summary.caution}</Text>
               <AiResponseDetails result={summary} key={summary.requestId ?? summary.overview} />
             </Card.Content>
@@ -187,7 +194,7 @@ export default function StoryDetailScreen() {
           </Button>
         </View> : null}
 
-        <Link href={{ pathname: '/advocacy', params: current ? { articleId: article.id } : undefined }} style={styles.link}>Create an advocacy message</Link>
+        <Button mode="outlined" onPress={() => router.push({ pathname: '/advocacy', params: current ? { articleId: article.id } : undefined })}>Create an advocacy message</Button>
       </View>
     </ScrollView>
   );

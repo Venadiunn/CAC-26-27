@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Text, TextInput } from 'react-native-paper';
+import { Button, Text, TextInput } from '../components/ui';
 import BackButton from '../components/BackButton';
 import { useAuth } from '../lib/auth-context';
-import { colors, layout, radii, shadows, spacing } from '../theme';
+import { colors, radii, shadows, spacing } from '../theme';
 
 export default function AuthScreen() {
   const { session, loading, syncing, syncError, isConfigured, configurationError, signIn, signUp, signOut, retryLocalSync } = useAuth();

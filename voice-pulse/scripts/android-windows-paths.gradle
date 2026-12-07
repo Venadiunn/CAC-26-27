@@ -1,0 +1,20 @@
+// Scope object-path hashing to this build invocation. Long Windows checkout
+// paths otherwise exceed Ninja's directory limit in native dependencies.
+allprojects {
+    afterEvaluate { project ->
+        if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+            def androidExtension = project.extensions.findByName('android')
+            if (androidExtension != null) {
+                androidExtension.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=240')
+                def nativeRoot = System.getProperty('voicePulse.nativeBuildRoot')
+                if (nativeRoot != null) {
+                    androidExtension.externalNativeBuild.cmake.buildStagingDirectory = new File(nativeRoot, project.name)
+                }
+                def nativeAppRoot = System.getProperty('voicePulse.nativeAppBuildRoot')
+                if (project.name == 'app' && nativeAppRoot != null) {
+                    androidExtension.externalNativeBuild.cmake.buildStagingDirectory = new File(nativeAppRoot)
+                }
+            }
+        }
+    }
+}

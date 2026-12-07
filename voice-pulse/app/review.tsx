@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Text, TextInput } from '../components/ui';
 import BackButton from '../components/BackButton';
 import IssueClaimReview from '../components/IssueClaimReview';
 import NewsReviewCard, { ReviewIssuePicker } from '../components/NewsReviewCard';
@@ -18,12 +18,13 @@ export default function ReviewScreen() {
   const [message, setMessage] = useState('');
   const [refresh, setRefresh] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [checkedAt, setCheckedAt] = useState(Date.now);
 
   useEffect(() => {
     let active = true;
     if (newsReviewEnabled) {
       void getPendingNews()
-        .then((result) => { if (active) setQueue(result); })
+        .then((result) => { if (active) { setQueue(result); setCheckedAt(Date.now()); } })
         .catch((error: unknown) => { if (active) setMessage(error instanceof Error ? error.message : 'Review is unavailable.'); });
     }
     return () => { active = false; };
@@ -67,7 +68,7 @@ export default function ReviewScreen() {
               <Text variant="titleMedium">Latest source checks</Text>
               {(queue.intake ?? []).map((source) => <View key={source.sourceId} style={{ marginTop: spacing.sm }}>
                 <Text>{source.name}</Text>
-                <Text style={styles.note}>{source.leaseUntil && source.leaseUntil > Date.now() ? 'Running'
+                <Text style={styles.note}>{source.leaseUntil && source.leaseUntil > checkedAt ? 'Running'
                   : source.outcome === 'success' ? 'Check succeeded'
                     : source.outcome === 'manual_review' ? 'Manual review required'
                       : source.outcome === 'retrying' ? 'Waiting for retry'

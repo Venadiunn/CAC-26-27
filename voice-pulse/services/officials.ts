@@ -170,7 +170,7 @@ const parseCsv = (value: string): string[][] => {
 export const missouriHouseOfficials: Official[] = parseCsv(rosterCsv)
   .slice(1)
   .flatMap((cells) => {
-    const [firstName, lastName, leadershipPositionCurrent, party, phone, room, district, yearEnter, floor, gender, homeTown] = cells;
+    const [firstName, lastName, leadershipPositionCurrent, , phone, , district] = cells;
     const fullName = [firstName, lastName].filter(Boolean).map((part) => part.trim()).join(' ');
 
     if (!fullName || fullName.toLowerCase().includes('vacant')) {

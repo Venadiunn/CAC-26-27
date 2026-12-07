@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text } from 'react-native-paper';
+import { Button, Card, Text } from '../../components/ui';
 import { Bookmark, FileText, Newspaper, UserRound } from 'lucide-react-native';
 import { useAuth } from '../../lib/auth-context';
 import { isSupabaseConfigured } from '../../lib/supabase';
@@ -36,6 +36,8 @@ export default function DashboardScreen() {
     }
 
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSavedArticles([]);
     setSavedIssues([]);
     setDrafts([]);
@@ -64,7 +66,7 @@ export default function DashboardScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
-        <Text variant="headlineSmall" style={styles.heading}>Dashboard</Text>
+        <Text variant="headlineSmall" style={styles.heading}>Saved</Text>
         <Text style={styles.subtitle}>Your saved civic actions and draft messages.</Text>
         <View style={styles.accountRow}>
           <View style={styles.accountCopy}>

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Chip, Text } from 'react-native-paper';
+import { Button, Card, Chip, Text } from '../components/ui';
 import { colors, layout, radii, spacing } from '../theme';
 
 const updates = [

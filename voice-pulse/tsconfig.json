@@ -5,7 +5,7 @@
     "allowJs": true,
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
-    "ignoreDeprecations": "5.0",
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
@@ -15,5 +15,5 @@
       "@types/*": ["./types/*"]
     }
   },
-  "exclude": ["node_modules", "dist", "cloudflare", "extractor", "tests", "**/*.test.mjs"]
+  "exclude": ["node_modules", "dist", ".wrangler", ".expo", ".tamagui", "cloudflare", "extractor", "tests", "**/*.test.mjs"]
 }

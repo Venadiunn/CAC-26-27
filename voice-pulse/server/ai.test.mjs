@@ -34,7 +34,7 @@ test('AI failures have safe categories, timing and unique references without pri
     [async()=>{throw new Error('private provider credential');}, 'AI_PROVIDER_UNAVAILABLE', 'provider',502],
     [async()=>{throw new DOMException('private timeout','TimeoutError');}, 'AI_TIMEOUT','provider',504],
     [async()=>({response:'not json'}), 'AI_RESPONSE_INVALID','provider',502],
-    [async()=>providerResponse({status:'conversation',sourceIds:[],answer:'x'.repeat(1800)}), 'AI_RESPONSE_INVALID','validation',502],
+    [async()=>providerResponse({status:'conversation',sourceIds:[],answer:'x'.repeat(4501)}), 'AI_RESPONSE_INVALID','validation',502],
     [async()=>providerResponse({status:'conversation',sourceIds:['invented'],answer:'Hi'}), 'AI_EVIDENCE_INVALID','validation',502],
   ];
   const ids = new Set();
@@ -183,4 +183,44 @@ test('Issue explanations accept current published claims and exclude expired or 
   assert.deepEqual((await result.json()).citations.map(({ url }) => url), [claims[0].sourceUrl]);
   const absent = await handleAi(request(input), pilot({ loadIssue: async () => null }));
   assert.equal(absent.status, 404);
+});
+
+test('detail levels allow substantive replies and pass only server-selected token budgets', async () => {
+  for (const [detailLevel, tokenBudget] of [['standard', 1600], ['expanded', 2400]]) {
+    const answer = 'A synthetic explanation for response contract testing. '.repeat(detailLevel === 'expanded' ? 70 : 40).trim();
+    let called = false;
+    const response = await handleAi(request({ kind: 'ask_civic_helper', question: 'Explain civic participation', detailLevel, maxOutputTokens: 999999 }), pilot({
+      generate: async (messages, subject, options) => {
+        called = true;
+        assert.equal(subject, actor);
+        assert.deepEqual(options, { maxOutputTokens: tokenBudget });
+        assert.match(messages[0].content, /Never pad/);
+        assert.match(messages[0].content, detailLevel === 'expanded' ? /350–500/ : /180–300/);
+        return providerResponse({ status: 'conversation', sourceIds: [], answer });
+      },
+    }));
+    assert.equal(called, true);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).answer, answer);
+  }
+  const invalid = await handleAi(request({ kind: 'ask_civic_helper', question: 'Hello', detailLevel: 'unlimited' }), pilot());
+  assert.equal(invalid.status, 400);
+});
+
+test('detail caps reject oversized replies while short greetings and thin evidence remain valid', async () => {
+  const response = await handleAi(request({ kind: 'ask_civic_helper', question: 'Hello' }), pilot({
+    generate: async () => providerResponse({ status: 'conversation', sourceIds: [], answer: 'Hello! What would you like to explore?' }),
+  }));
+  assert.equal(response.status, 200);
+  const oversized = await handleAi(request({ kind: 'ask_civic_helper', question: 'Explain participation' }), pilot({
+    generate: async () => providerResponse({ status: 'conversation', sourceIds: [], answer: 'x'.repeat(4501) }),
+  }));
+  assert.equal(oversized.status, 502);
+  const draft = await handleAi(request({ kind: 'generate_advocacy_draft', personalPerspective: 'Please review bus stop access.', detailLevel: 'expanded' }), pilot({
+    generate: async (_messages, _actor, options) => {
+      assert.equal(options.maxOutputTokens, 1600);
+      return providerResponse({ status: 'ok', sourceIds: [], subject: 'Bus stop access', body: 'Please review bus stop access.' });
+    },
+  }));
+  assert.equal(draft.status, 200);
 });

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Chip, Text, TextInput } from '../../components/ui';
 import { ArrowRight, Compass, Search, Sparkles } from 'lucide-react-native';
 import { liveAiEnabled } from '../../services/ai';
 import { useIssueCatalog } from '../../services/issue-catalog';
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   spotlightIcon: {
     width: 40,
     height: 40,
-    borderRadius: radii.md,
+    borderRadius: 20,
     backgroundColor: colors.surfaceAlt,
     justifyContent: 'center',
     alignItems: 'center',
@@ -364,8 +364,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    borderRadius: 12,
+    backgroundColor: colors.surfaceAlt,
+    paddingHorizontal: 12,
+    marginBottom: 10,
   },
   secondaryIssueText: {
     flex: 1,

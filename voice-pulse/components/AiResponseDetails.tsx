@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
-import { Button, Text } from 'react-native-paper';
+import { Button, Text } from './ui';
 import { reportAiResponse, type ReportReason } from '../services/ai';
 import { colors, spacing } from '../theme';
 import type { AiResponseDetails as Details } from '../types';

@@ -1,0 +1,131 @@
+import { useState, type ComponentProps, type ReactNode } from 'react';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, TextInput as NativeInput, type TextInputProps as NativeInputProps,
+  type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Text as BaseText, View } from 'tamagui';
+import { ArrowRight, Bookmark, Check, Copy, ExternalLink, RotateCcw, Search, Send, SlidersHorizontal, Sparkles, X } from 'lucide-react-native';
+import { colors, controls, radii } from '../theme';
+
+export { ActivityIndicator };
+type Icon = (props: { size: number; color: string }) => ReactNode;
+type ActionProps = Omit<PressableProps, 'children' | 'style'> & { children?: ReactNode; style?: StyleProp<ViewStyle>;
+  contentStyle?: StyleProp<ViewStyle>; labelStyle?: StyleProp<TextStyle>; mode?: string; icon?: Icon | string;
+  loading?: boolean; compact?: boolean; buttonColor?: string; textColor?: string };
+
+function actionIcon(label: string): Icon | undefined {
+  const Component = /save|saved/i.test(label) ? Bookmark : /copy/i.test(label) ? Copy : /search|find/i.test(label) ? Search
+    : /explain|understand|generate|ask ai/i.test(label) ? Sparkles : /send/i.test(label) ? Send
+    : /original|source|open official/i.test(label) ? ExternalLink : /reset|try again|refresh/i.test(label) ? RotateCcw
+    : /filter/i.test(label) ? SlidersHorizontal : /browse|explore|read issue|details/i.test(label) ? ArrowRight : undefined;
+  return Component ? (props) => <Component {...props} /> : undefined;
+}
+
+export function Text({ variant, style, selectable, ...props }: Omit<ComponentProps<typeof BaseText>, 'style'> & { variant?: string; style?: StyleProp<TextStyle>; selectable?: boolean }) {
+  const heading = /headline|title/.test(variant ?? '');
+  const size = variant === 'headlineMedium' ? 30 : variant === 'headlineSmall' ? 26 : variant === 'titleLarge' ? 22 : variant === 'titleMedium' ? 20
+    : variant === 'labelSmall' ? 12 : /label|bodySmall/.test(variant ?? '') ? 14 : 16;
+  const overrides = StyleSheet.flatten(style) ?? {};
+  const fontSize = overrides.fontSize ?? size;
+  const resolved = { color: colors.text, fontSize, lineHeight: Math.ceil(fontSize * 1.5), textAlign: 'left' as const,
+    ...(heading && { fontWeight: '700' as const }), ...overrides };
+  // Tamagui emits numeric web line heights as CSS multipliers; RN uses pixels.
+  const lineHeight = Platform.OS === 'web' && typeof resolved.lineHeight === 'number'
+    ? resolved.lineHeight / (typeof resolved.fontSize === 'number' ? resolved.fontSize : size) : resolved.lineHeight;
+  return <BaseText {...props} style={{ ...resolved, lineHeight, userSelect: selectable ? 'text' : undefined }} />;
+}
+
+export function Button({ children, mode = 'text', style, contentStyle, labelStyle, icon, loading, compact: _compact,
+  buttonColor, textColor, disabled, ...props }: ActionProps) {
+  const [focus, setFocus] = useState(false);
+  const solid = mode === 'contained';
+  const foreground = textColor ?? (solid ? colors.onPrimary : colors.primary);
+  const glyph = typeof icon === 'function' ? icon : actionIcon(typeof children === 'string' ? children : '');
+  return <Pressable {...props} disabled={disabled || loading} accessibilityRole="button"
+    accessibilityState={{ ...props.accessibilityState, disabled: Boolean(disabled || loading), busy: loading }}
+    aria-pressed={props.accessibilityState?.selected}
+    aria-expanded={props.accessibilityState?.expanded}
+    onFocus={(event) => { setFocus(true); props.onFocus?.(event); }} onBlur={(event) => { setFocus(false); props.onBlur?.(event); }}
+    style={({ pressed }) => [styles.action, { backgroundColor: buttonColor ?? (solid ? colors.primary : mode === 'outlined' ? colors.surface : colors.surfaceAlt),
+      opacity: disabled ? 0.5 : pressed ? 0.75 : 1 }, style, { minHeight: controls.touchTarget, borderWidth: focus ? 3 : 1.5, borderColor: focus ? colors.secondary : colors.primary }]}>
+    <View style={StyleSheet.flatten([styles.actionContent, contentStyle])}>
+      {loading ? <ActivityIndicator color={foreground} /> : glyph?.({ size: 22, color: foreground })}
+      <Text style={[{ color: foreground, fontWeight: '600', textAlign: 'center', flexShrink: 1, minWidth: 0 }, labelStyle]}>{children}</Text>
+    </View>
+  </Pressable>;
+}
+
+function CardRoot({ children, style, onPress }: { children?: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+  const body = <View style={StyleSheet.flatten([styles.card, style, onPress && { borderColor: colors.primaryHover, borderWidth: 1.5 }])}>{children}
+    {onPress ? <View style={styles.cardAffordance}><Text style={styles.cardLink}>Read more</Text><ArrowRight size={18} color={colors.primary} /></View> : null}</View>;
+  return onPress ? <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>{body}</Pressable> : body;
+}
+export const Card = Object.assign(CardRoot, { Content: ({ children, style }: { children?: ReactNode; style?: StyleProp<ViewStyle> }) =>
+  <View style={StyleSheet.flatten([{ padding: 18, gap: 6 }, style])}>{children}</View> });
+
+export function Chip({ children, selected, disabled, onPress, onClose, closeIconAccessibilityLabel, compact, style, textStyle, showSelectedCheck: _showSelectedCheck }: {
+  children?: ReactNode; selected?: boolean; disabled?: boolean; onPress?: () => void; style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>; showSelectedCheck?: boolean; compact?: boolean; onClose?: () => void; closeIconAccessibilityLabel?: string;
+}) {
+  if (!onPress) return <View style={StyleSheet.flatten([styles.chip, { backgroundColor: colors.surfaceAlt, minHeight: compact && !onClose ? 30 : 48 }, style])}>
+    <Text style={textStyle}>{children}</Text>{onClose ? <Pressable accessibilityRole="button" accessibilityLabel={closeIconAccessibilityLabel ?? 'Remove filter'} onPress={onClose} style={styles.iconTarget}><X size={18} color={colors.primary} /></Pressable> : null}</View>;
+  return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ selected, disabled }}
+    aria-pressed={selected}
+    style={({ pressed }) => [styles.chip, { backgroundColor: selected ? colors.primary : colors.surfaceAlt, opacity: disabled ? 0.5 : pressed ? 0.75 : 1 }, style,
+      { borderWidth: selected ? 2 : 1.5, borderColor: selected ? colors.secondary : colors.primary, minHeight: 48 }]}>
+    {selected ? <Check size={16} color={colors.onPrimary} /> : null}
+    <Text style={[{ color: selected ? colors.onPrimary : colors.text, fontWeight: '600', fontSize: 14 }, textStyle]}>{children}</Text>
+  </Pressable>;
+}
+
+type FieldProps = NativeInputProps & { label?: string; mode?: string; left?: ReactNode; right?: ReactNode; error?: boolean; outlineColor?: string; activeOutlineColor?: string };
+function Field({ label, mode: _mode, left, right, error, style, outlineColor, activeOutlineColor, ...props }: FieldProps) {
+  const [focus, setFocus] = useState(false);
+  const { flex, width, minWidth, maxWidth, alignSelf, margin, marginTop, marginBottom, marginHorizontal, marginVertical, ...fieldStyle } = StyleSheet.flatten(style) ?? {};
+  return <View gap={6} style={{ flex, width, minWidth: minWidth ?? 0, maxWidth, alignSelf, margin, marginTop, marginBottom, marginHorizontal, marginVertical }}>
+    {label ? <Text style={{ fontSize: 14, fontWeight: '600' }}>{label}</Text> : null}
+    <View style={StyleSheet.flatten([styles.field, fieldStyle, { borderColor: error ? colors.danger : focus ? activeOutlineColor ?? colors.primary : outlineColor ?? colors.borderStrong }])}>
+      {left}<NativeInput {...props} accessibilityLabel={props.accessibilityLabel ?? label ?? props.placeholder}
+        onFocus={(event) => { setFocus(true); props.onFocus?.(event); }} onBlur={(event) => { setFocus(false); props.onBlur?.(event); }}
+        placeholderTextColor={colors.muted} style={[styles.input, props.multiline && { minHeight: 110, textAlignVertical: 'top' }]} />{right}
+    </View>
+  </View>;
+}
+function FieldIcon({ icon, onPress, accessibilityLabel }: { icon: Icon | string; onPress?: () => void; accessibilityLabel?: string }) {
+  const glyph = typeof icon === 'function' ? icon({ size: 22, color: colors.primary }) : <X size={22} color={colors.primary} />;
+  return onPress ? <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={styles.iconTarget}>
+    <View style={styles.iconHighlight}>{glyph}</View></Pressable> : <View style={{ padding: 8 }}>{glyph}</View>;
+}
+export const TextInput = Object.assign(Field, { Icon: FieldIcon });
+
+export function IconButton({ icon, accessibilityLabel, disabled, ...props }: Omit<PressableProps, 'style' | 'children'> & { icon: Icon; accessibilityLabel: string }) {
+  const [focused, setFocused] = useState(false);
+  return <Pressable {...props} accessibilityRole="button" accessibilityLabel={accessibilityLabel} disabled={disabled}
+    accessibilityState={{ disabled }} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+    style={({ pressed }) => [styles.iconTarget, { borderRadius: 24, borderWidth: 2, borderColor: focused ? colors.focus : 'transparent', opacity: pressed ? 0.7 : 1 }]}>
+    <View style={[styles.iconHighlight, { backgroundColor: disabled ? colors.disabled : colors.primary }]}>
+      {icon({ size: 22, color: disabled ? colors.onDisabled : colors.onPrimary })}
+    </View>
+  </Pressable>;
+}
+
+function CheckboxItem({ label, status, onPress, disabled }: { label: string; status: string; onPress: () => void; disabled?: boolean }) {
+  return <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: status === 'checked', disabled }} disabled={disabled} onPress={onPress}
+    style={[styles.actionContent, { minHeight: 48, justifyContent: 'flex-start' }]}>
+    <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: colors.primary, borderRadius: 6, backgroundColor: status === 'checked' ? colors.primary : colors.surface }}>
+      {status === 'checked' ? <Check size={20} color={colors.onPrimary} /> : null}
+    </View><Text style={{ flex: 1 }}>{label}</Text>
+  </Pressable>;
+}
+export const Checkbox = { Item: CheckboxItem };
+
+const styles = StyleSheet.create({
+  action: { minHeight: controls.touchTarget, borderRadius: radii.md, paddingHorizontal: 14, justifyContent: 'center' },
+  actionContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, paddingVertical: 9 },
+  card: { backgroundColor: colors.surface, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  cardAffordance: { flexDirection: 'row', gap: 8, alignItems: 'center', alignSelf: 'flex-start', marginLeft: 18, marginBottom: 14, paddingHorizontal: 12, minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.primary, backgroundColor: colors.surfaceAlt },
+  cardLink: { color: colors.primary, fontSize: 14, fontWeight: '600' },
+  chip: { minHeight: 48, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 12, backgroundColor: colors.surface, minHeight: 50, paddingHorizontal: 8 },
+  input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, lineHeight: 24, padding: 10, textAlign: 'left', borderWidth: 0, outlineWidth: 0 },
+  iconTarget: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  iconHighlight: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderColor: colors.primary, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+});

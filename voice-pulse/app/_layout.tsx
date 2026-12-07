@@ -1,43 +1,11 @@
 import { Stack } from 'expo-router';
-import { PaperProvider } from 'react-native-paper';
+import { TamaguiProvider } from 'tamagui';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import tamaguiConfig from '../tamagui.config';
 import { AuthProvider } from '../lib/auth-context';
-import { colors } from '../theme';
-
+import AppNavigation from '../components/AppNavigation';
 export default function RootLayout() {
-  return (
-    <PaperProvider
-      theme={{
-        version: 3,
-        isV3: true,
-        colors: {
-          primary: colors.primary,
-          onPrimary: colors.onPrimary,
-          primaryContainer: colors.surfaceAlt,
-          onPrimaryContainer: colors.primary,
-          secondary: colors.secondary,
-          onSecondary: colors.onSecondary,
-          secondaryContainer: colors.secondarySoft,
-          onSecondaryContainer: colors.secondaryStrong,
-          tertiary: colors.primaryHover,
-          background: colors.background,
-          onBackground: colors.text,
-          surface: colors.surface,
-          onSurface: colors.text,
-          surfaceVariant: colors.surfaceAlt,
-          onSurfaceVariant: colors.textSoft,
-          outline: colors.border,
-          outlineVariant: colors.borderStrong,
-          error: colors.danger,
-          onError: colors.onPrimary,
-          surfaceDisabled: colors.disabled,
-          onSurfaceDisabled: colors.onDisabled,
-        },
-        roundness: 12,
-      }}
-    >
-      <AuthProvider>
-        <Stack screenOptions={{ headerShown: false }} />
-      </AuthProvider>
-    </PaperProvider>
-  );
+  return <TamaguiProvider config={tamaguiConfig} defaultTheme="light"><SafeAreaProvider><AuthProvider>
+    <AppNavigation><Stack screenOptions={{ headerShown: false }} /></AppNavigation>
+  </AuthProvider></SafeAreaProvider></TamaguiProvider>;
 }

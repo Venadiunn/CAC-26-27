@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text } from 'react-native-paper';
+import { Button, Card, Text } from '../../components/ui';
 import BackButton from '../../components/BackButton';
 import { getOfficialById } from '../../services/officials';
 import { officeContext } from '../../services/official-directory';
@@ -18,6 +18,8 @@ export default function OfficialDetailsScreen() {
 
   useEffect(() => {
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setOfficial(undefined);
     setError('');

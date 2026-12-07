@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
-import { Button, Card, Checkbox, Chip, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Checkbox, Chip, Text, TextInput } from './ui';
 import { getIssueById, searchIssues } from '../services/issues';
 import { approveNews, formatNewsDate, rejectNews } from '../services/news';
 import { colors, spacing } from '../theme';

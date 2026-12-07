@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase, supabaseConfigurationError } from './supabase';
 import { syncLocalDataToCloud } from './storage';
@@ -24,13 +24,12 @@ function errorMessage(error: unknown): string {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(supabase));
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState('');
 
   useEffect(() => {
     if (!supabase) {
-      setLoading(false);
       return;
     }
 
@@ -64,8 +63,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const retryLocalSync = async () => {
-    if (!session?.user.id) {
+  const userId = session?.user.id;
+  const retryLocalSync = useCallback(async () => {
+    if (!userId) {
       return;
     }
 
@@ -79,15 +79,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setSyncing(false);
     }
-  };
+  }, [userId]);
 
   useEffect(() => {
-    if (session?.user.id) {
+    if (userId) {
+      // A changed identity intentionally starts asynchronous local-to-cloud sync.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       void retryLocalSync().catch(() => undefined);
     } else {
       setSyncError('');
     }
-  }, [session?.user.id]);
+  }, [userId, retryLocalSync]);
 
   const value: AuthContextValue = {
     session,

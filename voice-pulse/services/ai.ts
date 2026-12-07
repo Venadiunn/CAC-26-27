@@ -1,5 +1,6 @@
 import type { AiResponseDetails, AskCompanionResponse, GenerateAdvocacyRequest, GenerateAdvocacyResponse } from '../types';
 import { requestApi } from './client-api';
+import type { DetailLevel } from '../lib/ai-detail';
 
 export type ArticleSummary = AiResponseDetails & {
   title: string;
@@ -28,20 +29,20 @@ export const aiNotice = aiMode === 'fixture'
   ? 'Preview uses sample AI responses.'
   : 'AI can make mistakes. Use public civic information and leave personal details out.';
 
-export function generateArticleSummary(articleId: string): Promise<ArticleSummary> {
-  return requestApi('/api/ai', { kind: 'summarize_article', articleId });
+export function generateArticleSummary(articleId: string, detailLevel: DetailLevel = 'standard'): Promise<ArticleSummary> {
+  return requestApi('/api/ai', { kind: 'summarize_article', articleId, detailLevel });
 }
 
-export function explainIssue(issueId: string, question = ''): Promise<IssueExplanation> {
-  return requestApi('/api/ai', { kind: 'explain_issue', issueId, question: question.trim() });
+export function explainIssue(issueId: string, question = '', detailLevel: DetailLevel = 'standard'): Promise<IssueExplanation> {
+  return requestApi('/api/ai', { kind: 'explain_issue', issueId, question: question.trim(), detailLevel });
 }
 
-export function askCompanion(question: string, context?: ContextIds): Promise<AskCompanionResponse> {
-  return requestApi('/api/ai', { kind: 'ask_companion', question: question.trim(), ...context });
+export function askCompanion(question: string, context?: ContextIds, detailLevel: DetailLevel = 'standard'): Promise<AskCompanionResponse> {
+  return requestApi('/api/ai', { kind: 'ask_companion', question: question.trim(), ...context, detailLevel });
 }
 
-export function askCivicHelper(question: string, context?: ContextIds, history?: { role: 'user' | 'assistant'; content: string }[]): Promise<AskCompanionResponse> {
-  return requestApi('/api/ai', { kind: 'ask_civic_helper', question: question.trim(), ...context, history });
+export function askCivicHelper(question: string, context?: ContextIds, history?: { role: 'user' | 'assistant'; content: string }[], detailLevel: DetailLevel = 'standard'): Promise<AskCompanionResponse> {
+  return requestApi('/api/ai', { kind: 'ask_civic_helper', question: question.trim(), ...context, history, detailLevel });
 }
 
 export function generateAdvocacyDraft(input: GenerateAdvocacyRequest): Promise<GenerateAdvocacyResponse> {

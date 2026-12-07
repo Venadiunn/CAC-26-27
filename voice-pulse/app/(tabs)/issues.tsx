@@ -1,20 +1,22 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Chip, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Chip, Text, TextInput } from '../../components/ui';
 import { Search } from 'lucide-react-native';
 import BackButton from '../../components/BackButton';
 import { useIssueCatalog } from '../../services/issue-catalog';
 import { ISSUE_CATEGORIES, searchIssues } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
-export default function IssueBrowserScreen() {
+export default function IssueBrowserScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const router = useRouter();
   const { records, loading } = useIssueCatalog();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedLevel, setSelectedLevel] = useState('All');
   const [sortMode, setSortMode] = useState<'relevance' | 'title'>('relevance');
+  const [showFilters, setShowFilters] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(20);
 
   const levelOptions = useMemo(
     () => ['All', 'Local', 'County', 'State', 'Federal', 'School or district'],
@@ -38,32 +40,31 @@ export default function IssueBrowserScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
-        <BackButton />
-        <Text variant="headlineSmall" style={styles.heading}>Issue browser</Text>
+        {!embedded ? <BackButton /> : null}
+        <Text variant={embedded ? 'titleMedium' : 'headlineSmall'} style={styles.heading}>Civic issues</Text>
         <Text style={styles.subtitle}>Explore Missouri civic issues by category, level, and topic.</Text>
-
-        <Button
-          mode="contained"
-          onPress={() => {
-            setQuery('');
-            setSelectedCategory('All');
-            setSelectedLevel('All');
-            setSortMode('relevance');
-          }}
-          style={styles.primaryButton}
-        >
-          Reset filters
-        </Button>
 
         <TextInput
           mode="outlined"
           placeholder="Search issue titles, keywords, or policy questions"
           value={query}
-          onChangeText={setQuery}
+          onChangeText={(value) => { setQuery(value); setVisibleCount(20); }}
           accessibilityLabel="Search issue titles, keywords, or policy questions"
           style={styles.search}
           left={<TextInput.Icon icon={({ size, color }) => <Search size={size} color={color} />} accessibilityLabel="Search" />}
         />
+
+        <View style={styles.toolbar}>
+          <Text style={styles.results}>{visibleIssues.length} issues</Text>
+          <Button mode={selectedCategory !== 'All' || selectedLevel !== 'All' ? 'contained' : 'outlined'} accessibilityState={{ expanded: showFilters }} onPress={() => setShowFilters((value) => !value)}>
+            {showFilters ? 'Hide filters' : `Filters${selectedCategory !== 'All' || selectedLevel !== 'All' ? ' applied' : ''}`}
+          </Button>
+          {query || selectedCategory !== 'All' || selectedLevel !== 'All' || sortMode !== 'relevance' ? <Button onPress={() => {
+            setQuery(''); setSelectedCategory('All'); setSelectedLevel('All'); setSortMode('relevance'); setVisibleCount(20);
+          }}>Reset filters</Button> : null}
+        </View>
+
+        {showFilters ? <View style={styles.filterPanel}>
 
         <View style={styles.filterGroup}>
           <Text style={styles.sectionLabel}>Category</Text>
@@ -73,7 +74,7 @@ export default function IssueBrowserScreen() {
                 key={category}
                 selected={category === selectedCategory}
                 showSelectedCheck={false}
-                onPress={() => setSelectedCategory(category)}
+                onPress={() => { setSelectedCategory(category); setVisibleCount(20); }}
                 style={[styles.chip, category === selectedCategory && styles.chipSelected]}
                 textStyle={[styles.chipText, category === selectedCategory && styles.chipTextSelected]}
               >
@@ -91,7 +92,7 @@ export default function IssueBrowserScreen() {
                 key={level}
                 selected={level === selectedLevel}
                 showSelectedCheck={false}
-                onPress={() => setSelectedLevel(level)}
+                onPress={() => { setSelectedLevel(level); setVisibleCount(20); }}
                 style={[styles.chip, level === selectedLevel && styles.chipSelected]}
                 textStyle={[styles.chipText, level === selectedLevel && styles.chipTextSelected]}
               >
@@ -100,6 +101,8 @@ export default function IssueBrowserScreen() {
             ))}
           </ScrollView>
         </View>
+
+        </View> : null}
 
         <View style={styles.sortRow}>
           <Text style={styles.sectionLabel}>Sort</Text>
@@ -125,7 +128,7 @@ export default function IssueBrowserScreen() {
             </Card.Content>
           </Card>
         ) : (
-          visibleIssues.map((issue) => (
+          visibleIssues.slice(0, visibleCount).map((issue) => (
             <Card
               key={issue.id}
               style={styles.card}
@@ -149,6 +152,7 @@ export default function IssueBrowserScreen() {
             </Card>
           ))
         )}
+        {visibleIssues.length > visibleCount ? <Button mode="outlined" onPress={() => setVisibleCount((count) => count + 20)}>Show more issues ({visibleIssues.length - visibleCount} remaining)</Button> : null}
       </View>
     </ScrollView>
   );
@@ -184,6 +188,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     minHeight: 46,
   },
+  toolbar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 16 },
+  results: { flex: 1, minWidth: 90, color: colors.textSoft, fontSize: 14 },
+  filterPanel: { padding: 14, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: 16, backgroundColor: colors.surface, marginBottom: 16 },
   search: {
     marginBottom: spacing.md,
     borderRadius: 14,

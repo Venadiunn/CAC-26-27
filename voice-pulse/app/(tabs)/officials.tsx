@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Text, TextInput } from '../../components/ui';
 import { ExternalLink, MapPin, Phone, Search } from 'lucide-react-native';
 import { getOfficials } from '../../services/officials';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
@@ -91,7 +91,7 @@ export default function OfficialsScreen() {
                     onPress={() => void Linking.openURL(`tel:${official.phone}`)}
                     style={styles.contactAction}
                   >
-                    <Phone size={15} color={colors.primary} />
+                    <Phone size={22} color={colors.primary} />
                     <Text style={styles.contactText}>{official.phone}</Text>
                   </Pressable>
                 ) : null}
@@ -112,7 +112,7 @@ export default function OfficialsScreen() {
                     onPress={() => void Linking.openURL(official.sourceUrl)}
                     style={styles.contactAction}
                   >
-                    <ExternalLink size={15} color={colors.primary} />
+                    <ExternalLink size={22} color={colors.primary} />
                     <Text style={styles.sourceText}>Official website</Text>
                   </Pressable>
                 ) : null}
@@ -239,11 +239,15 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
   },
   contactAction: {
-    minHeight: 40,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     borderRadius: radii.sm,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceAlt,
+    paddingHorizontal: 12,
   },
   contactText: {
     color: colors.primaryStrong,

@@ -17,3 +17,11 @@ test('formatting supports headings and bullets while HTML and links remain inert
   assert.equal(responseRuns(blocks[1].text)[1].kind,'code');
   assert.equal(blocks[2].text,'<script>alert(1)</script> [link](javascript:alert)');
 });
+
+test('italic labels render without literal markers and comparison tables have structured cells', () => {
+  assert.deepEqual(responseRuns('*Example:* A project.'), [{kind:'italic',text:'Example:'},{kind:'plain',text:' A project.'}]);
+  const blocks=responseBlocks('Compare options:\n\n| Idea | Effort |\n| --- | --- |\n| Reuse shelf | Low |\n| Paper bins | Moderate |\n\nNext step.');
+  assert.deepEqual(blocks[1],{kind:'table',headers:['Idea','Effort'],rows:[['Reuse shelf','Low'],['Paper bins','Moderate']]});
+  assert.equal(blocks[2].text,'Next step.');
+  assert.equal(responseBlocks('| broken | row |\n| no divider | here |')[0].kind,'paragraph');
+});

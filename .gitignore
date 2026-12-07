@@ -29,3 +29,7 @@ Thumbs.db
 wrangler.release.json
 __pycache__/
 .venv/
+# Expo Continuous Native Generation: reproduce from app.json and the lockfile.
+/voice-pulse/android/
+/voice-pulse/ios/
+/voice-pulse/.tamagui/

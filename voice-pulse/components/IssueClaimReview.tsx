@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
-import { Button, Card, Checkbox, Text, TextInput } from 'react-native-paper';
+import { Button, Card, Checkbox, Text, TextInput } from './ui';
 import { requestApi } from '../services/client-api';
 import { colors, spacing } from '../theme';
 import type { IssueClaimDraft, IssueClaimProposal, IssueGuide, IssueSourceChange } from '../types';

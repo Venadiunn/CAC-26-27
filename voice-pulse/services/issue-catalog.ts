@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 import { requestApi } from './client-api';
 import { issueRecords } from './issues';
 import { refreshIssueCatalog, type Catalog } from './issue-catalog-cache';
@@ -11,6 +11,12 @@ let current: Catalog = { ...bundled, loading: true };
 let request: Promise<void> | undefined;
 let loadedAt = 0;
 const listeners = new Set<(catalog: Catalog) => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+};
+const snapshot = () => current;
+const serverSnapshot = () => bundled;
 
 function update(catalog: Catalog) {
   current = catalog;
@@ -30,12 +36,7 @@ async function refreshCatalog() {
 }
 
 export function useIssueCatalog(): Catalog {
-  const [catalog, setCatalog] = useState(current);
-  useEffect(() => {
-    listeners.add(setCatalog);
-    setCatalog(current);
-    return () => { listeners.delete(setCatalog); };
-  }, []);
+  const catalog = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   useFocusEffect(useCallback(() => {
     if (!request && Date.now() - loadedAt >= 30_000) {
       request = refreshCatalog().finally(() => { request = undefined; });

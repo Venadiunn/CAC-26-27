@@ -1,7 +1,7 @@
-import { Link, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Chip, Text } from 'react-native-paper';
+import { Button, Card, Chip, Text } from '../../components/ui';
 import BackButton from '../../components/BackButton';
 import { issueClaimStatus } from '../../data/issue-claims';
 import { getSavedIssues, removeSavedIssue, saveIssue } from '../../lib/storage';
@@ -21,6 +21,7 @@ export default function IssueDetailScreen() {
   const issue = records.find((record) => record.id === id);
   const [saved, setSaved] = useState(false);
   const [storageError, setStorageError] = useState('');
+  const [showDetail, setShowDetail] = useState(false);
   const [related, setRelated] = useState<{ issueId: string; stories: Pick<Article, 'id' | 'title' | 'sourceName' | 'publishedAt'>[] }>();
 
   useFocusEffect(useCallback(() => {
@@ -40,6 +41,8 @@ export default function IssueDetailScreen() {
     }
 
     let active = true;
+    // Clear state for the new asynchronous load so stale records are not shown as current.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSaved(false);
     setStorageError('');
     void (async () => {
@@ -84,11 +87,7 @@ export default function IssueDetailScreen() {
     }
   };
 
-  const whyItMatters = [
-    `This issue affects ${issue.affectedGroups.join(', ') || 'Missouri residents'}.`,
-    `It is relevant in ${issue.governmentLevels.join(', ') || 'a public policy context'}.`,
-    `It connects to broader civic questions around fairness, public accountability, access, and community participation.`,
-  ].join(' ');
+  const relatedTopics = records.filter((record) => issue.relatedIssues.includes(record.id));
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -117,6 +116,18 @@ export default function IssueDetailScreen() {
           <Card.Content style={styles.cardContent}>
             <Text variant="titleMedium" style={styles.sectionTitle}>Overview</Text>
             <Text style={styles.bodyText}>{issue.summary}</Text>
+            {issue.claims?.length ? <Text style={styles.caption}>Read the individually reviewed claims below for sourced details and check dates.</Text>
+              : <Text style={styles.caption}>This is a topic overview. Individual factual claims have not yet been reviewed.</Text>}
+            <Button mode="outlined" accessibilityState={{ expanded: showDetail }} onPress={() => setShowDetail((value) => !value)}>
+              {showDetail ? 'Show less detail' : 'Explore this topic in more detail'}
+            </Button>
+            {showDetail ? <View style={{ gap: 12 }}>
+              <Text variant="titleSmall">Topics to investigate</Text>
+              {issue.subtopics.map((topic) => <Text key={topic} style={styles.listItem}>• {topic}</Text>)}
+              <Text variant="titleSmall">Perspectives to consider</Text>
+              <Text style={styles.bodyText}>{issue.affectedGroups.join(' · ') || 'No groups are identified in this catalog entry.'}</Text>
+              <Text style={styles.caption}>These are research prompts from the catalog, rather than findings about a current proposal. Use the source references and reviewed claims to establish what is happening locally.</Text>
+            </View> : null}
           </Card.Content>
         </Card>
 
@@ -126,7 +137,7 @@ export default function IssueDetailScreen() {
               <Text variant="titleMedium" style={styles.sectionTitle}>Related Civic News</Text>
               {related.stories.map((story) => (
                 <View key={story.id}>
-                  <Link href={{ pathname: '/story/[id]', params: { id: story.id } }} style={styles.backLink}>{story.title}</Link>
+                  <Button mode="outlined" onPress={() => router.push({ pathname: '/story/[id]', params: { id: story.id } })}>{story.title}</Button>
                   <Text style={styles.caption}>{[story.sourceName, formatNewsDate(story.publishedAt)].filter(Boolean).join(' · ')}</Text>
                 </View>
               ))}
@@ -160,13 +171,6 @@ export default function IssueDetailScreen() {
             </Card.Content>
           </Card>
         ) : null}
-
-        <Card style={styles.card}>
-          <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Why this matters</Text>
-            <Text style={styles.bodyText}>{whyItMatters}</Text>
-          </Card.Content>
-        </Card>
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
@@ -231,7 +235,12 @@ export default function IssueDetailScreen() {
           Draft a message to an official
         </Button>
 
-        <Link href="/issues" style={styles.backLink}>Back to issue browser</Link>
+        {relatedTopics.length ? <Card style={styles.card}><Card.Content>
+          <Text variant="titleMedium">Continue exploring</Text>
+          {relatedTopics.map((topic) => <Button key={topic.id} onPress={() => router.push({ pathname: '/issues/[id]', params: { id: topic.id } })}>{topic.title}</Button>)}
+        </Card.Content></Card> : null}
+
+        <Button mode="outlined" onPress={() => router.push('/issues')}>Back to issue browser</Button>
       </View>
     </ScrollView>
   );

@@ -35,7 +35,7 @@ export default {
         const response = await handleAi(request, {
           mode: 'pilot', actor,
           ...approvedAiContext(env.PUBLIC_APP),
-          generate: (messages, subject) => generateModel(env, messages, subject),
+          generate: (messages, subject, options) => generateModel(env, messages, subject, options),
         });
         await recordAiReceipt(response, env.REPORTS_DB, actor).catch(() => undefined);
         return recordAiFailure(response, env.REPORTS_DB);

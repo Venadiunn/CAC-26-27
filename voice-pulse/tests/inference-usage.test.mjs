@@ -58,3 +58,33 @@ test('private usage rejects missing or malformed actors without reading quota or
     assert.equal(response.status, 401);
   }
 });
+
+test('expanded inference reserves its selected output budget and reconciles actual usage', async () => {
+  const inference = await loadWorker('./cloudflare/inference.ts');
+  const reservations = [];
+  const settlements = [];
+  const env = {
+    AI: { async run(_model, input) {
+      assert.equal(input.max_tokens, 2400);
+      return { response: JSON.stringify({ status: 'conversation', sourceIds: [], answer: 'Synthetic answer.' }), usage: { prompt_tokens: 40, completion_tokens: 20 } };
+    } },
+    AI_QUOTA: { getByName() { return { async fetch(url, init) {
+      if (url.endsWith('/reserve')) {
+        reservations.push(Number(new Headers(init.headers).get('X-Voice-Neurons')));
+        return Response.json({ reservationId: 'synthetic-reservation' });
+      }
+      settlements.push(JSON.parse(init.body));
+      return Response.json({ ok: true });
+    } }; } },
+  };
+  const response = await inference.fetch(new Request('https://inference.internal/api/ai', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Voice-Actor': 'a'.repeat(64) },
+    body: JSON.stringify({ kind: 'ask_civic_helper', question: 'Hello', detailLevel: 'expanded' }),
+  }), env);
+  assert.equal(response.status, 200);
+  assert.equal(reservations.length, 1);
+  assert.ok(reservations[0] >= Math.ceil(2400 * 68182 / 1000000));
+  assert.equal(settlements.length, 1);
+  assert.equal(settlements[0].reservationId, 'synthetic-reservation');
+  assert.ok(settlements[0].neurons < reservations[0]);
+});

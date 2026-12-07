@@ -61,3 +61,20 @@ export const shadows = {
 export const layout = {
   maxContentWidth: 820,
 };
+
+// Visual highlights are deliberately smaller than accessible touch targets.
+export const controls = {
+  touchTarget: 48,
+  icon: 24,
+  iconHighlight: 40,
+  iconRadius: 20,
+  buttonRadius: 12,
+  navigationBreakpoint: 768,
+};
+
+export const typography = {
+  body: { fontSize: 16, lineHeight: 24 },
+  metadata: { fontSize: 13, lineHeight: 20 },
+  section: { fontSize: 20, lineHeight: 28, fontWeight: '700' as const },
+  title: { fontSize: 32, lineHeight: 40, fontWeight: '700' as const },
+};
