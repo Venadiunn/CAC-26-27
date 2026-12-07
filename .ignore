@@ -1,0 +1,8 @@
+# These remain versioned and directly readable; omit them from broad text searches.
+# Dependency/security audits must inspect locks directly. Use targeted
+# rg --no-ignore on evidence/archive directories when those are relevant.
+/docs/evidence/
+/voice-pulse/benchmark/archive/
+/voice-pulse/package-lock.json
+/voice-pulse/extractor/requirements.txt
+/voice-pulse/benchmark/requirements-crawler-win-py313.txt
