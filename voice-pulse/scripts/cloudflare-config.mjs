@@ -48,6 +48,11 @@ if (publishedDatabaseId) {
   if (env.VOICE_PULSE_PAUSE_PUBLICATION !== 'true') config.env.pilot.triggers.crons.push('*/2 * * * *');
 }
 
+// Public users authenticate with Supabase; only the gateway owns inference bindings.
+if (target === 'public' && !staging) {
+  config.services = [{ binding: 'ACCOUNT_APP', service: 'voice-pulse-helper' }];
+}
+
 const evaluationDbId = env.VOICE_PULSE_EVAL_DB_ID ?? '';
 const evaluationEditorialId = env.VOICE_PULSE_EVAL_EDITORIAL_DB_ID ?? '';
 if (evaluation) {

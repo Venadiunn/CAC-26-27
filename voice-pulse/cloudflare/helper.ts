@@ -1,4 +1,5 @@
-import { getIdentity, isSameOrigin } from './access.ts';
+import { isSameOrigin } from './access.ts';
+import { getAccountIdentity } from './account-auth.ts';
 import { generateModel } from './inference.ts';
 import { handleAi } from '../server/ai.ts';
 import { json } from '../server/web-api.ts';
@@ -20,11 +21,20 @@ type Env = {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const identity = await getIdentity(request, env);
-    if (!identity) return json({ error: 'Sign in to the VOICE Pulse pilot.' }, 401);
     const path = new URL(request.url).pathname;
+    if (path === '/review' || path.startsWith('/review/') || path.startsWith('/api/review')) {
+      return json({ error: 'Not found.' }, 404);
+    }
     if (path === '/api/ai' || path === '/api/ai/report' || path === '/api/ai/usage') {
       if (!isSameOrigin(request)) return json({ error: 'Use Civic Helper from this site.' }, 403);
+      let identity;
+      try { identity = await getAccountIdentity(request); }
+      catch (error) {
+        // Log only the exception category, never the token, user record or prompt.
+        console.warn('Account verification unavailable', error instanceof Error ? error.name : 'Unknown');
+        return json({ error: 'Account verification is temporarily unavailable. Please try again.' }, 503);
+      }
+      if (!identity) return json({ error: 'Sign in or create a VOICE Pulse account to use AI.', code: 'AUTH_REQUIRED' }, 401);
       const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(identity.subject));
       const actor = [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
       try {
@@ -62,7 +72,13 @@ export default {
         return json({ error: 'The news feed is temporarily unavailable. Please try again.' }, 503);
       }
     }
-    if (path.startsWith('/api/')) return env.PUBLIC_APP.fetch(request);
+    if (path === '/api/health') return json({ reviewer: false });
+    if (path === '/api/issues' || path.startsWith('/api/issues/')) {
+      if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
+      const url = new URL(request.url);
+      return env.PUBLIC_APP.fetch(new Request(`https://approved.internal${path}${url.search}`));
+    }
+    if (path.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

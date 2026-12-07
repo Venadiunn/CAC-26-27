@@ -14,7 +14,7 @@
     "web": "expo start --web",
     "build:web": "expo export --platform web",
     "build:vercel": "node ./scripts/build-web.mjs vercel",
-    "build:public": "node ./scripts/build-web.mjs off",
+    "build:public": "node ./scripts/build-web.mjs account",
     "build:review": "node ./scripts/build-web.mjs review",
     "build:pilot": "node ./scripts/build-web.mjs pilot",
     "deploy:cloudflare:public": "node ./scripts/cloudflare-config.mjs public && npm run build:public && wrangler deploy --config wrangler.release.json --env=",

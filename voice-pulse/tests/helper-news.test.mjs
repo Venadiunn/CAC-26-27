@@ -32,9 +32,12 @@ test('Helper news list and details use the public catalogue without forwarding p
   }
 });
 
-test('Helper preserves authentication and rejects news writes', async () => {
+test('Helper keeps news public, requires accounts for AI, and rejects news writes', async () => {
   const anonymous = await helper(false);
-  assert.equal((await anonymous.fetch(new Request('https://helper.test/api/news'), {})).status, 401);
+  assert.equal((await anonymous.fetch(new Request('https://helper.test/api/ai'), {})).status, 401);
+  assert.equal((await anonymous.fetch(new Request('https://helper.test/api/news'), {
+    NEWS_APP: { fetch: async () => Response.json({ articles: [] }) },
+  })).status, 200);
   const worker = await helper();
   const response = await worker.fetch(new Request('https://helper.test/api/news/story', { method: 'POST' }), {});
   assert.equal(response.status, 405);
@@ -52,13 +55,15 @@ test('public news outages are explicit and never silently substitute the staging
   }
 });
 
-test('issue and review routes keep their existing reviewed service', async () => {
+test('issue routes keep reviewed context, while account users cannot reach review tools', async () => {
   const worker = await helper();
-  for (const path of ['/api/issues/guide', '/api/review/news']) {
+  for (const path of ['/api/issues/guide']) {
     const response = await worker.fetch(new Request('https://helper.test' + path), {
       NEWS_APP: { fetch: () => assert.fail('Private route reached public catalogue') },
       PUBLIC_APP: { fetch: async () => Response.json({ service: 'reviewed' }) },
     });
     assert.deepEqual(await response.json(), { service: 'reviewed' });
   }
+  assert.equal((await worker.fetch(new Request('https://helper.test/api/review/news'), {})).status, 404);
+  assert.equal((await worker.fetch(new Request('https://helper.test/review'), {})).status, 404);
 });

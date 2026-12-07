@@ -1,4 +1,5 @@
 import { aiFailureMessage } from '../lib/ai-errors';
+import { supabase } from '../lib/supabase';
 
 const configuredOrigin = (process.env.EXPO_PUBLIC_AI_API_URL || '').trim().replace(/\/api\/ai\/?$|\/$/, '');
 
@@ -20,14 +21,20 @@ export async function requestApi<T>(path: string, body?: object, timeoutMs = 30_
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (body) headers['Content-Type'] = 'application/json';
+    if (path === '/api/ai' || path.startsWith('/api/ai/')) {
+      const session = await supabase?.auth.getSession();
+      if (session?.data.session?.access_token) headers.Authorization = `Bearer ${session.data.session.access_token}`;
+    }
     const response = await fetch(base + path, {
       method: body ? 'POST' : 'GET',
-      headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+      headers,
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
     if (response.redirected || response.status === 401 || response.status === 403) {
-      throw new ApiError('This feature requires an authorized pilot account.', response.redirected ? 401 : response.status);
+      throw new ApiError(response.status === 403 ? 'This request is not permitted.' : 'Sign in or create a VOICE Pulse account to use this feature.', response.redirected ? 401 : response.status);
     }
     const data = response.headers.get('content-type')?.includes('application/json')
       ? await response.json().catch(() => null)

@@ -111,7 +111,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!supabase) {
         throw new Error(supabaseConfigurationError);
       }
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({ email, password,
+        options: typeof window !== 'undefined' ? { emailRedirectTo: `${window.location.origin}/auth` } : undefined,
+      });
       if (error) {
         throw error;
       }

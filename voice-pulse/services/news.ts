@@ -5,7 +5,7 @@ import { ApiError, requestApi } from './client-api';
 
 const cacheKey = `voice-pulse:last-news:${aiMode}`;
 let cachedFeed: NewsFeed | null = null;
-export const newsReviewEnabled = process.env.EXPO_PUBLIC_NEWS_REVIEW === 'true' || aiMode === 'pilot';
+export const newsReviewEnabled = process.env.EXPO_PUBLIC_NEWS_REVIEW === 'true';
 
 export async function getCachedNews(cause: unknown): Promise<NewsFeed | null> {
   if (cause instanceof ApiError && (cause.status === 401 || cause.status === 403)) return null;

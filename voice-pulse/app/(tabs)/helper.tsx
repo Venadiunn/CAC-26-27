@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useAuth } from '../../lib/auth-context';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, IconButton, Text, TextInput } from '../../components/ui';
 import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
@@ -33,6 +35,14 @@ const suggestions = [
 const formatTime = (date: Date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 export default function CivicHelperScreen() {
+  const { session } = useAuth();
+  return <CivicHelperConversation key={session?.user.id ?? 'guest'} />;
+}
+
+function CivicHelperConversation() {
+  const router = useRouter();
+  const { session, loading: authLoading } = useAuth();
+  const needsSignIn = liveAiEnabled && aiMode !== 'fixture' && !session;
   useEffect(() => {
     if (!liveAiEnabled && Platform.OS === 'web' && ['voicepulse.us', 'www.voicepulse.us'].includes(window.location.hostname)) {
       window.location.replace('https://helper.voicepulse.us/helper');
@@ -45,7 +55,7 @@ export default function CivicHelperScreen() {
   const [sending, setSending] = useState(false);
   const [showOptions, setShowOptions] = useState(false);
   const [detailLevel, setDetailLevel] = useState<DetailLevel>('standard');
-  const canSend = draft.trim().length > 0 && !sending;
+  const canSend = draft.trim().length > 0 && !sending && !needsSignIn && !authLoading;
 
   const handleSend = async () => {
     const text = draft.trim();
@@ -113,6 +123,10 @@ export default function CivicHelperScreen() {
               </View>
             </View>
             <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'AI answers are available in the invite-only pilot.'}</Text>
+            {needsSignIn ? <View style={{ gap: 12, marginTop: 12 }}>
+              <Text>Sign in or create a free VOICE Pulse account to chat. You can browse news and issues without an account.</Text>
+              <Button mode="contained" icon="account" onPress={() => router.push('/auth')}>Sign in or create account</Button>
+            </View> : null}
             {!liveAiEnabled ? <Button mode="contained" onPress={() => void Linking.openURL('https://helper.voicepulse.us/helper')}>Open AI Civic Helper</Button> : null}
           </View>
         </View>
