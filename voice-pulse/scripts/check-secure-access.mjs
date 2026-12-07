@@ -27,6 +27,7 @@ export async function checkRoute(input, expected, fetcher = fetch, maxRedirects 
       const body = expected.body ? await response.text() : '';
       if (!expected.body) await response.body?.cancel();
       const ok = response.status === expected.status && current.href === expected.url
+        && (!expected.requireRedirect || redirects.includes(expected.requireRedirect))
         && (!expected.type || contentType.includes(expected.type)) && (!expected.body || body.includes(expected.body));
       return { ok, category: ok ? null : 'http', status: response.status, redirects, body };
     }
@@ -40,7 +41,8 @@ export async function checkSecureAccess(fetcher = fetch) {
   for (const path of paths) {
     for (const origin of ['http://voicepulse.us', 'https://voicepulse.us', 'http://www.voicepulse.us', 'https://www.voicepulse.us']) {
       const r = await checkRoute(origin + path, { url: config.canonicalOrigin + path, status: 200,
-        type: path.startsWith('/api/') ? 'application/json' : 'text/html' }, fetcher, config.maxRedirects);
+        type: path.startsWith('/api/') ? 'application/json' : 'text/html',
+        ...(origin.includes('www.') ? { requireRedirect: config.www.statusCode } : {}) }, fetcher, config.maxRedirects);
       results.push({ check: origin + path, ...r, body: undefined });
     }
   }
