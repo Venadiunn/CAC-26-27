@@ -35,6 +35,7 @@
     "check:publication-lag": "node ./scripts/check-publication-lag.mjs",
     "score:civic-availability": "node ./scripts/score-civic-availability.mjs",
     "check:civic-latency": "node ./scripts/check-civic-latency.mjs",
+    "check:secure-access": "node ./scripts/check-secure-access.mjs",
     "test:api": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mjs server/ai.test.mjs"
   },
   "dependencies": {

@@ -1,0 +1,16 @@
+{
+  "canonicalOrigin": "https://voicepulse.us",
+  "zoneId": "49a1a7c3a185f6fbb772218910723d54",
+  "settings": { "always_use_https": "on", "min_tls_version": "1.2" },
+  "www": {
+    "dnsId": "e72a9357780ef143b47d0d9575bd086d",
+    "type": "AAAA", "content": "100::", "proxied": true,
+    "rulesetId": "a39d8ea5795c4aaf9b2fe79ace4b22ee",
+    "ruleId": "5e585548749141678aa6f1f9021ba556",
+    "statusCode": 308, "preserveQueryString": true
+  },
+  "helperOrigin": "https://helper.voicepulse.us",
+  "maxRedirects": 2,
+  "hsts": "unchanged; no preload",
+  "rollback": "Remove only the new www rule and DNS record if routing regresses. Retain trusted certificates and TLS 1.2."
+}
