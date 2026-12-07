@@ -24,4 +24,5 @@ test('italic labels render without literal markers and comparison tables have st
   assert.deepEqual(blocks[1],{kind:'table',headers:['Idea','Effort'],rows:[['Reuse shelf','Low'],['Paper bins','Moderate']]});
   assert.equal(blocks[2].text,'Next step.');
   assert.equal(responseBlocks('| broken | row |\n| no divider | here |')[0].kind,'paragraph');
+  assert.deepEqual(responseBlocks('One paragraph.\n\n---\n\nAnother paragraph.').map((block)=>block.text),['One paragraph.','Another paragraph.']);
 });

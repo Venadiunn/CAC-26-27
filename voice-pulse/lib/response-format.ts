@@ -7,6 +7,8 @@ export function responseBlocks(text: string) {
   const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index];
+    // A Markdown rule separates blocks; its punctuation is not reading content.
+    if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { flush(); continue; }
     const headers = cells(line);
     const divider = lines[index + 1];
     if (line.includes('|') && headers.length >= 2 && headers.length <= 8 && divider?.includes('|')
