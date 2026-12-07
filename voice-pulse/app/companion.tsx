@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   card: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
     borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   cardContent: {
-    padding: 16,
+    padding: spacing.lg,
   },
   cardTitle: {
     color: colors.text,

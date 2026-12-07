@@ -87,7 +87,7 @@ export default function DashboardScreen() {
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
-              <Newspaper size={18} color={colors.primary} />
+              <Newspaper size={24} color={colors.primary} />
               <Text variant="titleMedium" style={styles.sectionTitle}>Saved articles</Text>
               <Text style={styles.count}>{savedArticles.length}</Text>
             </View>
@@ -116,7 +116,7 @@ export default function DashboardScreen() {
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
-              <Bookmark size={18} color={colors.primary} />
+              <Bookmark size={24} color={colors.primary} />
               <Text variant="titleMedium" style={styles.sectionTitle}>Saved issues</Text>
               <Text style={styles.count}>{savedIssues.length}</Text>
             </View>
@@ -157,7 +157,7 @@ export default function DashboardScreen() {
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
-              <FileText size={18} color={colors.primary} />
+              <FileText size={24} color={colors.primary} />
               <Text variant="titleMedium" style={styles.sectionTitle}>Drafts</Text>
               <Text style={styles.count}>{drafts.length}</Text>
             </View>
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   card: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
     borderRadius: radii.lg,
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   cardContent: {
-    padding: 16,
+    padding: spacing.lg,
   },
   sectionTitle: {
     color: colors.text,

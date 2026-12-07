@@ -80,7 +80,7 @@ export default function OfficialsScreen() {
                 <Text style={styles.level}>{official.level}</Text>
               </View>
               <View style={styles.jurisdictionRow}>
-                <MapPin size={15} color={colors.muted} />
+                <MapPin size={18} color={colors.muted} />
                 <Text style={styles.label}>{official.jurisdiction}</Text>
               </View>
               <View style={styles.contactRow}>
@@ -91,7 +91,7 @@ export default function OfficialsScreen() {
                     onPress={() => void Linking.openURL(`tel:${official.phone}`)}
                     style={styles.contactAction}
                   >
-                    <Phone size={22} color={colors.primary} />
+                    <Phone size={24} color={colors.primary} />
                     <Text style={styles.contactText}>{official.phone}</Text>
                   </Pressable>
                 ) : null}
@@ -112,7 +112,7 @@ export default function OfficialsScreen() {
                     onPress={() => void Linking.openURL(official.sourceUrl)}
                     style={styles.contactAction}
                   >
-                    <ExternalLink size={22} color={colors.primary} />
+                    <ExternalLink size={24} color={colors.primary} />
                     <Text style={styles.sourceText}>Official website</Text>
                   </Pressable>
                 ) : null}
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   cardContent: {
-    padding: 16,
+    padding: spacing.lg,
   },
   name: {
     fontWeight: '700',
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: spacing.sm,
     borderRadius: radii.sm,
     borderWidth: 1.5,
     borderColor: colors.primary,

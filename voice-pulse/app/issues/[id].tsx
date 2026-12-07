@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   card: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
     borderRadius: radii.lg,
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   cardContent: {
-    padding: 16,
+    padding: spacing.lg,
   },
   sectionTitle: {
     color: colors.text,

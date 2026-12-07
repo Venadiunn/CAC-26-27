@@ -6,7 +6,7 @@ import { colors } from '../theme';
 export default function DetailSelector({ value, onChange, disabled }: { value: DetailLevel; onChange: (value: DetailLevel) => void; disabled?: boolean }) {
   return <View style={{ gap: 8, marginVertical: 12 }}>
     <Text style={{ fontSize: 14, fontWeight: '600' }}>Explanation depth</Text>
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
       <Chip selected={value === 'standard'} disabled={disabled} onPress={() => onChange('standard')}>Standard</Chip>
       <Chip selected={value === 'expanded'} disabled={disabled} onPress={() => onChange('expanded')}>More detail</Chip>
     </View>

@@ -96,7 +96,7 @@ export default function CivicHelperScreen() {
       <View style={styles.innerWidth}>
         <View style={styles.header}>
           <View style={styles.headerIcon}>
-            <MessageCircle size={22} color={colors.primary} />
+            <MessageCircle size={26} color={colors.primary} />
           </View>
           <View style={styles.headerText}>
             <View style={styles.titleRow}>
@@ -134,7 +134,7 @@ export default function CivicHelperScreen() {
                       onPress={() => setDraft(label)}
                       style={({ pressed }) => [styles.suggestionChip, pressed && styles.suggestionChipPressed]}
                     >
-                      <Icon size={22} color={colors.primary} />
+                      <Icon size={24} color={colors.primary} />
                       <Text style={styles.suggestionText}>{label}</Text>
                     </Pressable>
                   ))}
@@ -171,7 +171,7 @@ export default function CivicHelperScreen() {
               disabled={sending}
               style={({ pressed }) => [styles.newConversation, pressed && styles.suggestionChipPressed]}
             >
-              <RotateCcw size={14} color={colors.primary} />
+              <RotateCcw size={22} color={colors.primary} />
               <Text style={styles.newConversationText}>New conversation</Text>
             </Pressable>
           ) : null}
@@ -228,9 +228,10 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   headerIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    flexShrink: 0,
     backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
     borderColor: colors.primary,
@@ -411,7 +412,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   composerArea: {
-    paddingTop: spacing.sm,
+    paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     backgroundColor: colors.background,
@@ -421,9 +422,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    gap: 6,
-    marginBottom: spacing.xs,
-    paddingHorizontal: spacing.xs,
+    gap: spacing.xs,
+    marginBottom: spacing.sm,
+    paddingHorizontal: spacing.sm,
     borderRadius: radii.sm,
     borderWidth: 1.5,
     borderColor: colors.primary,

@@ -141,5 +141,5 @@ const styles = StyleSheet.create({
   selectedChipText: { color: colors.onPrimary },
   search: { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1,
     borderRadius: radii.lg, paddingHorizontal: spacing.md, minHeight: 50, fontSize: 16 },
-  card: { backgroundColor: colors.surface, borderRadius: radii.lg, borderColor: colors.border, borderWidth: 1 },
+  card: { marginTop: spacing.xs, backgroundColor: colors.surface, borderRadius: radii.lg, borderColor: colors.border, borderWidth: 1 },
 });

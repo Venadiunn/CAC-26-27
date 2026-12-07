@@ -75,7 +75,7 @@ export default function HomeScreen() {
               <View style={styles.spotlightHeader}>
                 <View style={styles.spotlightHeadingGroup}>
                   <View style={styles.spotlightIcon}>
-                    <Compass size={20} color={colors.primary} />
+                    <Compass size={26} color={colors.primary} />
                   </View>
                   <View style={styles.spotlightHeadingText}>
                     <Text variant="titleMedium" style={styles.sectionTitle}>Issue spotlight</Text>
@@ -135,7 +135,7 @@ export default function HomeScreen() {
                       <Text numberOfLines={1} style={styles.secondaryIssueTitle}>{issue.title}</Text>
                       <Text numberOfLines={2} style={styles.secondaryIssueSummary}>{issue.summary}</Text>
                     </View>
-                    <ArrowRight size={18} color={colors.primary} />
+                    <ArrowRight size={24} color={colors.primary} />
                   </Pressable>
                 ))}
               </View>
@@ -304,9 +304,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   spotlightIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    flexShrink: 0,
     backgroundColor: colors.surfaceAlt,
     justifyContent: 'center',
     alignItems: 'center',
@@ -373,6 +374,7 @@ const styles = StyleSheet.create({
   },
   secondaryIssueText: {
     flex: 1,
+    minWidth: 0,
   },
   secondaryIssueCategory: {
     color: colors.primary,

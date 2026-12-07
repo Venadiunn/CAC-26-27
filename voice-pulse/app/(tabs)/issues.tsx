@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   card: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
     borderRadius: radii.lg,
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   cardContent: {
-    padding: 16,
+    padding: spacing.lg,
   },
   cardTopRow: {
     flexDirection: 'row',
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   category: {
-    marginTop: 8,
+    marginTop: 0,
     color: colors.primary,
     fontWeight: '700',
     textTransform: 'uppercase',
@@ -265,14 +265,14 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   summary: {
-    marginTop: 10,
+    marginTop: 0,
     color: colors.textSoft,
     lineHeight: 22,
   },
   metaRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 12,
+    marginTop: 0,
     gap: 8,
   },
   metaChip: {
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   keywords: {
-    marginTop: 12,
+    marginTop: 0,
     color: colors.muted,
     lineHeight: 20,
   },

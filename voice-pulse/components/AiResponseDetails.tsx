@@ -62,7 +62,7 @@ export default function AiResponseDetails({ result }: { result: Details }) {
 }
 
 const styles = StyleSheet.create({
-  details: { marginTop: spacing.md, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, alignSelf: 'stretch', alignItems: 'flex-start', gap: 4 },
+  details: { marginTop: spacing.md, paddingTop: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, alignSelf: 'stretch', alignItems: 'flex-start', gap: spacing.sm },
   note: { color: colors.muted, lineHeight: 20 },
-  reasons: { flexDirection: 'row', flexWrap: 'wrap' },
+  reasons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });
