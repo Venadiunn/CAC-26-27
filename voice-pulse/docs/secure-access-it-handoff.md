@@ -20,7 +20,10 @@ diagnosis and access, not for disabling filtering or bypassing browser warnings.
   server. No local hosts-file override or configured user proxy was found.
 - After website hardening, an independent GitHub-hosted Linux check passed the
   public HTTPS, redirect, static asset, account-page and anonymous API checks:
-  https://github.com/Venadiunn/CAC-26-27/actions/runs/47897064335
+  https://github.com/Venadiunn/CAC-26-27/actions/runs/47897778985
+- The fresh post-change SSL Labs scan completed at 19:06 UTC on December 7:
+  all four public addresses received grade A, supported only TLS 1.2/1.3 and
+  reported zero certificate-chain issues. The earlier baseline grade was B.
 
 Please correlate a fresh failed connection timestamp with Fortinet logs and
 identify whether it is normal SSL inspection with an untrusted client CA, an
