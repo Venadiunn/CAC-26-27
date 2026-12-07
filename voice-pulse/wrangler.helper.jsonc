@@ -37,6 +37,10 @@
     {
       "binding": "PUBLIC_APP",
       "service": "voice-pulse-staging"
+    },
+    {
+      "binding": "NEWS_APP",
+      "service": "cac-26-27"
     }
   ],
   "vars": {

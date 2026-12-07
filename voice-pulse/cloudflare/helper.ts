@@ -12,6 +12,7 @@ type Env = {
   AI_QUOTA: DurableObjectNamespace;
   ASSETS: Fetcher;
   PUBLIC_APP: Fetcher;
+  NEWS_APP: Fetcher;
   REPORTS_DB: D1Database;
   CF_ACCESS_TEAM_ORIGIN: string;
   CF_ACCESS_AUD: string;
@@ -43,6 +44,22 @@ export default {
         const failure = json({ error: aiFailureMessages.AI_INTERNAL_ERROR, code: 'AI_INTERNAL_ERROR',
           requestId: crypto.randomUUID(), stage: 'request', feature: 'unknown', elapsedMs: 0 }, 503);
         return path === '/api/ai' ? recordAiFailure(failure, env.REPORTS_DB) : failure;
+      }
+    }
+    // Browsing uses the public catalogue; AI context remains on the reviewed service.
+    if (path === '/api/news' || path.startsWith('/api/news/')) {
+      if (request.method !== 'GET') {
+        return new Response(JSON.stringify({ error: 'Method not allowed.' }), {
+          status: 405, headers: { 'Content-Type': 'application/json', Allow: 'GET' },
+        });
+      }
+      try {
+        const url = new URL(request.url);
+        return await env.NEWS_APP.fetch(new Request(`https://public-news.internal${path}${url.search}`, {
+          headers: { Accept: 'application/json' },
+        }));
+      } catch {
+        return json({ error: 'The news feed is temporarily unavailable. Please try again.' }, 503);
       }
     }
     if (path.startsWith('/api/')) return env.PUBLIC_APP.fetch(request);
