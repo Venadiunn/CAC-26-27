@@ -64,10 +64,10 @@ export const layout = {
 
 // Visual highlights are deliberately smaller than accessible touch targets.
 export const controls = {
-  touchTarget: 52,
-  icon: 26,
-  iconHighlight: 44,
-  iconRadius: 22,
+  touchTarget: 48,
+  icon: 24,
+  iconHighlight: 40,
+  iconRadius: 20,
   buttonRadius: 12,
   navigationBreakpoint: 768,
 };

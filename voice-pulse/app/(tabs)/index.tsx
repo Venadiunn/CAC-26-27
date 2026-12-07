@@ -37,7 +37,7 @@ export default function HomeScreen() {
           </Button>
         </View>
 
-        <Button mode="text" onPress={() => router.push('/progress')} style={{ alignSelf: 'flex-start' }}>
+        <Button mode="text" onPress={() => router.push('/progress')} style={{ alignSelf: 'flex-start', marginBottom: spacing.md }}>
           See our development progress
         </Button>
 
@@ -366,9 +366,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: spacing.sm,
     borderWidth: 1.5,
-    borderColor: colors.primary,
+    borderColor: colors.border,
     borderRadius: 12,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
     paddingHorizontal: 12,
     marginBottom: 10,
   },

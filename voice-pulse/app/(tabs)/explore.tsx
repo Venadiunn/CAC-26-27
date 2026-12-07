@@ -9,8 +9,7 @@ import { colors } from '../../theme';
 
 export default function ExploreScreen() {
   const [section, setSection] = useState<'issues' | 'news'>('issues');
-  return <View style={styles.container}>
-    <View style={styles.header}>
+  const header = (<View style={styles.header}>
       <Text variant="headlineSmall" style={styles.title}>Explore</Text>
       <View style={styles.switcher}>
         <Button mode={section === 'issues' ? 'contained' : 'outlined'} accessibilityState={{ selected: section === 'issues' }}
@@ -18,9 +17,10 @@ export default function ExploreScreen() {
         <Button mode={section === 'news' ? 'contained' : 'outlined'} accessibilityState={{ selected: section === 'news' }}
           icon={(props) => <Newspaper {...props} />} onPress={() => setSection('news')}>Civic news</Button>
       </View>
-    </View>
-    <View style={[styles.panel, section !== 'issues' && styles.hidden]}><IssueBrowserScreen embedded /></View>
-    <View style={[styles.panel, section !== 'news' && styles.hidden]}><NewsScreen embedded /></View>
+    </View>);
+  return <View style={styles.container}>
+    <View style={[styles.panel, section !== 'issues' && styles.hidden]}><IssueBrowserScreen embedded header={header} /></View>
+    <View style={[styles.panel, section !== 'news' && styles.hidden]}><NewsScreen embedded header={header} /></View>
   </View>;
 }
 

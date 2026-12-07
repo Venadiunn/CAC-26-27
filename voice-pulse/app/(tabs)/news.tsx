@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -9,7 +10,7 @@ import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnable
 import { colors, layout, radii, spacing } from '../../theme';
 import type { NewsFeed } from '../../types';
 
-export default function NewsScreen({ embedded = false }: { embedded?: boolean } = {}) {
+export default function NewsScreen({ embedded = false, header }: { embedded?: boolean; header?: ReactNode } = {}) {
   const router = useRouter();
   const [feed, setFeed] = useState<NewsFeed | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -54,9 +55,10 @@ export default function NewsScreen({ embedded = false }: { embedded?: boolean } 
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, embedded && { paddingTop: 0 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={retry} />}
     >
+      {header}
       <View style={styles.inner}>
         <Text variant={embedded ? 'titleMedium' : 'headlineMedium'} style={styles.heading}>Civic news</Text>
         <Text style={styles.meta}>Reviewed civic updates from across Missouri.</Text>

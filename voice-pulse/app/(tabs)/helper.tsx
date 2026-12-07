@@ -43,6 +43,7 @@ export default function CivicHelperScreen() {
   const [messages, setMessages] = useState<HelperMessage[]>([]);
 
   const [sending, setSending] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
   const [detailLevel, setDetailLevel] = useState<DetailLevel>('standard');
   const canSend = draft.trim().length > 0 && !sending;
 
@@ -94,6 +95,12 @@ export default function CivicHelperScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.innerWidth}>
+        <ScrollView
+          style={styles.conversation}
+          contentContainerStyle={styles.conversationContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
         <View style={styles.header}>
           <View style={styles.headerIcon}>
             <MessageCircle size={26} color={colors.primary} />
@@ -110,18 +117,10 @@ export default function CivicHelperScreen() {
           </View>
         </View>
 
-        <ScrollView
-          style={styles.conversation}
-          contentContainerStyle={styles.conversationContent}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
+
           {messages.length === 0 ? (
             <Card style={styles.emptyCard}>
               <Card.Content style={styles.emptyContent}>
-                <View style={styles.emptyIcon}>
-                  <MessageCircle size={28} color={colors.secondary} />
-                </View>
                 <Text variant="titleLarge" style={styles.emptyTitle}>{liveAiEnabled ? 'Ask a civic question' : 'Preview a civic question'}</Text>
                 <Text style={styles.emptyText}>Choose a suggested question or type your own.</Text>
                 <Text style={styles.suggestionLabel}>Sample questions</Text>
@@ -162,7 +161,8 @@ export default function CivicHelperScreen() {
         </ScrollView>
 
         <View style={[styles.composerArea, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
-          {liveAiEnabled ? <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={sending} /> : null}
+          <View style={styles.composerTools}>
+          {liveAiEnabled ? <Button compact accessibilityState={{ expanded: showOptions }} onPress={() => setShowOptions((value) => !value)}>Response options</Button> : null}
           {messages.length > 0 ? (
             <Pressable
               accessibilityRole="button"
@@ -175,6 +175,8 @@ export default function CivicHelperScreen() {
               <Text style={styles.newConversationText}>New conversation</Text>
             </Pressable>
           ) : null}
+          </View>
+          {liveAiEnabled && showOptions ? <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={sending} /> : null}
           <View style={styles.composer}>
             <TextInput
               mode="outlined"
@@ -185,6 +187,7 @@ export default function CivicHelperScreen() {
               multiline
               accessibilityLabel="Civic question message input"
               style={styles.input}
+              contentStyle={{ minHeight: 48, maxHeight: 104 }}
               outlineColor={colors.border}
               activeOutlineColor={colors.primary}
               right={draft ? (
@@ -215,6 +218,8 @@ const styles = StyleSheet.create({
   },
   innerWidth: {
     flex: 1,
+    minHeight: 0,
+    minWidth: 0,
     width: '100%',
     maxWidth: layout.maxContentWidth,
     alignSelf: 'center',
@@ -232,9 +237,9 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     flexShrink: 0,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.primary,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -252,7 +257,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   statusChip: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.background,
     borderRadius: radii.pill,
     borderWidth: 1,
     borderColor: colors.borderStrong,
@@ -272,6 +277,7 @@ const styles = StyleSheet.create({
   },
   conversation: {
     flex: 1,
+    minHeight: 0,
   },
   conversationContent: {
     paddingBottom: spacing.md,
@@ -284,8 +290,8 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   emptyContent: {
-    alignItems: 'center',
-    paddingVertical: spacing.xl,
+    alignItems: 'stretch',
+    paddingVertical: spacing.lg,
     paddingHorizontal: spacing.md,
   },
   emptyIcon: {
@@ -300,30 +306,29 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: colors.text,
     fontWeight: '700',
-    textAlign: 'center',
+    textAlign: 'left',
     lineHeight: 30,
     maxWidth: 460,
   },
   emptyText: {
-    marginTop: spacing.sm,
+    marginTop: 0,
     color: colors.textSoft,
     lineHeight: 21,
-    textAlign: 'center',
+    textAlign: 'left',
     maxWidth: 480,
   },
   suggestionLabel: {
-    marginTop: spacing.lg,
-    marginBottom: spacing.sm,
-    color: colors.secondary,
+    marginTop: spacing.xs,
+    marginBottom: 0,
+    color: colors.muted,
     fontSize: 11,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
   suggestionGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    flexDirection: 'column',
+    alignSelf: 'stretch',
     gap: spacing.sm,
   },
   suggestionChip: {
@@ -333,17 +338,18 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: spacing.md,
     paddingVertical: 10,
-    borderRadius: radii.pill,
+    borderRadius: radii.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    maxWidth: 320,
+    width: '100%',
+    minWidth: 0,
   },
   suggestionChipPressed: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.background,
   },
   suggestionText: {
-    color: colors.primary,
+    color: colors.text,
     fontWeight: '600',
     lineHeight: 19,
     flexShrink: 1,
@@ -412,7 +418,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   composerArea: {
-    paddingTop: spacing.md,
+    paddingTop: spacing.xs,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     backgroundColor: colors.background,
@@ -423,12 +429,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: spacing.xs,
-    marginBottom: spacing.sm,
+    marginBottom: 0,
     paddingHorizontal: spacing.sm,
     borderRadius: radii.sm,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: 'transparent',
   },
   newConversationText: {
     color: colors.primary,
@@ -440,6 +444,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: spacing.sm,
   },
+  composerTools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs, marginBottom: spacing.xs },
   input: {
     flex: 1,
     maxHeight: 140,

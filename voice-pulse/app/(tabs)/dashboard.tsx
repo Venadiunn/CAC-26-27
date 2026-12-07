@@ -94,8 +94,8 @@ export default function DashboardScreen() {
             {savedArticles.length === 0 ? (
               <View style={styles.emptyState}>
                 <Text style={styles.empty}>No saved articles yet.</Text>
-                <Text style={styles.emptyDetail}>Save a story from Home to keep it here for later.</Text>
-                <Button mode="text" onPress={() => router.replace('/')} style={styles.emptyAction}>Explore Home</Button>
+                <Text style={styles.emptyDetail}>Save a story from Civic news to keep it here for later.</Text>
+                <Button mode="text" onPress={() => router.push('/news')} style={styles.emptyAction}>Browse civic news</Button>
               </View>
             ) : (
               savedArticles.map((article) => (
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     marginBottom: spacing.md,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.borderStrong,
     borderRadius: radii.md,
@@ -282,22 +282,23 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   empty: {
-    marginTop: spacing.sm,
+    marginTop: 0,
     color: colors.text,
     fontWeight: '600',
     lineHeight: 20,
   },
   emptyDetail: {
-    marginTop: 4,
+    marginTop: 0,
     color: colors.muted,
     lineHeight: 19,
   },
   emptyState: {
     alignItems: 'flex-start',
+    gap: spacing.sm,
+    paddingTop: spacing.xs,
   },
   emptyAction: {
-    marginLeft: -8,
-    marginTop: 2,
+    marginTop: 4,
   },
   draftItem: {
     marginTop: 12,

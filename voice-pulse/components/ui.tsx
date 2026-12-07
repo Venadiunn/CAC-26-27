@@ -37,24 +37,24 @@ export function Button({ children, mode = 'text', style, contentStyle, labelStyl
   buttonColor, textColor, disabled, ...props }: ActionProps) {
   const [focus, setFocus] = useState(false);
   const solid = mode === 'contained';
-  const foreground = textColor ?? (solid ? colors.onPrimary : colors.primary);
+  const foreground = textColor ?? (solid ? colors.onPrimary : colors.text);
   const glyph = typeof icon === 'function' ? icon : actionIcon(typeof children === 'string' ? children : '');
   return <Pressable {...props} disabled={disabled || loading} accessibilityRole="button"
     accessibilityState={{ ...props.accessibilityState, disabled: Boolean(disabled || loading), busy: loading }}
     aria-pressed={props.accessibilityState?.selected}
     aria-expanded={props.accessibilityState?.expanded}
     onFocus={(event) => { setFocus(true); props.onFocus?.(event); }} onBlur={(event) => { setFocus(false); props.onBlur?.(event); }}
-    style={({ pressed }) => [styles.action, { backgroundColor: buttonColor ?? (solid ? colors.primary : mode === 'outlined' ? colors.surface : colors.surfaceAlt),
-      opacity: disabled ? 0.5 : pressed ? 0.75 : 1 }, style, { minHeight: controls.touchTarget, borderWidth: 2, borderColor: focus ? colors.secondary : colors.primary }]}>
+    style={({ pressed }) => [styles.action, style, { backgroundColor: buttonColor ?? (solid ? colors.primary : pressed ? colors.background : mode === 'contained-tonal' ? colors.background : 'transparent'),
+      opacity: disabled ? 0.5 : pressed ? 0.8 : 1, minHeight: controls.touchTarget, borderWidth: focus ? 2 : mode === 'outlined' ? 1 : 0, borderColor: focus ? colors.focus : colors.borderStrong }]}>
     <View style={StyleSheet.flatten([styles.actionContent, contentStyle])}>
       {loading || glyph ? <View style={styles.iconSlot}>{loading ? <ActivityIndicator color={foreground} /> : glyph?.({ size: controls.icon, color: foreground })}</View> : null}
-      <Text style={[{ color: foreground, fontWeight: '600', textAlign: 'center', flexShrink: 1, minWidth: 0 }, labelStyle]}>{children}</Text>
+      <Text style={[{ color: foreground, fontWeight: '600', textAlign: 'center', flexShrink: 1, minWidth: 0, textDecorationLine: mode === 'text' ? 'underline' : 'none' }, labelStyle]}>{children}</Text>
     </View>
   </Pressable>;
 }
 
 function CardRoot({ children, style, onPress }: { children?: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
-  const body = <View style={StyleSheet.flatten([styles.card, style, onPress && { borderColor: colors.primaryHover, borderWidth: 1.5 }])}>{children}
+  const body = <View style={StyleSheet.flatten([styles.card, style, onPress && { borderColor: colors.border, borderWidth: 1 }])}>{children}
     {onPress ? <View style={styles.cardAffordance}><Text style={styles.cardLink}>Read more</Text><ArrowRight size={22} color={colors.primary} /></View> : null}</View>;
   return onPress ? <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>{body}</Pressable> : body;
 }
@@ -65,19 +65,19 @@ export function Chip({ children, selected, disabled, onPress, onClose, closeIcon
   children?: ReactNode; selected?: boolean; disabled?: boolean; onPress?: () => void; style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>; showSelectedCheck?: boolean; compact?: boolean; onClose?: () => void; closeIconAccessibilityLabel?: string;
 }) {
-  if (!onPress) return <View style={StyleSheet.flatten([styles.chip, { backgroundColor: colors.surfaceAlt, minHeight: compact && !onClose ? 30 : 48 }, style])}>
+  if (!onPress) return <View style={StyleSheet.flatten([styles.chip, { minHeight: compact && !onClose ? 30 : 48 }, style, { backgroundColor: colors.background }])}>
     <Text style={[{ flexShrink: 1, minWidth: 0 }, textStyle]}>{children}</Text>{onClose ? <Pressable accessibilityRole="button" accessibilityLabel={closeIconAccessibilityLabel ?? 'Remove filter'} onPress={onClose} style={styles.iconTarget}><View style={styles.iconHighlight}><X size={controls.icon} color={colors.primary} /></View></Pressable> : null}</View>;
   return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ selected, disabled }}
     aria-pressed={selected}
-    style={({ pressed }) => [styles.chip, { backgroundColor: selected ? colors.primary : colors.surfaceAlt, opacity: disabled ? 0.5 : pressed ? 0.75 : 1 }, style,
-      { borderWidth: 2, borderColor: selected ? colors.secondary : colors.primary, minHeight: controls.touchTarget }]}>
-    {selected ? <View style={{ width: 18, height: 18, flexShrink: 0 }}><Check size={18} color={colors.onPrimary} /></View> : null}
-    <Text style={[{ color: selected ? colors.onPrimary : colors.text, fontWeight: '600', fontSize: 14, flexShrink: 1, minWidth: 0 }, textStyle]}>{children}</Text>
+    style={({ pressed }) => [styles.chip, style, { backgroundColor: selected ? colors.surfaceAlt : colors.surface, opacity: disabled ? 0.5 : pressed ? 0.75 : 1,
+      borderWidth: 1, borderColor: selected ? colors.primary : colors.border, minHeight: controls.touchTarget }]}>
+    {selected ? <View style={{ width: 18, height: 18, flexShrink: 0 }}><Check size={18} color={colors.primary} /></View> : null}
+    <Text style={[{ fontWeight: '600', fontSize: 14, flexShrink: 1, minWidth: 0 }, textStyle, { color: selected ? colors.primary : colors.textSoft }]}>{children}</Text>
   </Pressable>;
 }
 
-type FieldProps = NativeInputProps & { label?: string; mode?: string; left?: ReactNode; right?: ReactNode; error?: boolean; outlineColor?: string; activeOutlineColor?: string };
-function Field({ label, mode: _mode, left, right, error, style, outlineColor, activeOutlineColor, ...props }: FieldProps) {
+type FieldProps = NativeInputProps & { label?: string; mode?: string; left?: ReactNode; right?: ReactNode; error?: boolean; outlineColor?: string; activeOutlineColor?: string; contentStyle?: StyleProp<TextStyle> };
+function Field({ label, mode: _mode, left, right, error, style, outlineColor, activeOutlineColor, contentStyle, ...props }: FieldProps) {
   const [focus, setFocus] = useState(false);
   const { flex, width, minWidth, maxWidth, alignSelf, margin, marginTop, marginBottom, marginHorizontal, marginVertical, ...fieldStyle } = StyleSheet.flatten(style) ?? {};
   return <View gap={spacing.xs} style={{ flex, width, minWidth: minWidth ?? 0, maxWidth, alignSelf, margin, marginTop, marginBottom, marginHorizontal, marginVertical }}>
@@ -85,7 +85,7 @@ function Field({ label, mode: _mode, left, right, error, style, outlineColor, ac
     <View style={StyleSheet.flatten([styles.field, fieldStyle, { minHeight: Math.max(controls.touchTarget, typeof fieldStyle.minHeight === 'number' ? fieldStyle.minHeight : 0), borderColor: error ? colors.danger : focus ? activeOutlineColor ?? colors.primary : outlineColor ?? colors.borderStrong }])}>
       {left}<NativeInput {...props} accessibilityLabel={props.accessibilityLabel ?? label ?? props.placeholder}
         onFocus={(event) => { setFocus(true); props.onFocus?.(event); }} onBlur={(event) => { setFocus(false); props.onBlur?.(event); }}
-        placeholderTextColor={colors.muted} style={[styles.input, props.multiline && { minHeight: 110, textAlignVertical: 'top' }]} />{right}
+        placeholderTextColor={colors.muted} style={[styles.input, props.multiline && { minHeight: 110, textAlignVertical: 'top' }, contentStyle]} />{right}
     </View>
   </View>;
 }
@@ -122,11 +122,11 @@ const styles = StyleSheet.create({
   actionContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingVertical: spacing.sm, minWidth: 0 },
   iconSlot: { width: controls.icon, height: controls.icon, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   card: { backgroundColor: colors.surface, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
-  cardAffordance: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center', alignSelf: 'flex-start', marginLeft: spacing.lg, marginBottom: spacing.lg, paddingHorizontal: spacing.sm, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: colors.primary, backgroundColor: colors.surfaceAlt },
-  cardLink: { color: colors.primary, fontSize: 14, fontWeight: '600' },
+  cardAffordance: { flexDirection: 'row', gap: spacing.xs, alignItems: 'center', alignSelf: 'flex-start', marginLeft: spacing.lg, marginBottom: spacing.md, minHeight: 36 },
+  cardLink: { color: colors.textSoft, fontSize: 14, fontWeight: '600', textDecorationLine: 'underline' },
   chip: { minHeight: 48, maxWidth: '100%', borderRadius: 26, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 12, backgroundColor: colors.surface, minHeight: 50, paddingHorizontal: 8 },
   input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, lineHeight: 24, padding: 10, textAlign: 'left', borderWidth: 0, outlineStyle: 'solid', outlineWidth: 0 },
   iconTarget: { width: controls.touchTarget, height: controls.touchTarget, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  iconHighlight: { width: controls.iconHighlight, height: controls.iconHighlight, borderRadius: controls.iconRadius, borderWidth: 1.5, borderColor: colors.primary, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  iconHighlight: { width: controls.iconHighlight, height: controls.iconHighlight, borderRadius: controls.iconRadius, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
 });

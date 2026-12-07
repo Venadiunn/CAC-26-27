@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -8,7 +9,7 @@ import { useIssueCatalog } from '../../services/issue-catalog';
 import { ISSUE_CATEGORIES, searchIssues } from '../../services/issues';
 import { colors, layout, radii, shadows, spacing } from '../../theme';
 
-export default function IssueBrowserScreen({ embedded = false }: { embedded?: boolean } = {}) {
+export default function IssueBrowserScreen({ embedded = false, header }: { embedded?: boolean; header?: ReactNode } = {}) {
   const router = useRouter();
   const { records, loading } = useIssueCatalog();
   const [query, setQuery] = useState('');
@@ -39,6 +40,7 @@ export default function IssueBrowserScreen({ embedded = false }: { embedded?: bo
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {header}
       <View style={styles.innerWidth}>
         {!embedded ? <BackButton /> : null}
         <Text variant={embedded ? 'titleMedium' : 'headlineSmall'} style={styles.heading}>Civic issues</Text>
@@ -276,11 +278,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   metaChip: {
-    backgroundColor: colors.successSoft,
+    backgroundColor: colors.background,
     borderRadius: 999,
   },
   metaChipText: {
-    color: colors.success,
+    color: colors.textSoft,
     fontWeight: '600',
     fontSize: 11,
   },
