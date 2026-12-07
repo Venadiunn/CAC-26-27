@@ -5,6 +5,7 @@ import { Button, Card, Chip, Text, TextInput } from '../components/ui';
 import { Copy, Sparkles } from 'lucide-react-native';
 import { getSavedDrafts, removeDraft, saveDraft, updateDraft } from '../lib/storage';
 import BackButton from '../components/BackButton';
+import AccountGate from '../components/AccountGate';
 import AiResponseDetails from '../components/AiResponseDetails';
 import { aiNotice, generateAdvocacyDraft, liveAiEnabled } from '../services/ai';
 import { useIssueCatalog } from '../services/issue-catalog';
@@ -278,6 +279,7 @@ export default function AdvocacyScreen() {
           style={styles.textArea}
         />
 
+        <AccountGate feature="AI drafts" enabled={liveAiEnabled} returnTo={`/advocacy${issueId ? `?issueId=${encodeURIComponent(issueId)}` : articleId ? `?articleId=${encodeURIComponent(articleId)}` : ''}`}>
         <Button
           mode="contained"
           icon={({ size, color }) => <Sparkles size={size} color={color} />}
@@ -289,6 +291,7 @@ export default function AdvocacyScreen() {
         >
           {liveAiEnabled ? (generating ? 'Generating message…' : 'Generate AI draft') : 'Fill message template'}
         </Button>
+        </AccountGate>
         {liveAiEnabled ? <Button mode="text" disabled={generating} onPress={() => void handleGenerate(false)}>Fill message template</Button> : null}
         {generationResult ? <AiResponseDetails result={generationResult} key={generationResult.requestId ?? generationResult.body} /> : null}
 

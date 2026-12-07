@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text, TextInput } from '../components/ui';
 import BackButton from '../components/BackButton';
+import AccountGate from '../components/AccountGate';
 import AiResponseDetails from '../components/AiResponseDetails';
 import DetailSelector from '../components/DetailSelector';
 import FormattedAiResponse from '../components/FormattedAiResponse';
@@ -129,6 +130,8 @@ export default function CompanionScreen() {
   };
 
   return (
+    <AccountGate feature={feature === 'explain' ? 'the Issue Explainer' : 'Companion'} fill enabled={liveAiEnabled}
+      returnTo={`/companion?${new URLSearchParams({ ...(issueId ? { issueId } : {}), ...(articleId ? { articleId } : {}), ...(feature ? { feature } : {}) }).toString()}`}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
         <BackButton />
@@ -213,6 +216,7 @@ export default function CompanionScreen() {
         ) : null}
       </View>
     </ScrollView>
+    </AccountGate>
   );
 }
 

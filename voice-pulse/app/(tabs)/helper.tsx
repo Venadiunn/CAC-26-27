@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'expo-router';
+import AccountGate from '../../components/AccountGate';
 import { useAuth } from '../../lib/auth-context';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, IconButton, Text, TextInput } from '../../components/ui';
@@ -36,11 +36,12 @@ const formatTime = (date: Date) => date.toLocaleTimeString([], { hour: '2-digit'
 
 export default function CivicHelperScreen() {
   const { session } = useAuth();
-  return <CivicHelperConversation key={session?.user.id ?? 'guest'} />;
+  return <AccountGate feature="Civic Helper" fill enabled={liveAiEnabled}>
+    <CivicHelperConversation key={session?.user.id ?? 'guest'} />
+  </AccountGate>;
 }
 
 function CivicHelperConversation() {
-  const router = useRouter();
   const { session, loading: authLoading } = useAuth();
   const needsSignIn = liveAiEnabled && aiMode !== 'fixture' && !session;
   useEffect(() => {
@@ -123,10 +124,6 @@ function CivicHelperConversation() {
               </View>
             </View>
             <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'AI answers are available in the invite-only pilot.'}</Text>
-            {needsSignIn ? <View style={{ gap: 12, marginTop: 12 }}>
-              <Text>Sign in or create a free VOICE Pulse account to chat. You can browse news and issues without an account.</Text>
-              <Button mode="contained" icon="account" onPress={() => router.push('/auth')}>Sign in or create account</Button>
-            </View> : null}
             {!liveAiEnabled ? <Button mode="contained" onPress={() => void Linking.openURL('https://helper.voicepulse.us/helper')}>Open AI Civic Helper</Button> : null}
           </View>
         </View>

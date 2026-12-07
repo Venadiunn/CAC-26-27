@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase, supabaseConfigurationError } from './supabase';
 import { syncLocalDataToCloud } from './storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type AuthContextValue = {
   session: Session | null;
@@ -13,6 +14,9 @@ type AuthContextValue = {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<boolean>;
   signOut: () => Promise<void>;
+  pendingEmail: string;
+  verifyEmail: (email: string, token: string) => Promise<void>;
+  resendCode: (email: string) => Promise<void>;
   retryLocalSync: () => Promise<void>;
 };
 
@@ -27,6 +31,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(Boolean(supabase));
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState('');
+  const [pendingEmail, setPendingEmail] = useState('');
+  useEffect(() => {
+    let active = true;
+    void AsyncStorage.getItem('voice-pulse:pending-email').then((email) => {
+      if (active && email) setPendingEmail(email);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  const rememberEmail = async (email: string) => {
+    setPendingEmail(email);
+    await AsyncStorage.setItem('voice-pulse:pending-email', email).catch(() => undefined);
+  };
 
   useEffect(() => {
     if (!supabase) {
@@ -98,12 +114,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     syncError,
     isConfigured: isSupabaseConfigured,
     configurationError: supabaseConfigurationError,
+    pendingEmail,
+    verifyEmail: async (email, token) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
+      if (error) throw error;
+      if (!data.session) throw new Error('Could not start your session. Please sign in again.');
+      setPendingEmail('');
+      await AsyncStorage.removeItem('voice-pulse:pending-email').catch(() => undefined);
+    },
+    resendCode: async (email) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      const { error } = await supabase.auth.resend({ type: 'signup', email });
+      if (error) throw error;
+      await rememberEmail(email);
+    },
     signIn: async (email, password) => {
       if (!supabase) {
         throw new Error(supabaseConfigurationError);
       }
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
+        if (error.code === 'email_not_confirmed') await rememberEmail(email);
         throw error;
       }
     },
@@ -117,6 +149,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) {
         throw error;
       }
+      if (!data.session) await rememberEmail(email);
       return Boolean(data.session);
     },
     signOut: async () => {

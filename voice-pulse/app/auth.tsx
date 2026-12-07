@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { accountDestination, authErrorMessage } from '../lib/auth-flow';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Text, TextInput } from '../components/ui';
 import BackButton from '../components/BackButton';
@@ -8,8 +9,10 @@ import { colors, radii, shadows, spacing } from '../theme';
 
 export default function AuthScreen() {
   const router = useRouter();
-  const { session, loading, syncing, syncError, isConfigured, configurationError, signIn, signUp, signOut, retryLocalSync } = useAuth();
-  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
+  const params = useLocalSearchParams<{ mode?: string; next?: string }>();
+  const next = accountDestination(params.next);
+  const { session, loading, syncing, syncError, isConfigured, configurationError, signIn, signUp, signOut, retryLocalSync, resendCode } = useAuth();
+  const [mode, setMode] = useState<'sign-in' | 'sign-up'>(params.mode === 'sign-up' ? 'sign-up' : 'sign-in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,16 +26,25 @@ export default function AuthScreen() {
     try {
       if (mode === 'sign-in') {
         await signIn(email.trim(), password);
-        setMessage('You are signed in.');
+        setPassword('');
+        router.dismissTo(next as Href);
       } else {
         const hasSession = await signUp(email.trim(), password);
-        setMessage(hasSession ? 'Your account is ready.' : 'Account created. Check your email to confirm before signing in.');
+        setPassword('');
+        if (hasSession) router.dismissTo(next as Href);
+        else router.replace({ pathname: '/verify-email', params: { next } });
       }
     } catch (cause) {
       const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : '';
-      setError(code === 'email_address_not_authorized'
-        ? 'Account email delivery is not ready yet. Please try again after the email service is configured.'
-        : cause instanceof Error ? cause.message : 'Authentication failed. Please try again.');
+      if (code === 'email_not_confirmed') {
+        try {
+          await resendCode(email.trim());
+          setPassword('');
+          router.push({ pathname: '/verify-email', params: { next } });
+        } catch (resendError) { setError(authErrorMessage(resendError)); }
+        return;
+      }
+      setError(authErrorMessage(cause));
     } finally {
       setBusy(false);
     }
@@ -56,7 +68,7 @@ export default function AuthScreen() {
       <View style={styles.innerWidth}>
         <BackButton />
         <Text variant="headlineSmall" style={styles.heading}>VOICE Pulse account</Text>
-        <Text style={styles.subtitle}>Sign in or create an account to use Civic Helper and keep saved issues and drafts together. Your VOICE Pulse account is managed securely by Supabase.</Text>
+        <Text style={styles.subtitle}>Use Civic Helper and keep your saved issues and drafts together.</Text>
 
         <View style={styles.formCard}>
           {!isConfigured ? <Text style={styles.error}>{configurationError}</Text> : null}
@@ -65,7 +77,7 @@ export default function AuthScreen() {
           {session ? (
             <View>
               <Text style={styles.status}>Signed in as {session.user.email || 'your account'}</Text>
-              <Button mode="contained" onPress={() => router.replace('/helper')} style={styles.primaryButton}>Continue to Civic Helper</Button>
+              <Button mode="contained" onPress={() => router.dismissTo(next as Href)} style={styles.primaryButton}>Continue</Button>
               {syncing ? <Text style={styles.status}>Importing existing local saves...</Text> : null}
               {syncError ? (
                 <>
@@ -88,7 +100,7 @@ export default function AuthScreen() {
                 accessibilityLabel="Email address"
                 style={styles.input}
               />
-              {mode === 'sign-up' ? <Text style={styles.subtitle}>Use at least 8 characters. We will email you a link to confirm your account.</Text> : null}
+              {mode === 'sign-up' ? <Text style={styles.subtitle}>Use at least 8 characters. We’ll email you a verification code to confirm your account.</Text> : null}
               <TextInput
                 label="Password"
                 value={password}

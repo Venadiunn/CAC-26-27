@@ -9,6 +9,7 @@ import DetailSelector from '../../components/DetailSelector';
 import type { DetailLevel } from '../../lib/ai-detail';
 import { getSavedArticles, removeSavedArticle, saveArticle } from '../../lib/storage';
 import { aiMode, aiNotice, generateArticleSummary, liveAiEnabled, type ArticleSummary } from '../../services/ai';
+import AccountGate from '../../components/AccountGate';
 import { formatNewsDate, getArticleById, getCachedNews } from '../../services/news';
 import { ApiError } from '../../services/client-api';
 import { useIssueCatalog } from '../../services/issue-catalog';
@@ -163,13 +164,13 @@ export default function StoryDetailScreen() {
         </Card> : <Text style={styles.caption}>Open the publisher link for the full story.</Text>}
 
         {canSummarize ? (
-          <>
+          <AccountGate feature="AI summaries">
             <Text style={styles.caption}>{aiNotice}</Text>
             <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={summarizing} />
             <Button mode="contained-tonal" loading={summarizing} disabled={summarizing} onPress={() => void summarize()} style={styles.summaryButton}>
               Generate AI summary
             </Button>
-          </>
+          </AccountGate>
         ) : null}
 
         {summary ? (
