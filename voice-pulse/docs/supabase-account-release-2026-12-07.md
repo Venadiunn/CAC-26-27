@@ -43,6 +43,22 @@ email delivery setup and a user-controlled account test.
 
 ## Remaining: signup email delivery
 
+### Resend setup progress
+
+The owner completed Resend registration. The dedicated `auth.voicepulse.us` domain
+is registered in Resend (North Virginia). Cloudflare's three existing records match
+the exact values supplied by Resend: the `resend._domainkey.auth` TXT and the
+`rsend.auth` and `send.auth` CNAMEs. No existing mail records were replaced. Resend
+was still verifying DKIM/return-path records at the latest check; one sending CNAME
+already displayed verified. Tracking has not been configured.
+
+The Supabase SMTP form is prepared with the sender, host, port and username below,
+but is not saved or active yet. A Resend key creation form is prepared with Sending
+access restricted to `auth.voicepulse.us`. The owner must create the key and enter
+it directly in Supabase's SMTP Password field, then save. No private Resend key has
+been created, read, logged or committed by the agent. Delivery and a real account
+session still need verification after that private step.
+
 Supabase custom SMTP is not configured. Its default mailer only delivers to project
 team addresses. Cloudflare's current sending quota reports `verified_only`, which
 also prevents general-user signup delivery without an account upgrade.
