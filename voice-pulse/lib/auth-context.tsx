@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase, supabaseConfigurationError } from './supabase';
 import { syncLocalDataToCloud } from './storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { finishAccount, loadAccountProfile, replaceRecoveredPassword, requestAccountCode, signInAccount, verifyRecoveryCode, type AccountProfile } from './account-client';
 
 type AuthContextValue = {
   session: Session | null;
@@ -12,7 +13,16 @@ type AuthContextValue = {
   isConfigured: boolean;
   configurationError: string;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<boolean>;
+  startSignUp: (email: string) => Promise<void>;
+  completeAccount: (username: string, password: string) => Promise<void>;
+  profile: AccountProfile | null;
+  accountLoading: boolean;
+  accountError: string;
+  refreshAccount: () => Promise<void>;
+  requestReset: (email: string) => Promise<void>;
+  verifyReset: (email: string, token: string) => Promise<void>;
+  recoveryVerified: boolean;
+  resetPassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
   pendingEmail: string;
   verifyEmail: (email: string, token: string) => Promise<void>;
@@ -32,6 +42,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState('');
   const [pendingEmail, setPendingEmail] = useState('');
+  const [profile, setProfile] = useState<AccountProfile | null>(null);
+  const [profileFor, setProfileFor] = useState('');
+  const [accountError, setAccountError] = useState('');
+  const [recoveryVerified, setRecoveryVerified] = useState(false);
   useEffect(() => {
     let active = true;
     void AsyncStorage.getItem('voice-pulse:pending-email').then((email) => {
@@ -50,10 +64,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     let active = true;
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (active) {
         setSession(nextSession);
         setSyncError('');
+        if (event === 'PASSWORD_RECOVERY') setRecoveryVerified(true);
+        if (event === 'SIGNED_IN') setRecoveryVerified(false);
+        if (event === 'SIGNED_OUT') {
+          setRecoveryVerified(false); setProfile(null); setProfileFor(''); setAccountError('');
+        }
       }
     });
 
@@ -80,6 +99,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const userId = session?.user.id;
+  const accountLoading = Boolean(session && profileFor !== session.user.id);
+  const refreshAccount = useCallback(async () => {
+    if (!supabase || !userId) return;
+    setAccountError('');
+    try {
+      const nextProfile = await loadAccountProfile(supabase, userId);
+      setProfile(nextProfile);
+      setProfileFor(userId);
+    } catch (error) {
+      setAccountError(errorMessage(error));
+      setProfileFor(userId);
+      throw error;
+    }
+  }, [userId]);
+  useEffect(() => {
+    let active = true;
+    if (supabase && userId) {
+      void loadAccountProfile(supabase, userId).then((nextProfile) => {
+        if (active) { setProfile(nextProfile); setProfileFor(userId); setAccountError(''); }
+      }).catch((error: unknown) => {
+        if (active) { setAccountError(errorMessage(error)); setProfileFor(userId); }
+      });
+    }
+    return () => { active = false; };
+  }, [userId]);
   const retryLocalSync = useCallback(async () => {
     if (!userId) {
       return;
@@ -115,6 +159,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isConfigured: isSupabaseConfigured,
     configurationError: supabaseConfigurationError,
     pendingEmail,
+    profile: profileFor === userId ? profile : null,
+    accountLoading,
+    accountError,
+    refreshAccount,
+    recoveryVerified,
     verifyEmail: async (email, token) => {
       if (!supabase) throw new Error(supabaseConfigurationError);
       const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
@@ -125,32 +174,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     resendCode: async (email) => {
       if (!supabase) throw new Error(supabaseConfigurationError);
-      const { error } = await supabase.auth.resend({ type: 'signup', email });
-      if (error) throw error;
+      await requestAccountCode(supabase, email);
       await rememberEmail(email);
     },
     signIn: async (email, password) => {
       if (!supabase) {
         throw new Error(supabaseConfigurationError);
       }
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        if (error.code === 'email_not_confirmed') await rememberEmail(email);
+      try { await signInAccount(supabase, email, password); }
+      catch (error) {
+        if (error && typeof error === 'object' && 'code' in error && error.code === 'email_not_confirmed' && email.includes('@')) await rememberEmail(email);
         throw error;
       }
     },
-    signUp: async (email, password) => {
+    startSignUp: async (email) => {
       if (!supabase) {
         throw new Error(supabaseConfigurationError);
       }
-      const { data, error } = await supabase.auth.signUp({ email, password,
-        options: typeof window !== 'undefined' ? { emailRedirectTo: `${window.location.origin}/auth` } : undefined,
+      await requestAccountCode(supabase, email);
+      await rememberEmail(email);
+    },
+    completeAccount: async (username, password) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      await finishAccount(supabase, username, password);
+      await refreshAccount();
+    },
+    requestReset: async (email) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      setRecoveryVerified(false);
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/reset-password` : undefined,
       });
-      if (error) {
-        throw error;
-      }
-      if (!data.session) await rememberEmail(email);
-      return Boolean(data.session);
+      if (error) throw error;
+      await rememberEmail(email.trim());
+    },
+    verifyReset: async (email, token) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      await verifyRecoveryCode(supabase, email, token);
+      setRecoveryVerified(true);
+    },
+    resetPassword: async (password) => {
+      if (!supabase) throw new Error(supabaseConfigurationError);
+      await replaceRecoveredPassword(supabase, password, recoveryVerified);
+      setRecoveryVerified(false);
+      setPendingEmail('');
+      await AsyncStorage.removeItem('voice-pulse:pending-email').catch(() => undefined);
     },
     signOut: async () => {
       if (!supabase) {

@@ -13,5 +13,7 @@ export function authErrorMessage(error: unknown): string {
   if (code === 'otp_expired') return 'That code is invalid or has expired. Check your latest email or request a new code.';
   if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') return 'Too many attempts. Please wait before trying again.';
   if (code === 'email_address_not_authorized') return 'Email delivery is temporarily unavailable. Please try again later.';
+  if (code === 'invalid_credentials') return 'The email or username and password do not match. Please try again.';
+  if (code === 'same_password') return 'Choose a password different from your current password.';
   return error instanceof Error ? error.message : 'Could not complete this request. Please try again.';
 }

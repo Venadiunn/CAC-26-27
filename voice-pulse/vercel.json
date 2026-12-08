@@ -7,7 +7,7 @@
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/index?__route=$1" },
     { "handle": "filesystem" },
-    { "src": "/(issues|news|officials|dashboard|helper|companion|advocacy|auth|review)/?", "dest": "/index.html" },
+    { "src": "/(issues|news|officials|dashboard|helper|companion|advocacy|auth|verify-email|complete-account|forgot-password|reset-password|review)/?", "dest": "/index.html" },
     { "src": "/(issues|story)/[^/]+/?", "dest": "/index.html" }
   ]
 }

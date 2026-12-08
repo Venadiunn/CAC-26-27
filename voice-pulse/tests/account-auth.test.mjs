@@ -9,13 +9,24 @@ const id = '11111111-2222-3333-4444-555555555555';
 
 test('accounts are verified by Supabase and cannot grant themselves reviewer access', async () => {
   const identity = await getAccountIdentity(request(), async (url, options) => {
-    assert.equal(url, 'https://qammkrvabchelsefxmiq.supabase.co/auth/v1/user');
     assert.equal(options.headers.Authorization, `Bearer ${token}`);
     assert.ok(options.headers.apikey.startsWith('sb_publishable_'));
     assert.equal(options.redirect, 'manual');
-    return Response.json({ id, email_confirmed_at: '2026-12-07', user_metadata: { reviewer: true } });
+    if (url.endsWith('/auth/v1/user')) return Response.json({ id, email_confirmed_at: '2026-12-07', user_metadata: { reviewer: true } });
+    assert.equal(url, `https://qammkrvabchelsefxmiq.supabase.co/rest/v1/account_profiles?user_id=eq.${id}&select=completed_at&limit=1`);
+    return Response.json([{ completed_at: '2026-12-08' }]);
   });
   assert.deepEqual(identity, { subject: `supabase:${id}`, reviewer: false });
+});
+
+test('verified email alone cannot bypass account setup, and profile outages fail closed', async () => {
+  for (const profile of [[], [{}], [{ completed_at: null }]]) {
+    const identity = await getAccountIdentity(request(), async url => url.endsWith('/auth/v1/user')
+      ? Response.json({ id, email_confirmed_at: '2026-12-08' }) : Response.json(profile));
+    assert.equal(identity, null);
+  }
+  await assert.rejects(getAccountIdentity(request(), async url => url.endsWith('/auth/v1/user')
+    ? Response.json({ id, email_confirmed_at: '2026-12-08' }) : new Response(null, { status: 503 })), /unavailable/);
 });
 
 test('missing, invalid, anonymous and unconfirmed accounts cannot use AI', async () => {

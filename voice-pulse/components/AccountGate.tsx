@@ -11,10 +11,10 @@ import { colors, radii, shadows } from '../theme';
 export default function AccountGate({ children, feature, fill = false, enabled = true, returnTo }: {
   children: ReactNode; feature: string; fill?: boolean; enabled?: boolean; returnTo?: string;
 }) {
-  const { session, loading } = useAuth();
+  const { session, loading, profile, accountLoading, accountError, refreshAccount } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
-  if (!enabled || aiMode === 'fixture' || (session && !loading)) return <>{children}</>;
+  if (!enabled || aiMode === 'fixture' || (session && !loading && !accountLoading && !accountError && profile?.completed_at)) return <>{children}</>;
   const next = returnTo ?? pathname;
   return <View style={[styles.root, fill ? styles.fill : styles.inline]}>
     {Platform.OS === 'web' ? <div inert aria-hidden="true" style={{ filter: 'blur(5px)', pointerEvents: 'none',
@@ -22,13 +22,15 @@ export default function AccountGate({ children, feature, fill = false, enabled =
       : <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.nativePreview}>{children}</View>}
     <ScrollView style={styles.veil} contentContainerStyle={styles.veilContent}>
       <View style={[styles.panel, !fill && styles.compact]} accessibilityLabel={`${feature} requires an account`}>
-        {loading ? <ActivityIndicator color={colors.primary} accessibilityLabel="Checking your account" /> : <>
+        {loading || accountLoading ? <ActivityIndicator color={colors.primary} accessibilityLabel="Checking your account" /> : <>
           {fill ? <View style={styles.icon}><LockKeyhole size={24} color={colors.primary} /></View> : null}
-          <Text style={styles.title}>Sign in to use {feature}</Text>
-          {fill ? <Text style={styles.copy}>Use your VOICE Pulse account or create one to continue.</Text> : null}
+          <Text style={styles.title}>{accountError ? 'Account check unavailable' : session ? 'Finish setting up your account' : `Sign in to use ${feature}`}</Text>
+          {fill || accountError ? <Text style={styles.copy}>{accountError || (session ? 'Choose your username and password to continue.' : 'Use your VOICE Pulse account or create one to continue.')}</Text> : null}
           <View style={styles.actions}>
-            <Button mode="contained" onPress={() => router.push({ pathname: '/auth', params: { next } })}>Sign in</Button>
-            <Button mode="outlined" onPress={() => router.push({ pathname: '/auth', params: { mode: 'sign-up', next } })}>Create account</Button>
+            {accountError ? <Button mode="contained" onPress={() => void refreshAccount().catch(() => undefined)}>Retry account check</Button>
+              : session ? <Button mode="contained" onPress={() => router.push({ pathname: '/complete-account', params: { next } })}>Finish account setup</Button>
+              : <><Button mode="contained" onPress={() => router.push({ pathname: '/auth', params: { next } })}>Sign in</Button>
+                <Button mode="outlined" onPress={() => router.push({ pathname: '/auth', params: { mode: 'sign-up', next } })}>Create account</Button></>}
           </View>
         </>}
       </View>

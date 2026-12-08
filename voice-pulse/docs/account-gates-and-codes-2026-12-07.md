@@ -1,5 +1,8 @@
 # Account overlays and email verification codes
 
+The signup order and account-completion checks were superseded by
+`email-first-accounts-2026-12-08.md`. This file records the earlier release.
+
 ## Shipped behavior
 
 - Civic Helper, Companion/Issue Explainer, supported article AI summaries and AI

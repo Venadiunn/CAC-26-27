@@ -33,6 +33,7 @@ __pycache__/
 /voice-pulse/android/
 /voice-pulse/ios/
 /voice-pulse/.tamagui/
+/voice-pulse/supabase/.temp/
 
 # Reproducible language-tool caches
 *.tsbuildinfo

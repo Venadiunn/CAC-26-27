@@ -37,7 +37,7 @@ export async function checkRoute(input, expected, fetcher = fetch, maxRedirects 
 export async function checkSecureAccess(fetcher = fetch) {
   const config = JSON.parse(await readFile(new URL('../ops/secure-access.json', import.meta.url)));
   const results = [];
-  const paths = ['/', '/auth?next=%2Fhelper', '/verify-email', '/story/security-route-check', '/api/news?limit=1'];
+  const paths = ['/', '/auth?next=%2Fhelper', '/verify-email', '/complete-account', '/forgot-password', '/reset-password', '/story/security-route-check', '/api/news?limit=1'];
   for (const path of paths) {
     for (const origin of ['http://voicepulse.us', 'https://voicepulse.us', 'http://www.voicepulse.us', 'https://www.voicepulse.us']) {
       const r = await checkRoute(origin + path, { url: config.canonicalOrigin + path, status: 200,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { MailCheck } from 'lucide-react-native';
 import { Button, Text, TextInput } from '../components/ui';
@@ -20,7 +20,7 @@ export default function VerifyEmailScreen() {
   const [notice, setNotice] = useState('');
   const [wait, setWait] = useState(60);
   useEffect(() => {
-    if (!loading && session) router.dismissTo(next as Href);
+    if (!loading && session) router.replace({ pathname: '/complete-account', params: { next } });
   }, [session, loading, router, next]);
   useEffect(() => {
     if (!wait) return;
