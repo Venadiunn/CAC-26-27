@@ -42,7 +42,7 @@ The first milestone uses existing saves for personalization. Topic selection, pr
 
 The revised dashboard pairs a navy masthead and carousel controls with a red active tab and action button. At smaller widths or increased font scale the photo appears above the copy. The unfiltered carousel leads with the civic engagement category. Explicit filters and ranked search results keep their existing order. Photos follow specific guide IDs. A guide with no matching photo retains a text-only layout.
 
-The linked Figma frames still show the first design. The Starter tool allowance ran out during the revised image import. The review folder includes two standalone SVG layouts for this iteration. The web preview remains the reference for interactions.
+The [revised desktop and mobile layouts](https://www.figma.com/design/woGhPEYFDl9rh55jW59qLF?node-id=12-817) are on the separate Milestone 1 · Civic dashboard page. The frame contains editable groups for both layouts and a palette with photo credit. The imported SVGs use Inter and Libre Baskerville as approximations of the platform fonts. Text is editable by line. The original component foundations and first layouts remain on Page 1. Use the working preview for responsive layout and interaction behavior.
 
 ### Photo credits
 
