@@ -38,6 +38,24 @@ The Figma file [VOICE Pulse · Material 3](https://www.figma.com/design/woGhPEYF
 
 The first milestone uses existing saves for personalization. Topic selection, preference storage, optional guest import and account synchronization are scheduled for Milestone 3. The carousel selects one guide per topic from the catalog. Search uses the existing issue ranking.
 
+## Second visual review
+
+The revised dashboard pairs a navy masthead and carousel controls with a red active tab and action button. At smaller widths or increased font scale the photo appears above the copy. The unfiltered carousel leads with the civic engagement category. Explicit filters and ranked search results keep their existing order. Photos follow specific guide IDs. A guide with no matching photo retains a text-only layout.
+
+The linked Figma frames still show the first design. The Starter tool allowance ran out during the revised image import. The review folder includes two standalone SVG layouts for this iteration. The web preview remains the reference for interactions.
+
+### Photo credits
+
+`components/IssuePhoto.tsx` includes attribution and source links behind the camera button. Each photograph is bundled locally and cropped to fit at display time. The license links apply to the individual photographs.
+
+| Photograph and source | Credit | License |
+| --- | --- | --- |
+| [Close up of American Flag Waving](https://commons.wikimedia.org/wiki/File%3AClose_up_of_American_Flag_Waving.jpg) | Trendscope / Simon Gagner | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Refreshable Braille display](https://commons.wikimedia.org/wiki/File%3ARefreshable_Braille_display.jpg) | Ralf Roletschek | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Mizzou Tate Hall](https://commons.wikimedia.org/wiki/File%3AMizzou_Tate_Hall.jpg) | Onegentlemanofverona | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Mississippi River in Missouri](https://commons.wikimedia.org/wiki/File%3AFEMA_-_36509_-_Aerial_of_Mississippi_River_in_Missouri.jpg) | Jocelyn Augustino / FEMA | Public domain |
+| [Stetho book](https://commons.wikimedia.org/wiki/File%3AStetho_book.jpg) | Dr.Farouk | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+
 ## Repeatable checks
 
 Run `npm run lint`, `npm run typecheck`, `npm run test:api` and `npm run build:web` from the app directory. Serve the single-page web export locally with route fallback. Use a build with AI disabled, a bundled issue catalog and no account credentials. With Chrome installed and playwright-core available to Node, run `node scripts/check-dashboard.mjs http://127.0.0.1:4187`. Set `PLAYWRIGHT_CORE_PATH` to a separate playwright-core installation if needed. The script blocks external requests, uses an isolated profile and optionally accepts a screenshot folder as a second argument.
@@ -50,6 +68,12 @@ The browser suite checks 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px. 
 - ESLint, both TypeScript projects, 114 API tests, the Expo web export and the isolated x86_64 Android debug build passed.
 - The browser suite passed all nine widths in Chrome. Separate checks opened the directory, advocacy, helper preview, news and issues at 390 px. Escape returned focus to the menu button. The local comparison page loaded both pairs of screenshots.
 - The Android 16 emulator rendered the guest dashboard. A horizontal swipe changed the accessibility description from 1 of 5 to 2 of 5 with the new title. The menu opened and Android Back closed it without losing the selection. The original emulator had a failed system service, so this run used a fresh API 36.1 device. No physical phone was tested.
-- Sampled text contrast ratios were 15.68 to 1 for the page heading, 6.24 to 1 for the location, 12.92 to 1 for the spotlight heading, 10.19 to 1 for the spotlight summary and 6.25 to 1 for muted text on white. This is a spot check. TalkBack speech, large text and every interaction state still need a full audit.
+- First design only. Sampled text contrast ratios were 15.68 to 1 for the page heading, 6.24 to 1 for the location, 12.92 to 1 for the spotlight heading, 10.19 to 1 for the spotlight summary and 6.25 to 1 for muted text on white. This is a spot check. TalkBack speech, large text and every interaction state still need a full audit.
 - Expo warned about the missing explicit URL scheme and used the app identifier as a fallback. Confirm native deep-link registration in a release build before shipping. The debug build used a temporary application ID ending in .m1 and Metro port 8097 to avoid disturbing the original installation. The package identifier in tracked app.json remains unchanged.
 - Remote login, production AI responses, current news data, account switching and interrupted cloud reads were outside the guest preview checks. The review uses local data and simulated browser fixtures only. No production changes were made.
+
+## Revised dashboard checks
+
+- The nine-width Chrome run now verifies the photo frame dimensions, successful decoding of all five photos, correct credit dialogs and keyboard dismissal, in addition to the navigation, search, swipe and saved-work checks.
+- On the isolated Android emulator the corrected photo fit above the headline. The camera opened the credit dialog, Back closed it and a swipe showed the Braille display and the second title. These checks used a local development bundle and the existing debug shell. The system UI briefly stalled during startup and recovered.
+- Contrast against white measured 16.17 to 1 for navy, 5.78 to 1 for the red action and label, 8.91 to 1 for the summary, and 7.95 to 1 for blue links. The same testing limits as the first design apply.

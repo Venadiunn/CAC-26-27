@@ -80,7 +80,7 @@ function SavedActivity({ retry }: { retry: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  panel: { padding: spacing.lg, paddingBottom: spacing.xs, borderRadius: dashboard.radius, backgroundColor: colors.surface, gap: spacing.xs, borderWidth: 1, borderColor: dashboard.stroke },
+  panel: { padding: spacing.lg, paddingBottom: spacing.xs, borderRadius: dashboard.radius, backgroundColor: colors.surface, gap: spacing.xs, borderWidth: 1, borderColor: dashboard.stroke, borderTopWidth: 4, borderTopColor: dashboard.red },
   row: { flexDirection: 'row', gap: spacing.xs, alignItems: 'center', minHeight: 48 },
   empty: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingTop: 6 },
   copy: { flex: 1, minWidth: 0 },

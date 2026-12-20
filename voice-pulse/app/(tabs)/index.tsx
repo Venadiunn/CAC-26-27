@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text as Headline, useWindowDimensions, View } from 'react-native';
 import { ArrowRight, Brain, Check, ChevronRight, Cpu, GraduationCap, Landmark, Leaf, MapPin, MessageCircle, Newspaper, PenLine, Search, Users, X } from 'lucide-react-native';
+import { IssuePhoto } from '../../components/IssuePhoto';
 import { Carousel } from '../../components/Carousel';
 import { DashboardActivity } from '../../components/DashboardActivity';
 import { Text, TextInput } from '../../components/ui';
@@ -23,13 +24,13 @@ const actions = [
 
 function QuickActions() {
   const router = useRouter();
-  return <View style={s.panel}>
+  return <View style={[s.panel, s.actionsPanel]}>
     <Text style={d.section}>Quick actions</Text>
     {actions.map(({ label, icon: Icon, path }, i) =>
       <Pressable key={path} accessibilityRole="link" onPress={() => router.push(path)}
-        style={({ pressed }) => [s.action, pressed && s.pressed]}>
-        <View style={[s.badge, i === 0 && s.accent]}>
-          <Icon size={20} color={i === 0 ? colors.secondary : d.icon} />
+        style={({ pressed }) => [s.action, i > 0 && s.separator, pressed && s.pressed]}>
+        <View style={s.quickIcon}>
+          <Icon size={20} color={d.icon} />
         </View>
         <Text style={s.actionTitle}>{label}</Text>
         <ChevronRight size={17} color={colors.muted} />
@@ -39,28 +40,21 @@ function QuickActions() {
 
 function Featured({ issue }: { issue: IssueRecord }) {
   const router = useRouter();
-  const Icon = topics[issue.category] ?? Landmark;
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 680 || fontScale > 1.25;
   const details = () => router.push({ pathname: '/issues/[id]', params: { id: issue.id } });
   const explain = () => router.push({ pathname: '/companion', params: { issueId: issue.id, question: issue.title, feature: 'explain' } });
-  return <View>
-    {!compact && <View pointerEvents="none" aria-hidden style={s.orbit}>
-      <View style={s.ring}><View style={s.core}><Icon size={80} strokeWidth={1.45} color={colors.surface} /></View></View>
-      <View style={s.dot} /><View style={s.satellite} />
-    </View>}
-    <View style={!compact && s.copy}>
-      <View style={s.category}>
-        <Icon size={17} color={d.featureText} />
-        <Text style={s.tag}>{issue.category}</Text>
-      </View>
-      <Text accessibilityRole="header" style={[s.heroTitle, compact && s.smallTitle]}>{issue.title}</Text>
+  return <View style={!compact && s.spread}>
+    <IssuePhoto key={issue.id} id={issue.id} compact={compact} />
+    <View style={[s.copy, compact ? s.compactCopy : s.grow]}>
+      <Text style={s.tag}>{issue.category}</Text>
+      <Headline accessibilityRole="header" style={[s.heroTitle, compact && s.smallTitle]}>{issue.title}</Headline>
       <Text numberOfLines={3} style={s.summary}>{issue.summary}</Text>
       <View style={s.buttons}>
         <Pressable accessibilityRole="link" onPress={liveAiEnabled ? explain : details}
           style={({ pressed }) => [s.cta, pressed && s.pressed]}>
           <Text style={s.ctaText}>{liveAiEnabled ? 'Understand issue' : 'Read issue overview'}</Text>
-          <ArrowRight size={17} color={colors.primary} />
+          <ArrowRight size={17} color={colors.surface} />
         </Pressable>
         {liveAiEnabled && <Pressable accessibilityRole="link" onPress={details} style={s.link}>
           <Text style={s.details}>Issue details</Text>
@@ -103,11 +97,13 @@ export default function HomeScreen() {
   // Show one issue per topic before repeating a category. Keep explicit search order intact.
   const spotlight = useMemo(() => {
     const seen = new Set<string>();
-    return results.filter(issue => {
+    const topics = results.filter(issue => {
       if (seen.has(issue.category)) return false;
       seen.add(issue.category);
       return true;
-    }).slice(0, 5);
+    });
+    const civic = topics.find(issue => issue.category === 'Government and Civic Engagement');
+    return (civic ? [civic, ...topics.filter(issue => issue !== civic)] : topics).slice(0, 5);
   }, [results]);
   const more = spotlight.flatMap(first =>
     results.filter(item => item.category === first.category && item.id !== first.id).slice(0, 1)
@@ -117,7 +113,7 @@ export default function HomeScreen() {
     <View style={[s.wrap, compact && s.compact]}>
       <View style={[s.top, !compact && s.inline]}>
         <View style={s.heading}>
-          <View style={s.location}><MapPin size={15} color={colors.secondary} />
+          <View style={s.location}><MapPin size={15} color={d.red} />
             <Text style={s.locationText}>MISSOURI</Text></View>
           <Text accessibilityRole="header" style={[d.heading, compact && s.mobileHeading]}>Your civic dashboard</Text>
         </View>
@@ -153,7 +149,7 @@ export default function HomeScreen() {
               <Text style={s.linkText}>Clear search and filters</Text>
             </Pressable>}
           </View> : filtered ? <IssueRows items={results} /> :
-            <View style={[s.feature, compact && s.smallFeature]}>
+            <View style={s.feature}>
               <Carousel label="featured issue" items={spotlight} title={item => item.title}
                 renderItem={item => <Featured issue={item} />} />
             </View>}
@@ -178,8 +174,8 @@ const s = StyleSheet.create({
   heading: { flexShrink: 1, gap: 3 },
   mobileHeading: { fontSize: 24, lineHeight: 30 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  locationText: { fontSize: 11, letterSpacing: 1.6, color: colors.secondary, fontWeight: '700' },
-  search: { backgroundColor: colors.surface, borderRadius: radii.pill },
+  locationText: { fontSize: 11, letterSpacing: 1.6, color: d.red, fontWeight: '700' },
+  search: { backgroundColor: colors.surface, borderRadius: d.radius },
   searchWide: { width: '40%', maxWidth: 400, alignSelf: 'center' },
   filters: { marginTop: 12, flexGrow: 0 },
   filterRow: { gap: 8, paddingHorizontal: 2 },
@@ -187,7 +183,7 @@ const s = StyleSheet.create({
   chip: { minHeight: 36, flexDirection: 'row', gap: 5, alignItems: 'center', backgroundColor: colors.surface,
     borderRadius: radii.pill, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border },
   chipText: { fontSize: 13, fontWeight: '600', color: colors.primary },
-  selected: { backgroundColor: colors.primary, borderColor: colors.primary },
+  selected: { backgroundColor: d.icon, borderColor: d.icon },
   white: { color: colors.onPrimary },
   columns: { gap: d.gutter, marginTop: 8 },
   inline: { flexDirection: 'row', alignItems: 'flex-start' },
@@ -196,32 +192,29 @@ const s = StyleSheet.create({
   rail: { width: '30%', marginTop: 48 },
   mobileSide: { marginTop: spacing.md },
   panel: { backgroundColor: colors.surface, padding: spacing.lg, borderRadius: d.radius, gap: 6, borderWidth: 1, borderColor: d.stroke },
-  action: { flexDirection: 'row', minHeight: 50, gap: 12, alignItems: 'center' },
+  action: { flexDirection: 'row', minHeight: 54, gap: 8, alignItems: 'center' },
   actionTitle: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.primaryStrong },
-  badge: { width: 38, height: 38, borderRadius: 14, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
-  accent: { backgroundColor: d.softAccent },
+  badge: { width: 38, height: 38, borderRadius: 8, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  actionsPanel: { borderTopWidth: 4, borderTopColor: d.icon, gap: 0, paddingBottom: 8 },
+  quickIcon: { width: 28, alignItems: 'center' },
   pressed: { opacity: 0.76 },
   section: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'center' },
   flexTitle: { flexShrink: 1 },
   link: { alignItems: 'center', flexDirection: 'row', minHeight: 48, gap: 5 },
   linkText: { color: d.icon, fontWeight: '700', fontSize: 14 },
-  feature: { borderRadius: d.radius, overflow: 'hidden', padding: 26, paddingBottom: 14, backgroundColor: d.feature },
-  smallFeature: { padding: 18, paddingBottom: 12 },
-  copy: { width: '68%' },
-  orbit: { position: 'absolute', width: 310, height: 310, right: -65, top: -44, borderRadius: 155, backgroundColor: '#103D74', alignItems: 'center', justifyContent: 'center' },
-  ring: { height: 236, width: 236, borderRadius: 118, backgroundColor: '#164C8A', alignItems: 'center', justifyContent: 'center' },
-  core: { width: 156, height: 156, borderRadius: 78, backgroundColor: '#2161A4', alignItems: 'center', justifyContent: 'center' },
-  dot: { position: 'absolute', left: 47, top: 92, width: 14, height: 14, backgroundColor: '#FF8795', borderRadius: 7 },
-  satellite: { position: 'absolute', bottom: 88, right: 69, width: 8, height: 8, backgroundColor: '#91C6FF', borderRadius: 4 },
-  category: { flexDirection: 'row', gap: 7, alignItems: 'center' },
-  tag: { color: d.featureText, fontWeight: '600', fontSize: 14, flexShrink: 1 },
-  heroTitle: { fontSize: 29, lineHeight: 35, fontWeight: '800', color: colors.onPrimary, marginTop: 12 },
-  smallTitle: { fontSize: 23, lineHeight: 29 },
-  summary: { color: d.featureText, fontSize: 15, lineHeight: 22, marginTop: 9 },
-  buttons: { marginTop: 18, gap: 12, flexDirection: 'row', flexWrap: 'wrap' },
-  cta: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 17, backgroundColor: colors.surface, borderRadius: radii.pill, maxWidth: '100%' },
-  ctaText: { fontSize: 14, fontWeight: '700', color: colors.primary, flexShrink: 1 },
-  details: { fontSize: 14, fontWeight: '700', color: colors.onPrimary },
+  feature: { borderRadius: d.radius, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: d.stroke },
+  spread: { flexDirection: 'row-reverse', minHeight: 294 },
+  copy: { padding: 26, justifyContent: 'center' },
+  compactCopy: { padding: 16 },
+  tag: { color: d.red, fontWeight: '700', fontSize: 12, lineHeight: 17, textTransform: 'uppercase', letterSpacing: 1 },
+  heroTitle: { fontFamily: Platform.OS === 'web' ? 'Georgia, "Times New Roman", serif' : 'serif',
+    fontSize: 36, lineHeight: 39, letterSpacing: -0.6, fontWeight: '700', color: d.navy, marginTop: 10 },
+  smallTitle: { fontSize: 28, lineHeight: 31, marginTop: 6 },
+  summary: { color: '#394B62', fontSize: 15, lineHeight: 22, marginTop: 9 },
+  buttons: { marginTop: 16, gap: 12, flexDirection: 'row', flexWrap: 'wrap' },
+  cta: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 17, backgroundColor: d.red, borderRadius: 7, maxWidth: '100%' },
+  ctaText: { fontSize: 14, fontWeight: '700', color: colors.surface, flexShrink: 1 },
+  details: { fontSize: 14, fontWeight: '700', color: d.icon },
   more: { marginTop: 22, marginBottom: 12 },
   list: { backgroundColor: colors.surface, borderRadius: d.radius, borderWidth: 1, borderColor: d.stroke, paddingHorizontal: 16 },
   listRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center', paddingVertical: 15 },

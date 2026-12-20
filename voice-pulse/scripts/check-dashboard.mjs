@@ -33,9 +33,19 @@ try {
   await exact('View saved work').waitFor();
   assert.deepEqual(await tabs.evaluateAll(list => list.map(n => n.getAttribute('aria-label'))),
     ['Home', 'Explore', 'Civic Helper', 'Officials', 'Saved']);
+  const photoFits = () => page.waitForFunction(() => {
+    const box = document.querySelector('[aria-label="Photo credits"]')?.parentElement;
+    const image = box?.querySelector('img');
+    if (!image?.complete || !image.naturalWidth) return false;
+    const frame = box.getBoundingClientRect();
+    const shown = image.parentElement.getBoundingClientRect();
+    return shown.width > 0 && shown.height > 0 &&
+      Math.abs(frame.width - shown.width) <= 1 && Math.abs(frame.height - shown.height) <= 1;
+  });
   for (const width of [320, 360, 430, 768, 1024, 1280, 1440, 1920, 390]) {
     await page.setViewportSize({ width, height: width >= 1024 ? 960 : 844 });
     await settle();
+    await photoFits();
     const tab = await tabs.first().boundingBox();
     assert.equal(tab.y < 80, width >= 768);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -48,6 +58,20 @@ try {
     }
     console.log('Layout and navigation targets passed at', width);
   }
+  const credits = button('Photo credits');
+  for (const [index, author] of ['Trendscope / Simon Gagner', 'Ralf Roletschek', 'Onegentlemanofverona',
+    'Jocelyn Augustino / FEMA', 'Dr.Farouk'].entries()) {
+    await exact((index + 1) + ' of 5').waitFor();
+    await credits.waitFor();
+    await photoFits();
+    await credits.click();
+    await exact(author).waitFor();
+    await link('View on Wikimedia Commons').waitFor();
+    await page.keyboard.press('Escape');
+    await button('Close photo credits').waitFor({ state: 'hidden' });
+    await next.click();
+  }
+  console.log('Five local photos, credits and dialog dismissal passed');
   await next.focus();
   await page.keyboard.press('Enter');
   await exact('2 of 5').waitFor();

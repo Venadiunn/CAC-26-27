@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { Text } from './ui';
-import { colors, controls, radii, spacing } from '../theme';
+import { colors, controls, dashboard } from '../theme';
 
 type Props<T> = {
   items: readonly T[];
@@ -32,7 +32,7 @@ export function Carousel<T extends { id: string }>({ items, label, title, render
     const Icon = step < 0 ? ChevronLeft : ChevronRight;
     return <Pressable accessibilityRole="button" accessibilityLabel={`${step < 0 ? 'Previous' : 'Next'} ${label}`}
       onPress={() => change(step)} style={({ pressed }) => [styles.step, pressed && styles.pressed]}>
-      <Icon size={20} color={colors.onPrimary} />
+      <Icon size={24} color={colors.onPrimary} />
     </Pressable>;
   };
   // Web needs vertical page scrolling while the slide owns horizontal swipes.
@@ -55,13 +55,13 @@ export function Carousel<T extends { id: string }>({ items, label, title, render
 }
 
 const styles = StyleSheet.create({
-  footer: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.xs },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 20, paddingRight: 8, paddingVertical: 3, backgroundColor: dashboard.navy },
   dots: { flex: 1, flexDirection: 'row', gap: 5, alignItems: 'center' },
-  dot: { width: 7, height: 7, backgroundColor: '#7695B9', borderRadius: 4 },
-  current: { width: 22, backgroundColor: colors.onPrimary },
+  dot: { width: 14, height: 5, backgroundColor: '#91A7C9', borderRadius: 1 },
+  current: { width: 32, backgroundColor: dashboard.stripe },
   count: { color: colors.onPrimary, fontSize: 13, fontWeight: '600', marginRight: 4 },
-  step: { width: controls.touchTarget, height: controls.touchTarget, borderRadius: radii.pill,
-    alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF1F', borderWidth: 1,
-    borderColor: '#FFFFFF55', ...Platform.select({ web: { outlineColor: colors.onPrimary } }) },
+  step: { width: controls.touchTarget, height: controls.touchTarget, borderRadius: 6,
+    alignItems: 'center', justifyContent: 'center',
+    ...Platform.select({ web: { outlineColor: colors.onPrimary } }) },
   pressed: { backgroundColor: '#FFFFFF44' },
 });
