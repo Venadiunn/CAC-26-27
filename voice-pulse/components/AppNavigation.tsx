@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bookmark, ChartNoAxesColumn, Compass, Home, Landmark, Menu, MessageCircle, Newspaper, ScrollText, UserRound, X } from 'lucide-react-native';
 import { useAuth } from '../lib/auth-context';
 import { Text } from './ui';
-import { colors, controls, layout } from '../theme';
+import { colors, controls, dashboard } from '../theme';
 
 const destinations = [
   { label: 'Home', path: '/' as const, icon: Home },
@@ -27,7 +27,7 @@ function NavigationMenu({ pathname }: { pathname: string }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const left = Math.max(8, (width - layout.maxContentWidth) / 2);
+  const left = Math.max(8, (width - dashboard.maxWidth) / 2);
   return <>
     <Pressable accessibilityRole="button" accessibilityLabel="Open navigation menu" accessibilityState={{ expanded: open }}
       onPress={() => setOpen(true)} style={styles.iconButton}>
@@ -76,7 +76,7 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
         onHoverIn={() => setHovered(path)} onHoverOut={() => setHovered(undefined)}
         style={({ pressed }) => [styles.target, { opacity: pressed ? 0.7 : 1 }]}>
         <View style={[styles.highlight, active ? styles.active : hovered === path && styles.hover]}>
-          <Icon size={21} color={active ? colors.onPrimary : colors.textSoft} strokeWidth={active ? 2.5 : 2} />
+          <Icon size={21} color={active ? colors.primary : colors.textSoft} strokeWidth={active ? 2.5 : 2} />
         </View>
       </Pressable>;
     })}
@@ -105,22 +105,22 @@ const styles = StyleSheet.create({
   shell: { flex: 1, backgroundColor: colors.background },
   page: { flex: 1, minWidth: 0, minHeight: 0, overflow: 'hidden' },
   header: { backgroundColor: colors.surface, borderBottomWidth: 1, borderColor: colors.border },
-  row: { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center', paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  row: { width: '100%', maxWidth: dashboard.maxWidth, alignSelf: 'center', paddingHorizontal: 8, minHeight: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
-  accountTarget: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 10, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  accountTarget: { backgroundColor: colors.surfaceAlt, minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
   accountLabel: { fontSize: 14, color: colors.primary, fontWeight: '600' },
-  brandTarget: { marginRight: 'auto', flexShrink: 1, minHeight: 48, justifyContent: 'center' },
+  brandTarget: { paddingLeft: 4, marginRight: 'auto', flexShrink: 1, minHeight: 48, justifyContent: 'center' },
   brand: { fontSize: 21, lineHeight: 26, fontWeight: '800', color: colors.primary },
   brandAccent: { fontSize: 21, lineHeight: 26, fontWeight: '800', color: colors.secondary },
   navigation: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.border },
   tabs: { flexDirection: 'row', width: '100%', maxWidth: 420, alignSelf: 'center' },
-  inline: { width: 270, marginRight: 'auto' },
+  inline: { width: 300, marginRight: 'auto' },
   target: { flex: 1, minHeight: controls.touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
-  highlight: { width: 40, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  active: { backgroundColor: colors.primary },
+  highlight: { width: 48, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  active: { backgroundColor: dashboard.selected },
   hover: { backgroundColor: colors.surfaceAlt },
   overlay: { flex: 1, backgroundColor: 'rgba(6,29,59,0.32)', paddingHorizontal: 8 },
-  menu: { width: '100%', maxWidth: 304, maxHeight: '100%', backgroundColor: colors.surface, borderRadius: 16, padding: 8 },
+  menu: { width: '100%', maxWidth: 320, maxHeight: '100%', backgroundColor: colors.surface, borderRadius: 16, padding: 8 },
   menuHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 12 },
   menuTitle: { fontFamily: Platform.OS === 'web' ? 'system-ui' : undefined, fontSize: 18, fontWeight: '700', color: colors.primary },
   item: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 12, gap: 12, borderRadius: 10 },
