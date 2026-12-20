@@ -27,8 +27,8 @@ export function Text({ variant, style, selectable, ...props }: Omit<ComponentPro
   const fontSize = overrides.fontSize ?? size;
   const resolved = { color: colors.text, fontSize, lineHeight: Math.ceil(fontSize * 1.5), textAlign: 'left' as const,
     ...(heading && { fontWeight: '700' as const }), ...overrides };
-  // Tamagui emits numeric web line heights as CSS multipliers; RN uses pixels.
-  const lineHeight = Platform.OS === 'web' && typeof resolved.lineHeight === 'number'
+  // Tamagui interprets numeric line heights as multipliers on web and Android.
+  const lineHeight = (Platform.OS === 'web' || Platform.OS === 'android') && typeof resolved.lineHeight === 'number'
     ? resolved.lineHeight / (typeof resolved.fontSize === 'number' ? resolved.fontSize : size) : resolved.lineHeight;
   return <BaseText {...props} style={{ ...resolved, lineHeight, userSelect: selectable ? 'text' : undefined }} />;
 }

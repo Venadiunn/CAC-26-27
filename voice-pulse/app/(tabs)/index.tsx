@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Button, Card, Chip, Text, TextInput } from '../../components/ui';
 import { ArrowRight, Compass, Search, Sparkles } from 'lucide-react-native';
 import { liveAiEnabled } from '../../services/ai';
@@ -12,6 +12,7 @@ const categories = ['All', ...ISSUE_CATEGORIES];
 
 export default function HomeScreen() {
   const router = useRouter();
+  const narrow = useWindowDimensions().width < 480;
   const { records } = useIssueCatalog();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -24,22 +25,17 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
-        <Text style={styles.eyebrow}>MISSOURI CIVIC ENGAGEMENT</Text>
-        <Text variant="headlineMedium" style={styles.heading}>VOICE Pulse</Text>
-        <Text style={styles.subtitle}>Explore public issues, browse the Missouri House directory, and draft a message in your own words.</Text>
+        <Text variant="headlineMedium" style={[styles.heading, narrow && styles.smallHeading]}>Missouri civic issues</Text>
+        <Text style={styles.subtitle}>Explore local issues, find your Missouri House representative and draft a message.</Text>
 
         <View style={styles.ctaRow}>
           <Button mode="contained" onPress={() => router.push(liveAiEnabled ? '/companion' : '/helper')} style={styles.primaryButton} labelStyle={styles.primaryButtonText}>
-            {liveAiEnabled ? 'Ask VOICE' : 'Civic Helper preview'}
+            {liveAiEnabled ? 'Ask VOICE' : 'Helper preview'}
           </Button>
           <Button mode="outlined" onPress={() => router.push('/issues')} style={styles.secondaryButton} labelStyle={styles.secondaryButtonText}>
-            Browse issues
+            {narrow ? 'View issues' : 'Browse issues'}
           </Button>
         </View>
-
-        <Button mode="text" onPress={() => router.push('/progress')} style={{ alignSelf: 'flex-start', marginBottom: spacing.md }}>
-          See our development progress
-        </Button>
 
         <TextInput
           mode="outlined"
@@ -74,12 +70,11 @@ export default function HomeScreen() {
             <Card.Content style={styles.spotlightContent}>
               <View style={styles.spotlightHeader}>
                 <View style={styles.spotlightHeadingGroup}>
-                  <View style={styles.spotlightIcon}>
+                  {!narrow && <View style={styles.spotlightIcon}>
                     <Compass size={26} color={colors.primary} />
-                  </View>
+                  </View>}
                   <View style={styles.spotlightHeadingText}>
                     <Text variant="titleMedium" style={styles.sectionTitle}>Issue spotlight</Text>
-                    <Text style={styles.spotlightSubtitle}>A place to start exploring civic questions.</Text>
                   </View>
                 </View>
                 <Button
@@ -110,13 +105,13 @@ export default function HomeScreen() {
                     >
                       {liveAiEnabled ? 'Understand issue' : 'Read issue overview'}
                     </Button>
-                    <Button
+                    {liveAiEnabled && <Button
                       mode="text"
                       onPress={() => router.push({ pathname: '/issues/[id]', params: { id: featuredIssues[0].id } })}
                       labelStyle={styles.issueAction}
                     >
                       Issue details
-                    </Button>
+                    </Button>}
                   </View>
                 </View>
               ) : null}
@@ -162,51 +157,44 @@ const styles = StyleSheet.create({
   content: {
     width: '100%',
     alignItems: 'stretch',
-    paddingBottom: 32,
   },
   innerWidth: {
     width: '100%',
     maxWidth: layout.maxContentWidth,
     alignSelf: 'center',
     paddingHorizontal: spacing.md,
-    paddingBottom: 32,
-    paddingTop: 18,
+    paddingVertical: spacing.md,
   },
   heading: {
     fontWeight: '800',
     color: colors.text,
-    fontSize: 38,
-    lineHeight: 44,
-    marginBottom: 8,
+    fontSize: 30,
+    lineHeight: 36,
+    marginBottom: 4,
   },
-  eyebrow: {
-    color: colors.secondary,
-    fontSize: 11,
-    fontWeight: '700',
-    lineHeight: 16,
-    marginBottom: 8,
-  },
+  smallHeading: { fontSize: 24, lineHeight: 30 },
   subtitle: {
-    marginBottom: spacing.lg,
+    marginBottom: spacing.sm,
     color: colors.textSoft,
     fontSize: 16,
     lineHeight: 24,
-    maxWidth: 620,
   },
   ctaRow: {
     flexDirection: 'row',
-    gap: 12,
-    marginBottom: spacing.lg,
+    gap: 8,
+    marginBottom: spacing.sm,
     flexWrap: 'wrap',
   },
   primaryButton: {
     borderRadius: radii.md,
     minHeight: 48,
     flex: 1,
-    minWidth: 150,
+    minWidth: 132,
+    paddingHorizontal: 8,
     backgroundColor: colors.primary,
   },
   primaryButtonText: {
+    fontSize: 15,
     fontWeight: '700',
     letterSpacing: 0.2,
     color: colors.onPrimary,
@@ -215,15 +203,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     minHeight: 48,
     flex: 1,
-    minWidth: 150,
+    minWidth: 132,
+    paddingHorizontal: 8,
     borderColor: colors.primary,
   },
   secondaryButtonText: {
+    fontSize: 15,
     color: colors.primary,
     fontWeight: '700',
   },
   search: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.xs,
     borderRadius: radii.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -235,12 +225,11 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   chipRow: {
-    paddingBottom: 6,
-    marginBottom: spacing.lg,
+    paddingBottom: spacing.sm,
   },
   chip: {
     marginRight: 8,
-    marginBottom: 8,
+    paddingHorizontal: spacing.sm,
     borderRadius: radii.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
@@ -268,14 +257,15 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   spotlightContent: {
-    padding: spacing.md,
+    padding: spacing.sm,
+    paddingTop: 4,
+    gap: spacing.xs,
   },
   spotlightHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm,
-    marginBottom: spacing.md,
   },
   allIssuesButton: {
     flexShrink: 0,
@@ -319,12 +309,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontWeight: '700',
     lineHeight: 22,
-  },
-  spotlightSubtitle: {
-    marginTop: 2,
-    color: colors.muted,
-    fontSize: 12,
-    lineHeight: 17,
   },
   featuredIssue: {
     padding: spacing.md,
