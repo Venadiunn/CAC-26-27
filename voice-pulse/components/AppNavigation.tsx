@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'expo-router';
-import { Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bookmark, ChartNoAxesColumn, Compass, Home, Landmark, Menu, MessageCircle, Newspaper, ScrollText, UserRound, X } from 'lucide-react-native';
 import { useAuth } from '../lib/auth-context';
@@ -85,7 +85,7 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
       </Pressable>;
     })}
   </View>;
-  return <View style={[styles.shell, { paddingTop: insets.top }]}>
+  const shell = <View style={[styles.shell, { paddingTop: insets.top }]}>
     {Platform.OS === 'android' && <StatusBar barStyle="light-content" />}
     <View style={styles.header}>
       <View style={styles.row}>
@@ -105,6 +105,10 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
     <View style={styles.page}>{children}</View>
     {!inline && <View style={[styles.navigation, { paddingBottom: insets.bottom }]}>{navigation}</View>}
   </View>;
+  // Measure from the window origin so the header does not offset Android keyboard coordinates.
+  return Platform.OS === 'android'
+    ? <KeyboardAvoidingView behavior="padding" style={styles.shell}>{shell}</KeyboardAvoidingView>
+    : shell;
 }
 
 const styles = StyleSheet.create({
