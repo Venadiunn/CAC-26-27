@@ -11,7 +11,8 @@ import type { DetailLevel } from '../lib/ai-detail';
 import { aiNotice, askCompanion, explainIssue, generateArticleSummary, liveAiEnabled } from '../services/ai';
 import { useIssueCatalog } from '../services/issue-catalog';
 import { getArticleById } from '../services/news';
-import { colors, layout, radii, shadows, spacing } from '../theme';
+import { c, CivicTitle, Headline } from '../components/CivicLayout';
+import { colors, dashboard as d } from '../theme';
 import type { AiResponseDetails as Details, Article } from '../types';
 
 export default function CompanionScreen() {
@@ -57,7 +58,8 @@ export default function CompanionScreen() {
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <View style={styles.innerWidth}>
           <BackButton />
-          <Text variant="headlineSmall" style={styles.heading}>{catalogIssue?.title ?? 'Civic companion'}</Text>
+          <Text style={c.label}>Issue guide</Text>
+          <Headline>{catalogIssue?.title ?? 'Civic companion'}</Headline>
           <Text style={styles.subtitle}>{catalogIssue?.summary ?? 'Browse the issue catalog for civic background and questions to investigate.'}</Text>
           {catalogIssue ? (
             <Card style={styles.card}>
@@ -135,17 +137,17 @@ export default function CompanionScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
         <BackButton />
-        <Text variant="headlineSmall" style={styles.heading}>{feature === 'explain' ? 'Understand this issue' : 'Civic companion'}</Text>
+        <CivicTitle label="VOICE Pulse" title={feature === 'explain' ? 'Understand this issue' : 'Civic companion'} />
         <Text style={styles.subtitle}>
           {feature === 'explain' ? 'Explore the issue context, trade-offs, and questions that need verification.' : 'Ask plain-language questions about civic processes and local issues.'}
         </Text>
-        <Text style={styles.caution}>{aiNotice}</Text>
+        <Text style={[styles.caution, c.center]}>{aiNotice}</Text>
 
         {article || issue ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
-              <Text variant="titleMedium" style={styles.cardTitle}>Current context</Text>
-              <Text style={styles.cardText}>{article?.title ?? issue?.title ?? 'General civic issue'}</Text>
+              <Text style={c.label}>Current context</Text>
+              <Headline compact>{article?.title ?? issue?.title ?? 'General civic issue'}</Headline>
               {article ? (
                 <Button
                   mode="text"
@@ -182,20 +184,22 @@ export default function CompanionScreen() {
           multiline
           mode="outlined"
           style={styles.input}
+          contentStyle={{ minHeight: 74, maxHeight: 180 }}
         />
 
         <DetailSelector value={detailLevel} onChange={setDetailLevel} disabled={loading} />
-        <Button mode="contained" loading={loading} disabled={loading} onPress={() => void handleSubmit()} style={styles.primaryButton}>
+        <Button mode="contained" buttonColor={d.red} loading={loading} disabled={loading} onPress={() => void handleSubmit()} style={styles.primaryButton}>
           {loading ? 'Thinking…' : responseLabel === 'AI unavailable' ? 'Retry explanation' : feature === 'explain' ? 'Explain this issue' : 'Ask VOICE'}
         </Button>
 
         <Card style={styles.responseCard}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.cardTitle}>Response</Text>
-            {responseLabel ? <Text style={styles.responseLabel}>{responseLabel}</Text> : null}
+            <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.cardTitle}>
+              {loading ? 'Working on your question…' : responseLabel || 'Response'}
+            </Text>
             {responseSections.length > 0 ? responseSections.map((section) => (
               <View key={section.title} style={styles.responseSection}>
-                <Text style={styles.responseSectionTitle}>{section.title}</Text>
+                <Text accessibilityRole="header" style={styles.responseSectionTitle}>{section.title}</Text>
                 <FormattedAiResponse text={section.content} />
               </View>
             )) : <FormattedAiResponse text={response || 'Your answer will appear here.'} />}
@@ -221,112 +225,21 @@ export default function CompanionScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  innerWidth: {
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.md,
-    paddingBottom: 32,
-    paddingTop: 18,
-  },
-  content: {
-    paddingBottom: 32,
-  },
-  heading: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  subtitle: {
-    marginTop: 6,
-    marginBottom: spacing.lg,
-    color: colors.textSoft,
-    lineHeight: 22,
-  },
-  card: {
-    marginBottom: spacing.lg,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    ...shadows.card,
-  },
-  cardContent: {
-    padding: spacing.lg,
-  },
-  cardTitle: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  cardText: {
-    marginTop: 8,
-    color: colors.textSoft,
-    lineHeight: 22,
-  },
-  linkText: {
-    color: colors.primary,
-    fontWeight: '600',
-  },
-  input: {
-    marginBottom: spacing.md,
-    minHeight: 100,
-    backgroundColor: colors.surface,
-  },
-  responseSection: {
-    marginTop: spacing.md,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  responseSectionTitle: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  caution: {
-    color: colors.muted,
-    lineHeight: 20,
-    fontSize: 13,
-    marginTop: spacing.md,
-  },
-  followupActions: {
-    gap: spacing.sm,
-    marginTop: spacing.md,
-  },
-  primaryButton: {
-    borderRadius: radii.md,
-    minHeight: 48,
-    backgroundColor: colors.primary,
-  },
-  secondaryButton: {
-    minHeight: 46,
-    borderColor: colors.primary,
-  },
-  responseCard: {
-    marginTop: spacing.md,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    ...shadows.card,
-  },
-  responseText: {
-    marginTop: 12,
-    lineHeight: 22,
-    color: colors.textSoft,
-  },
-  responseLabel: {
-    alignSelf: 'flex-start',
-    marginTop: spacing.sm,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: radii.sm,
-    overflow: 'hidden',
-    color: colors.primaryStrong,
-    backgroundColor: colors.surfaceAlt,
-    fontSize: 11,
-    fontWeight: '700',
-  },
+  container: c.page,
+  content: { paddingBottom: 36 },
+  innerWidth: c.reader,
+  subtitle: { ...c.summary, textAlign: 'center' },
+  card: c.panel,
+  cardContent: c.content,
+  cardTitle: d.section,
+  cardText: { color: colors.text, lineHeight: 24 },
+  linkText: { color: d.icon },
+  input: { borderRadius: d.radius },
+  caution: d.caption,
+  primaryButton: { borderRadius: 8 },
+  secondaryButton: { borderRadius: 8 },
+  responseCard: { ...c.panel, ...c.rule },
+  responseSection: { gap: 8, borderTopWidth: 1, borderTopColor: d.stroke, paddingTop: 12 },
+  responseSectionTitle: { ...d.section, color: d.icon, fontSize: 17 },
+  followupActions: c.actions,
 });

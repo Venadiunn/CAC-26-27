@@ -63,11 +63,15 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { session } = useAuth();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const inline = Platform.OS === 'web' && width >= controls.navigationBreakpoint;
+  const { width, fontScale } = useWindowDimensions();
+  const inline = Platform.OS === 'web' && width >= controls.navigationBreakpoint && width >= 440 + 300 * fontScale;
   const [hovered, setHovered] = useState<string>();
   const selected = /^\/(issues|news|story|explore)(\/|$)/.test(pathname) ? '/explore'
     : pathname.startsWith('/officials') ? '/officials' : pathname === '/saved' ? '/dashboard' : pathname;
+  const brand = <Pressable accessibilityRole="link" accessibilityLabel="VOICE Pulse home"
+    onPress={() => router.navigate('/')} style={styles.brandTarget}>
+    <Text style={styles.brand}>VOICE <Text style={styles.brandAccent}>Pulse</Text></Text>
+  </Pressable>;
   const navigation = <View role="tablist" accessibilityLabel="Main navigation" style={[styles.tabs, inline && styles.inline]}>
     {destinations.map(({ label, path, icon: Icon }) => {
       const active = selected === path;
@@ -85,15 +89,17 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
     {Platform.OS === 'android' && <StatusBar barStyle="light-content" />}
     <View style={styles.header}>
       <View style={styles.row}>
-        <NavigationMenu key={pathname} pathname={pathname} />
-        <Pressable accessibilityRole="link" accessibilityLabel="VOICE Pulse home" onPress={() => router.navigate('/')} style={styles.brandTarget}>
-          <Text style={styles.brand}>VOICE <Text style={styles.brandAccent}>Pulse</Text></Text>
-        </Pressable>
-        {inline && navigation}
-        <Pressable accessibilityRole="button" accessibilityLabel={session ? 'Your account' : 'Sign in or create account'} onPress={() => router.push('/auth')} style={styles.accountTarget}>
-          <UserRound size={19} color={colors.surface} />
-          {width >= 360 && <Text style={styles.accountLabel}>{session ? 'Account' : 'Sign in'}</Text>}
-        </Pressable>
+        <View style={styles.left}>
+          <NavigationMenu key={pathname} pathname={pathname} />
+          {inline && brand}
+        </View>
+        {inline ? navigation : brand}
+        <View style={styles.right}>
+          <Pressable accessibilityRole="button" accessibilityLabel={session ? 'Your account' : 'Sign in or create account'} onPress={() => router.push('/auth')} style={styles.accountTarget}>
+            <UserRound size={19} color={colors.surface} />
+            {(inline || width >= 380 * fontScale) && <Text style={styles.accountLabel}>{session ? 'Account' : 'Sign in'}</Text>}
+          </Pressable>
+        </View>
       </View>
     </View>
     <View style={styles.page}>{children}</View>
@@ -107,14 +113,16 @@ const styles = StyleSheet.create({
   header: { backgroundColor: dashboard.navy, borderBottomWidth: 4, borderColor: dashboard.stripe },
   row: { width: '100%', maxWidth: dashboard.maxWidth, alignSelf: 'center', paddingHorizontal: 8, minHeight: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
-  accountTarget: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  accountTarget: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 10, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 6 },
   accountLabel: { fontSize: 14, color: colors.surface, fontWeight: '600' },
-  brandTarget: { paddingLeft: 4, marginRight: 'auto', flexShrink: 1, minHeight: 48, justifyContent: 'center' },
-  brand: { fontSize: 23, lineHeight: 30, fontWeight: '900', letterSpacing: 0.4, color: colors.surface },
+  left: { flex: 1, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  right: { flex: 1, minWidth: 48, alignItems: 'flex-end' },
+  brandTarget: { maxWidth: '60%', flexShrink: 1, minHeight: 48, justifyContent: 'center' },
+  brand: { fontSize: 23, lineHeight: 30, fontWeight: '900', letterSpacing: 0.4, textAlign: 'center', color: colors.surface },
   brandAccent: { fontSize: 23, lineHeight: 30, fontWeight: '600', fontStyle: 'italic', color: colors.surface },
   navigation: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.border },
   tabs: { flexDirection: 'row', width: '100%', maxWidth: 420, alignSelf: 'center' },
-  inline: { width: 300, marginRight: 'auto' },
+  inline: { width: 300 },
   target: { flex: 1, minHeight: controls.touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
   highlight: { width: 48, height: 40, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   active: { backgroundColor: dashboard.red },

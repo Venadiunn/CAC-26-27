@@ -50,7 +50,7 @@ function Featured({ issue }: { issue: IssueRecord }) {
       <Text style={s.tag}>{issue.category}</Text>
       <Headline accessibilityRole="header" style={[s.heroTitle, compact && s.smallTitle]}>{issue.title}</Headline>
       <Text numberOfLines={3} style={s.summary}>{issue.summary}</Text>
-      <View style={s.buttons}>
+      <View style={[s.buttons, compact && s.centerButtons]}>
         <Pressable accessibilityRole="link" onPress={liveAiEnabled ? explain : details}
           style={({ pressed }) => [s.cta, pressed && s.pressed]}>
           <Text style={s.ctaText}>{liveAiEnabled ? 'Understand issue' : 'Read issue overview'}</Text>
@@ -112,7 +112,7 @@ export default function HomeScreen() {
   return <ScrollView style={s.page} keyboardShouldPersistTaps="handled" contentContainerStyle={s.body}>
     <View style={[s.wrap, compact && s.compact]}>
       <View style={[s.top, !compact && s.inline]}>
-        <View style={s.heading}>
+        <View style={[s.heading, compact && s.centered]}>
           <View style={s.location}><MapPin size={15} color={d.red} />
             <Text style={s.locationText}>MISSOURI</Text></View>
           <Text accessibilityRole="header" style={[d.heading, compact && s.mobileHeading]}>Your civic dashboard</Text>
@@ -172,13 +172,14 @@ const s = StyleSheet.create({
   compact: { padding: 16, paddingBottom: 36 },
   top: { gap: 14, justifyContent: 'space-between' },
   heading: { flexShrink: 1, gap: 3 },
-  mobileHeading: { fontSize: 24, lineHeight: 30 },
+  centered: { alignItems: 'center' },
+  mobileHeading: { textAlign: 'center', fontSize: 24, lineHeight: 30 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   locationText: { fontSize: 11, letterSpacing: 1.6, color: d.red, fontWeight: '700' },
   search: { backgroundColor: colors.surface, borderRadius: d.radius },
   searchWide: { width: '40%', maxWidth: 400, alignSelf: 'center' },
   filters: { marginTop: 12, flexGrow: 0 },
-  filterRow: { gap: 8, paddingHorizontal: 2 },
+  filterRow: { flexGrow: 1, justifyContent: 'center', gap: 8, paddingHorizontal: 2 },
   chipTarget: { minHeight: 48, justifyContent: 'center' },
   chip: { minHeight: 36, flexDirection: 'row', gap: 5, alignItems: 'center', backgroundColor: colors.surface,
     borderRadius: radii.pill, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border },
@@ -211,6 +212,7 @@ const s = StyleSheet.create({
     fontSize: 36, lineHeight: 39, letterSpacing: -0.6, fontWeight: '700', color: d.navy, marginTop: 10 },
   smallTitle: { fontSize: 28, lineHeight: 31, marginTop: 6 },
   summary: { color: '#394B62', fontSize: 15, lineHeight: 22, marginTop: 9 },
+  centerButtons: { justifyContent: 'center' },
   buttons: { marginTop: 16, gap: 12, flexDirection: 'row', flexWrap: 'wrap' },
   cta: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 17, backgroundColor: d.red, borderRadius: 7, maxWidth: '100%' },
   ctaText: { fontSize: 14, fontWeight: '700', color: colors.surface, flexShrink: 1 },

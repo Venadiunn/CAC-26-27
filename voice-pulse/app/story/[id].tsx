@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text } from '../../components/ui';
+import { c, Headline } from '../../components/CivicLayout';
 import BackButton from '../../components/BackButton';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import FormattedAiResponse from '../../components/FormattedAiResponse';
@@ -13,7 +14,7 @@ import AccountGate from '../../components/AccountGate';
 import { formatNewsDate, getArticleById, getCachedNews } from '../../services/news';
 import { ApiError } from '../../services/client-api';
 import { useIssueCatalog } from '../../services/issue-catalog';
-import { colors, layout, radii, shadows, spacing } from '../../theme';
+import { colors, dashboard as d } from '../../theme';
 import type { Article } from '../../types';
 
 export default function StoryDetailScreen() {
@@ -107,9 +108,9 @@ export default function StoryDetailScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
         <BackButton />
-        <Text variant="headlineMedium" style={styles.heading}>{article.title}</Text>
-        <Text style={styles.meta}>{article.sourceName}</Text>
-        <Text style={styles.meta}>{date ?? 'Publication date unavailable'}</Text>
+        <Text style={c.label}>{article.sourceName}</Text>
+        <Headline>{article.title}</Headline>
+        <Text style={c.summary}>{date ?? 'Publication date unavailable'}</Text>
         {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
         {article.governingBody ? <Text style={styles.meta}>{article.governingBody}</Text> : null}
         {article.eventDate ? <Text style={styles.meta}>Event date · {formatNewsDate(article.eventDate)}</Text> : null}
@@ -117,7 +118,7 @@ export default function StoryDetailScreen() {
         {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
 
         <View style={styles.actionRow}>
-          <Button mode="contained" buttonColor={saved ? colors.secondary : colors.primary} onPress={() => void toggleSave()} style={styles.primaryButton}>
+          <Button mode="contained" buttonColor={saved ? d.red : d.navy} onPress={() => void toggleSave()} style={styles.primaryButton}>
             {saved ? 'Saved' : 'Save article'}
           </Button>
           <Button mode="outlined" onPress={() => void Linking.openURL(article.canonicalUrl || article.sourceUrl)
@@ -131,9 +132,9 @@ export default function StoryDetailScreen() {
             .catch(() => setError('Could not open the supporting source.'))}>{source.title}</Button>
         ))}
 
-        {article.summary ? <Card style={styles.card}>
-          <Card.Content>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Summary</Text>
+        {article.summary ? <Card style={[styles.card, c.rule]}>
+          <Card.Content style={styles.cardContent}>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Summary</Text>
             <Text style={styles.bodyText}>{article.summary}</Text>
             {article.keyPoints?.length ? <>
               <Text variant="titleSmall" style={styles.bodyText}>Key details</Text>
@@ -146,7 +147,7 @@ export default function StoryDetailScreen() {
         {relatedIssues.length ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
-              <Text variant="titleMedium" style={styles.sectionTitle}>Related issues</Text>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>Related issues</Text>
               {relatedIssues.map((issue) => (
                 <Button key={issue.id} mode="outlined" onPress={() => router.push({ pathname: '/issues/[id]', params: { id: issue.id } })}>{issue.title}</Button>
               ))}
@@ -156,7 +157,7 @@ export default function StoryDetailScreen() {
 
         {article.evidence?.length ? <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Reviewed source excerpts</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Reviewed source excerpts</Text>
             {article.evidence.map((span) => (
               <Text key={span.kind + span.start} style={styles.bodyText}>{span.text}</Text>
             ))}
@@ -176,7 +177,7 @@ export default function StoryDetailScreen() {
         {summary ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
-              <Text variant="titleMedium" style={styles.sectionTitle}>AI-generated summary</Text>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>AI-generated summary</Text>
               <FormattedAiResponse text={summary.overview} />
               <FormattedAiResponse text={summary.bullets.map((bullet) => `- ${bullet}`).join('\n')} />
               <Text style={styles.caption}>{summary.caution}</Text>
@@ -195,104 +196,28 @@ export default function StoryDetailScreen() {
           </Button>
         </View> : null}
 
-        <Button mode="outlined" onPress={() => router.push({ pathname: '/advocacy', params: current ? { articleId: article.id } : undefined })}>Create an advocacy message</Button>
+        <Button mode="contained" buttonColor={d.red} onPress={() => router.push({ pathname: '/advocacy', params: current ? { articleId: article.id } : undefined })}>Create an advocacy message</Button>
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    width: '100%',
-    alignItems: 'stretch',
-    paddingBottom: 32,
-  },
-  innerWidth: {
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.md,
-    paddingTop: 18,
-    paddingBottom: 32,
-  },
-  emptyState: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.background,
-    padding: spacing.xl,
-  },
-  heading: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  meta: {
-    marginTop: 6,
-    color: colors.muted,
-    lineHeight: 18,
-  },
-  actionRow: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: spacing.lg,
-    marginBottom: spacing.lg,
-    flexWrap: 'wrap',
-  },
-  primaryButton: {
-    borderRadius: 12,
-    minHeight: 46,
-    backgroundColor: colors.primary,
-  },
-  secondaryButton: {
-    borderRadius: 12,
-    minHeight: 46,
-    borderColor: colors.primary,
-  },
-  card: {
-    marginBottom: spacing.lg,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    ...shadows.card,
-  },
-  cardContent: {
-    padding: spacing.lg,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  bodyText: {
-    marginTop: 10,
-    lineHeight: 22,
-    color: colors.textSoft,
-  },
-  caption: {
-    marginTop: 12,
-    color: colors.muted,
-    lineHeight: 20,
-  },
-  summaryButton: {
-    marginBottom: spacing.md,
-    borderRadius: 12,
-  },
-  listItem: {
-    marginTop: 8,
-    color: colors.textSoft,
-    lineHeight: 20,
-  },
-  footerRow: {
-    marginTop: 8,
-  },
-  link: {
-    marginTop: spacing.md,
-    color: colors.primary,
-    textAlign: 'center',
-    fontWeight: '600',
-  },
+  container: c.page,
+  content: { paddingBottom: 32 },
+  innerWidth: c.reader,
+  emptyState: { ...c.page, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  error: { color: colors.danger, lineHeight: 22 },
+  actionRow: c.actions,
+  primaryButton: { borderRadius: 8 },
+  secondaryButton: { borderRadius: 8 },
+  card: c.panel,
+  cardContent: c.content,
+  sectionTitle: d.section,
+  bodyText: { color: colors.text, lineHeight: 25 },
+  listItem: { color: colors.textSoft, lineHeight: 23 },
+  caption: d.caption,
+  meta: d.caption,
+  summaryButton: { borderRadius: 8 },
+  footerRow: { marginTop: 8 },
 });

@@ -5,7 +5,8 @@ import { Button, Card, Text } from '../../components/ui';
 import BackButton from '../../components/BackButton';
 import { getOfficialById } from '../../services/officials';
 import { officeContext } from '../../services/official-directory';
-import { colors, layout, spacing } from '../../theme';
+import { dashboard as d } from '../../theme';
+import { c, Headline } from '../../components/CivicLayout';
 import type { Official } from '../../types';
 
 export default function OfficialDetailsScreen() {
@@ -47,8 +48,12 @@ export default function OfficialDetailsScreen() {
         {error ? <Text accessibilityRole="alert">{error}</Text> : null}
         {!loading && !error && !official ? <Text>This official is unavailable in the directory.</Text> : null}
         {official && office ? <>
-          <Text variant="headlineSmall" style={styles.heading}>{official.jurisdiction}</Text>
-          <Card style={styles.card}><Card.Content style={styles.section}>
+          <Text style={c.label}>{official.jurisdiction}</Text>
+          <Headline>{official.fullName}</Headline>
+          <Button mode="contained" buttonColor={d.red} onPress={() => router.push({ pathname: '/advocacy', params: { officialId: official.id } })}>
+            Draft a message
+          </Button>
+          <Card style={[styles.card, c.rule]}><Card.Content style={styles.section}>
             <Text variant="titleLarge">The office</Text>
             <Text variant="titleMedium">{office.name}</Text>
             <Text style={styles.body}>{office.responsibilities}</Text>
@@ -74,11 +79,10 @@ export default function OfficialDetailsScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.md, paddingBottom: 40 },
-  inner: { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center', gap: spacing.md },
-  heading: { color: colors.text, fontWeight: '700' },
-  card: { backgroundColor: colors.surface },
-  section: { gap: spacing.sm },
-  body: { lineHeight: 22, color: colors.textSoft },
+  page: c.page,
+  content: { paddingBottom: 40 },
+  inner: c.reader,
+  card: c.panel,
+  section: c.content,
+  body: c.summary,
 });
