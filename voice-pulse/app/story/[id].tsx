@@ -1,3 +1,4 @@
+import { useAuth } from '../../lib/auth-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
@@ -18,6 +19,11 @@ import { colors, dashboard as d } from '../../theme';
 import type { Article } from '../../types';
 
 export default function StoryDetailScreen() {
+  const { session } = useAuth();
+  return <StoryContent key={session?.user.id ?? 'guest'} />;
+}
+
+function StoryContent() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { records } = useIssueCatalog();

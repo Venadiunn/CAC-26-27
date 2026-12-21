@@ -16,7 +16,14 @@ import { colors, dashboard as d } from '../theme';
 import type { GenerateAdvocacyResponse, Official } from '../types';
 
 export default function AdvocacyScreen() {
+  const { session } = useAuth();
+  const { draftId } = useLocalSearchParams<{ draftId?: string }>();
+  return <MessageEditor key={JSON.stringify([session?.user.id, draftId])} draftId={draftId} />;
+}
+
+function MessageEditor({ draftId }: { draftId?: string }) {
   const router = useRouter();
+  const openedDraft = useRef(false);
   const { issueId, articleId, officialId } = useLocalSearchParams<{ issueId?: string; articleId?: string; officialId?: string }>();
   const wide = useColumns();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -68,6 +75,18 @@ export default function AdvocacyScreen() {
         })));
         setSelectedOfficial((current) => items.some((item) => item.id === current) ? current : '');
         setDrafts(saved);
+        if (draftId && !openedDraft.current) {
+          openedDraft.current = true;
+          const draft = saved.find(item => item.id === draftId);
+          if (!draft) {
+            setLoadError('This draft is no longer available. Choose another saved draft below.');
+          } else {
+            setEditingDraftId(draft.id);
+            setSubject(draft.subject);
+            setBody(draft.body);
+            requestAnimationFrame(() => scroll.current?.scrollTo({ y: columnTop.current + editorTop.current, animated: false }));
+          }
+        }
       }
     }).catch((error: unknown) => {
       if (active) {
@@ -77,10 +96,10 @@ export default function AdvocacyScreen() {
     return () => {
       active = false;
     };
-  }, [session?.user.id, authLoading, syncing]);
+  }, [session?.user.id, authLoading, syncing, draftId]);
 
   useEffect(() => {
-    if (!issue) {
+    if (!issue || draftId) {
       return;
     }
 
@@ -101,7 +120,7 @@ export default function AdvocacyScreen() {
     setSubject((current) => current === previous.subject ? next.subject : current);
     setBody((current) => current === previous.body ? next.body : current);
     issueTemplate.current = next;
-  }, [issue]);
+  }, [issue, draftId]);
 
   const handleGenerate = async (useAi: boolean) => {
     setSaveError('');
@@ -212,7 +231,7 @@ export default function AdvocacyScreen() {
   const matches = officials.filter(item => [item.fullName, item.officeTitle, item.jurisdiction].join(' ')
     .toLowerCase().includes(officialQuery.trim().toLowerCase()));
   const returnParams = new URLSearchParams({ ...(issueId && { issueId }), ...(articleId && { articleId }),
-    ...(selectedOfficial && { officialId: selectedOfficial }) }).toString();
+    ...(editingDraftId && { draftId: editingDraftId }), ...(selectedOfficial && { officialId: selectedOfficial }) }).toString();
   return (
     <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>

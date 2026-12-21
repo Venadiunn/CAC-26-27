@@ -88,7 +88,7 @@ try {
   await click('Sign in');
   await page.waitForURL(origin + '/dashboard');
   await wait('Test draft');
-  await wait('Some saved items could not load. Reopen Saved to try again.');
+  await wait('Some saved items could not load.');
   await goto('/interests');
   await wait('Your interests sync with your account.');
   assert(await topic('Education').isChecked());

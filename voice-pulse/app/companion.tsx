@@ -1,3 +1,4 @@
+import { useAuth } from '../lib/auth-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -16,6 +17,11 @@ import { colors, dashboard as d } from '../theme';
 import type { AiResponseDetails as Details, Article } from '../types';
 
 export default function CompanionScreen() {
+  const { session } = useAuth();
+  return <CompanionContent key={session?.user.id ?? 'guest'} />;
+}
+
+function CompanionContent() {
   const router = useRouter();
   const { articleId, issueId, question, feature } = useLocalSearchParams<{ articleId?: string; issueId?: string; question?: string; feature?: string }>();
   const [draft, setDraft] = useState(question ?? 'How does a bill become law in Missouri?');

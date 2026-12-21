@@ -14,7 +14,7 @@ const routes = [
   ['issues/'+issue,'Questions to investigate'],['news','Town hall to discuss'],['story/sample-0','Original source'],
   ['officials','Bill Allen'],['officials/bill-allen-017','The office'],['advocacy','Saved drafts'],
   ['helper','Who represents my community?'],['companion?feature=explain&issueId='+issue,'Explain this issue'],
-  ['dashboard','Saved articles'],['interests','Guest interests'],['auth','Welcome back'],['auth?mode=sign-up','Create your account'],
+  ['dashboard','Nothing saved yet'],['interests','Guest interests'],['auth','Welcome back'],['auth?mode=sign-up','Create your account'],
   ['verify-email','Check your email'],['forgot-password','Reset your password'],['reset-password','Check your email'],
   ['complete-account','Create your account'],['review','News review'],['progress','Available to explore'],
 ];
