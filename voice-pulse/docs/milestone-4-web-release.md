@@ -1,0 +1,27 @@
+# VOICE Pulse web release review
+
+## Scope
+
+Review the isolated `redesign/material-3` branch before any merge or deployment. Compare with the preserved original at `89b8f1e`. The prior checkpoints cover the dashboard and editable Figma reference at `1fe735e`, civic workflows at `2e19ebc`, keyboard follow-up at `41307fd` and account preferences at `51556a0`. The local review uses sample stories and AI answers, a bundled directory and disconnected account endpoints. Do not enter real credentials.
+
+The final web revision centers the mobile header actions around the logo, keeps five equal navigation slots, aligns search icons and centers narrow directory actions. The compact account icon retains its accessible name. Desktop keeps the account text. The directory website link now includes its visible wording in its accessible name.
+
+## Verification
+
+Run commands from the app folder with Node 22. Use a clean review profile and local single-page servers. Supply playwright-core and axe-core through normal module resolution or PLAYWRIGHT_CORE_PATH and AXE_CORE_PATH. The local comparison and screenshots stay outside source control.
+
+- Run `npm run lint`, `npm run typecheck`, `npm run test:api` and `git diff --check`. Both type checks, lint and 121 tests passed.
+- Build with `npm run build:web` and separate output directories for the off, fixture and pilot AI modes. Account simulations require the public Supabase URL to point at the same loopback origin and a dummy key. Keep these settings separate from release configuration.
+- Run `node scripts/check-release.mjs http://127.0.0.1:4196 <existing-output-directory>` against the fixture build. The 21 route states include direct issue, story, explainer and office links, registration, recovery, the signed-out setup redirect and the restricted review state. The nine widths are 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels. Measurements cover control bounds, tab centers, mobile icon positions and accessible names. The axe scans at 390 and 1280 reported no violations under the tested WCAG A/AA tags after the directory link fix. Automated checks cannot establish full conformance or screen-reader speech quality.
+- The median time from navigation to the expected text was 623 ms across 21 local samples. Dashboard took 842 ms and the slowest was the account-setup redirect at 1151 ms. This is one development-machine run with local services. Measure real network and device performance separately.
+- Run `check-web-interactions.mjs`, `check-interests.mjs` and `check-civic.mjs` from scripts with the fixture origin. All nine menu destinations, keyboard dismissal and focus return passed. Doubling text in the 390 px layout showed no overflowing controls on Home, Officials, Helper, sign-in or interests. Tests covered source labels, ordering, account transitions, partial data, offline retry and draft persistence. Run `check-dashboard.mjs` with the off build for manual carousel controls, touch swiping, keyboard navigation, credits and guest saves.
+- Run `check-pilot.mjs` with the loopback pilot build. The simulated sign-in returned to the requested issue, a sample citation opened the expected target, and a second browser context loaded the account selection and cleared it on account change. Requests were intercepted. This does not verify real email, external publisher availability, hosted synchronization or live AI quality.
+- The local PostgreSQL migration test and limitations are documented in milestone-3-interests.md. The new URL scheme is present in Expo configuration. Native build, deep-link registration and device verification are delegated to Android Studio at the owner's request. The previous debug build encountered a Windows Ninja object path longer than 260 characters. No native release is approved by this report.
+
+## Release and rollback
+
+1. Obtain final design and release approval. Record the currently served Cloudflare version for each environment, its configuration and the database migration ledger. Preserve the existing checkout and all device and account data.
+2. In a separately authorized staging environment, back up the database and test the additive civic_interests migration with two test accounts. Verify row isolation, offline recovery, registration and password-reset email delivery, saved drafts and sign-out. Test with a screen reader and actual supported devices. Test reviewer access with an authorized account. Keep the app's existing AI availability policy.
+3. Build the public and pilot bundles separately using the existing build:public and build:pilot scripts and release settings. Confirm no loopback URL, sample response mode or dummy configuration is present. Check direct links, navigation, policy gates and source links against staging. Do not publish the local comparison export.
+4. Only after release authorization, apply the reviewed additive migration before enabling account sync and promote each approved web version separately. Monitor login callbacks, rejected account writes, stale news, broken assets and frontend failures. Stop promotion on any regression.
+5. For rollback, restore the recorded previous version for the affected environment and verify guest navigation, login and saved records again. Leave the additive table, pending device edits and existing saved data intact. If a code comparison is needed, use a separate worktree at the relevant checkpoint. Do not reset a shared checkout or drop user data. Reconcile pending changes and repeat the failing test before another release.

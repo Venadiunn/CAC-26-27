@@ -92,7 +92,7 @@ function Field({ label, mode: _mode, left, right, error, style, outlineColor, ac
 function FieldIcon({ icon, onPress, accessibilityLabel }: { icon: Icon | string; onPress?: () => void; accessibilityLabel?: string }) {
   const glyph = typeof icon === 'function' ? icon({ size: controls.icon, color: colors.primary }) : <X size={controls.icon} color={colors.primary} />;
   return onPress ? <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={styles.iconTarget}>
-    <View style={styles.iconHighlight}>{glyph}</View></Pressable> : <View style={{ padding: 8 }}>{glyph}</View>;
+    <View style={styles.iconHighlight}>{glyph}</View></Pressable> : <View style={styles.fieldIcon}>{glyph}</View>;
 }
 export const TextInput = Object.assign(Field, { Icon: FieldIcon });
 
@@ -127,6 +127,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: 48, maxWidth: '100%', borderRadius: 26, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 12, backgroundColor: colors.surface, minHeight: 50, paddingHorizontal: 8 },
   input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, lineHeight: 24, padding: 10, textAlign: 'left', borderWidth: 0, outlineStyle: 'solid', outlineWidth: 0 },
+  fieldIcon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   iconTarget: { width: controls.touchTarget, height: controls.touchTarget, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   iconHighlight: { width: controls.iconHighlight, height: controls.iconHighlight, borderRadius: controls.iconRadius, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
 });

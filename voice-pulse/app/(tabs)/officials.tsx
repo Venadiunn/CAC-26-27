@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Button, Text } from '../../components/ui';
 import { ChevronRight, ExternalLink, Mail, MapPin, Phone } from 'lucide-react-native';
 import { getOfficials } from '../../services/officials';
@@ -50,6 +50,9 @@ export default function OfficialsScreen() {
   }, [officials, query]);
 
   const wide = useColumns();
+  const { width, fontScale } = useWindowDimensions();
+  const compact = width < 680;
+  const contact = [styles.contact, compact && styles.mobileContact, compact && fontScale > 1.15 && styles.fullRow];
   const [limit, setLimit] = useState(18);
   const search = (value: string) => { setQuery(value); setLimit(18); };
   const [linkError, setLinkError] = useState<string>();
@@ -80,17 +83,17 @@ export default function OfficialsScreen() {
             <Text accessibilityRole="header" style={d.section}>{official.fullName}</Text>
             <Text style={c.summary}>{official.officeTitle}</Text>
             {official.lastVerifiedOn && <Text style={d.caption}>Source checked {official.lastVerifiedOn}</Text>}
-            <View style={[c.actions, styles.contactRow]}>
+            <View style={[c.actions, styles.contactRow, compact && styles.mobileRow]}>
               {!!official.phone && <Pressable accessibilityRole="link" accessibilityLabel={`Call ${official.fullName} at ${official.phone}`}
-                onPress={() => open(official.id, `tel:${official.phone}`)} style={styles.contact}>
+                onPress={() => open(official.id, `tel:${official.phone}`)} style={contact}>
                 <Phone size={16} color={d.icon} /><Text style={styles.contactText}>{official.phone}</Text>
               </Pressable>}
-              {!!official.email && <Pressable accessibilityRole="link" accessibilityLabel={`Email ${official.fullName}`}
-                onPress={() => open(official.id, `mailto:${official.email}`)} style={styles.contact}>
+              {!!official.email && <Pressable accessibilityRole="link" accessibilityLabel={`Email ${official.fullName} at ${official.email}`}
+                onPress={() => open(official.id, `mailto:${official.email}`)} style={[contact, compact && styles.fullRow]}>
                 <Mail size={16} color={d.icon} /><Text style={styles.contactText}>{official.email}</Text>
               </Pressable>}
-              {!!official.sourceUrl && <Pressable accessibilityRole="link" accessibilityLabel={`Open official source for ${official.fullName}`}
-                onPress={() => open(official.id, official.sourceUrl)} style={styles.contact}>
+              {!!official.sourceUrl && <Pressable accessibilityRole="link" accessibilityLabel={`Official website for ${official.fullName}`}
+                onPress={() => open(official.id, official.sourceUrl)} style={contact}>
                 <ExternalLink size={16} color={d.icon} /><Text style={styles.contactText}>Official website</Text>
               </Pressable>}
               <Pressable accessibilityRole="link" accessibilityLabel={`View office details for ${official.fullName}`}
@@ -115,5 +118,8 @@ const styles = StyleSheet.create({
   level: { ...d.caption, textTransform: 'capitalize' },
   contactRow: { borderTopWidth: 1, borderColor: d.stroke, marginTop: 6, columnGap: 16, rowGap: 0 },
   contact: { minHeight: 48, maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 5 },
-  contactText: { color: d.icon, fontSize: 14, fontWeight: '600', flexShrink: 1 },
+  mobileRow: { columnGap: 4, justifyContent: 'center' },
+  mobileContact: { flexGrow: 1, flexBasis: '48%', justifyContent: 'center' },
+  fullRow: { flexBasis: '100%' },
+  contactText: { textAlign: 'center', color: d.icon, fontSize: 14, fontWeight: '600', flexShrink: 1 },
 });

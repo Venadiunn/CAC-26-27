@@ -81,7 +81,7 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
         onHoverIn={() => setHovered(path)} onHoverOut={() => setHovered(undefined)}
         style={({ pressed }) => [styles.target, { opacity: pressed ? 0.7 : 1 }]}>
         <View style={[styles.highlight, active ? styles.active : hovered === path && (inline ? styles.darkHover : styles.hover)]}>
-          <Icon size={21} color={active || inline ? colors.surface : dashboard.navy} strokeWidth={active ? 2.5 : 2} />
+          <Icon size={22} color={active || inline ? colors.surface : dashboard.navy} strokeWidth={active ? 2.5 : 2} />
         </View>
       </Pressable>;
     })}
@@ -97,8 +97,8 @@ export default function AppNavigation({ children }: { children: ReactNode }) {
         {inline ? navigation : brand}
         <View style={styles.right}>
           <Pressable accessibilityRole="button" accessibilityLabel={session ? 'Your account' : 'Sign in or create account'} onPress={() => router.push('/auth')} style={styles.accountTarget}>
-            <UserRound size={19} color={colors.surface} />
-            {(inline || width >= 380 * fontScale) && <Text style={styles.accountLabel}>{session ? 'Account' : 'Sign in'}</Text>}
+            <UserRound size={inline ? 19 : 22} color={colors.surface} />
+            {inline && <Text style={styles.accountLabel}>{session ? 'Account' : 'Sign in'}</Text>}
           </Pressable>
         </View>
       </View>
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   brand: { fontSize: 23, lineHeight: 30, fontWeight: '900', letterSpacing: 0.4, textAlign: 'center', color: colors.surface },
   brandAccent: { fontSize: 23, lineHeight: 30, fontWeight: '600', fontStyle: 'italic', color: colors.surface },
   navigation: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.border },
-  tabs: { flexDirection: 'row', width: '100%', maxWidth: 420, alignSelf: 'center' },
+  tabs: { flexDirection: 'row', width: '100%', maxWidth: 480, alignSelf: 'center' },
   inline: { width: 300 },
   target: { flex: 1, minHeight: controls.touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
   highlight: { width: 48, height: 40, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
