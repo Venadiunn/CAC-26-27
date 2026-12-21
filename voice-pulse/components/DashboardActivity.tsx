@@ -28,12 +28,14 @@ async function readActivity(): Promise<Activity> {
   };
 }
 
-export function DashboardActivity() {
+type ActivityProps = { onIssues: (issues: IssueRecord[]) => void };
+
+export function DashboardActivity({ onIssues }: ActivityProps) {
   const { session, syncing, loading } = useAuth();
   const [revision, retry] = useState(0);
   return <View style={styles.panel}>
     <Text style={dashboard.section}>Your saved work</Text>
-    {loading || syncing ? <Loading /> : <SavedActivity key={(session?.user.id ?? 'guest') + revision} retry={() => retry(n => n + 1)} />}
+    {loading || syncing ? <Loading /> : <SavedActivity onIssues={onIssues} key={(session?.user.id ?? 'guest') + revision} retry={() => retry(n => n + 1)} />}
   </View>;
 }
 
@@ -41,14 +43,14 @@ function Loading() {
   return <Text accessibilityLiveRegion="polite" style={dashboard.caption}>Loading saved work…</Text>;
 }
 
-function SavedActivity({ retry }: { retry: () => void }) {
+function SavedActivity({ retry, onIssues }: ActivityProps & { retry: () => void }) {
   const router = useRouter();
   const [data, setData] = useState<Activity>();
   useFocusEffect(useCallback(() => {
     let active = true;
-    void readActivity().then(result => { if (active) setData(result); });
+    void readActivity().then(result => { if (active) { setData(result); onIssues(result.issues); } });
     return () => { active = false; };
-  }, []));
+  }, [onIssues]));
   if (!data) return <Loading />;
   const saved = () => router.push('/dashboard');
   const rows = [

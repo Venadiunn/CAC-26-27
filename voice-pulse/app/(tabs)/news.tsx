@@ -1,3 +1,5 @@
+import { useInterests } from '../../lib/interest-context';
+import { rankTopics } from '../../lib/interests';
 import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -20,10 +22,15 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
   const [reviewer, setReviewer] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const [sort, setSort] = useState<NewsSort>('newest');
+  const { selected } = useInterests();
+  const [order, setOrder] = useState<NewsSort | 'interests'>('newest');
+  const sort = order === 'interests' && !selected.length ? 'newest' : order;
   const [visibleCount, setVisibleCount] = useState(20);
   const [showTopics, setShowTopics] = useState(false);
-  const articles = useMemo(() => selectNews(feed?.articles ?? [], query, category, sort), [feed, query, category, sort]);
+  const articles = useMemo(() => {
+    const matches = selectNews(feed?.articles ?? [], query, category, sort === 'interests' ? 'newest' : sort);
+    return rankTopics(matches, story => story.tags, selected, [], sort !== 'interests' || !!query.trim() || !!category);
+  }, [feed, query, category, sort, selected]);
   const categories = useMemo(() => [...new Set(feed?.articles.flatMap((article) => article.tags) ?? [])].sort(), [feed]);
   // Clear state for the new asynchronous load so stale records are not shown as current.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -68,8 +75,9 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
         {updated ? ` Last published update ${updated}.` : ''}</Text>
       <SearchField label="Search civic news" placeholder="Search news, places or publishers" value={query} onChange={setQuery} />
       <View style={[c.actions, c.centeredRow]}>
-        <Choices label="Sort stories" wrap options={[[ 'newest', 'Newest' ], [ 'oldest', 'Oldest' ], [ 'title', 'Title A–Z' ]] as const}
-          value={sort} onSelect={setSort} />
+        <Choices label="Sort stories" wrap options={[[ 'newest', 'Newest' ], [ 'oldest', 'Oldest' ], [ 'title', 'Title A–Z' ],
+          ...(selected.length && !query.trim() && !category ? [['interests', 'For you'] as const] : [])] as const}
+          value={sort === 'interests' && (query.trim() || category) ? 'newest' : sort} onSelect={setOrder} />
         <Button mode={category ? 'contained' : 'outlined'} accessibilityState={{ expanded: showTopics }}
           onPress={() => setShowTopics(value => !value)}>{showTopics ? 'Hide topics' : category ? `Topic: ${category}` : 'Filter topics'}</Button>
         <Button disabled={loading} onPress={retry}>Refresh</Button>

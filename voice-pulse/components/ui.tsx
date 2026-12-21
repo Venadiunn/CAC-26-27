@@ -108,7 +108,7 @@ export function IconButton({ icon, accessibilityLabel, disabled, ...props }: Omi
 }
 
 function CheckboxItem({ label, status, onPress, disabled }: { label: string; status: string; onPress: () => void; disabled?: boolean }) {
-  return <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: status === 'checked', disabled }} disabled={disabled} onPress={onPress}
+  return <Pressable accessibilityRole="checkbox" aria-checked={status === 'checked'} accessibilityState={{ checked: status === 'checked', disabled }} disabled={disabled} onPress={onPress}
     style={[styles.actionContent, { minHeight: 48, justifyContent: 'flex-start' }]}>
     <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: colors.primary, borderRadius: 6, backgroundColor: status === 'checked' ? colors.primary : colors.surface }}>
       {status === 'checked' ? <Check size={20} color={colors.onPrimary} /> : null}

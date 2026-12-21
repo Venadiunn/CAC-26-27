@@ -1,5 +1,6 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { CivicTitle, c } from '../../components/CivicLayout';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Text } from '../../components/ui';
 import { Bookmark, FileText, Newspaper, UserRound } from 'lucide-react-native';
@@ -12,6 +13,11 @@ import { colors, layout, radii, shadows, spacing } from '../../theme';
 import type { Article } from '../../types';
 
 export default function DashboardScreen() {
+  const { session } = useAuth();
+  return <SavedLibrary key={session?.user.id ?? 'guest'} />;
+}
+
+function SavedLibrary() {
   const router = useRouter();
   const { session, loading: authLoading, syncing, syncError } = useAuth();
   const [savedArticles, setSavedArticles] = useState<Article[]>([]);
@@ -30,44 +36,42 @@ export default function DashboardScreen() {
     }
   };
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     if (authLoading || syncing) {
       return;
     }
 
     let active = true;
     // Clear state for the new asynchronous load so stale records are not shown as current.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSavedArticles([]);
     setSavedIssues([]);
     setDrafts([]);
     setLoadError('');
-    void Promise.all([
+    void Promise.allSettled([
       getSavedArticles<Article>(),
       getSavedIssues<IssueRecord>(),
       getSavedDrafts<{ id: string; subject: string; body: string; createdAt: string }>(),
     ]).then(([articles, issues, availableDrafts]) => {
       if (active) {
-        setSavedArticles(articles);
-        setSavedIssues(issues);
-        setDrafts(availableDrafts);
-      }
-    }).catch((error: unknown) => {
-      if (active) {
-        setLoadError(error instanceof Error ? error.message : 'Could not load saved content.');
+        if (articles.status === 'fulfilled') setSavedArticles(articles.value);
+        if (issues.status === 'fulfilled') setSavedIssues(issues.value);
+        if (availableDrafts.status === 'fulfilled') setDrafts(availableDrafts.value);
+        if ([articles, issues, availableDrafts].some(result => result.status === 'rejected')) {
+          setLoadError('Some saved items could not load. Reopen Saved to try again.');
+        }
       }
     });
 
     return () => {
       active = false;
     };
-  }, [session?.user.id, authLoading, syncing]);
+  }, [authLoading, syncing]));
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
-        <Text variant="headlineSmall" style={styles.heading}>Saved</Text>
-        <Text style={styles.subtitle}>Your saved civic actions and draft messages.</Text>
+        <CivicTitle title="Saved" label="Your library" />
+        <Text style={[styles.subtitle, c.center]}>Articles stay on this device.</Text>
         <View style={styles.accountRow}>
           <View style={styles.accountCopy}>
             <Text style={styles.accountTitle}>{session ? 'Your account' : 'Keep your work together'}</Text>
@@ -84,7 +88,7 @@ export default function DashboardScreen() {
         {syncError ? <Text accessibilityRole="alert" style={styles.error}>Some local saves are not synced yet. They remain on this device. {syncError}</Text> : null}
         {loadError ? <Text accessibilityRole="alert" style={styles.error}>{loadError}</Text> : null}
 
-        <Card style={styles.card}>
+        <Card style={[styles.card, c.rule]}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
               <Newspaper size={24} color={colors.primary} />
@@ -113,7 +117,7 @@ export default function DashboardScreen() {
           </Card.Content>
         </Card>
 
-        <Card style={styles.card}>
+        <Card style={[styles.card, c.rule]}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
               <Bookmark size={24} color={colors.primary} />
@@ -154,13 +158,14 @@ export default function DashboardScreen() {
           </Card.Content>
         </Card>
 
-        <Card style={styles.card}>
+        <Card style={[styles.card, c.rule]}>
           <Card.Content style={styles.cardContent}>
             <View style={styles.sectionHeading}>
               <FileText size={24} color={colors.primary} />
               <Text variant="titleMedium" style={styles.sectionTitle}>Drafts</Text>
               <Text style={styles.count}>{drafts.length}</Text>
             </View>
+            {drafts.length > 0 && <Button mode="outlined" onPress={() => router.push('/advocacy')}>Manage drafts</Button>}
             {drafts.length === 0 ? (
               <View style={styles.emptyState}>
                 <Text style={styles.empty}>No drafts saved yet.</Text>
@@ -201,9 +206,10 @@ const styles = StyleSheet.create({
   },
   accountButton: {
     alignSelf: 'center',
-    flexShrink: 0,
+    flexShrink: 1,
   },
   accountRow: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -216,7 +222,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
   },
   accountCopy: {
-    flex: 1,
+    flexGrow: 1, flexBasis: 175,
   },
   accountTitle: {
     color: colors.text,

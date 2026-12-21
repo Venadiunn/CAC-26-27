@@ -1,5 +1,8 @@
+import { useInterests } from '../../lib/interest-context';
+import { useAuth } from '../../lib/auth-context';
+import { rankTopics, topicFor, type Topic } from '../../lib/interests';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text as Headline, useWindowDimensions, View } from 'react-native';
 import { ArrowRight, Brain, Check, ChevronRight, Cpu, GraduationCap, Landmark, Leaf, MapPin, MessageCircle, Newspaper, PenLine, Search, Users, X } from 'lucide-react-native';
 import { IssuePhoto } from '../../components/IssuePhoto';
@@ -90,6 +93,14 @@ export default function HomeScreen() {
   const wide = width >= d.columnsAt && fontScale < 1.4;
   const compact = width < 680;
   const { records, loading } = useIssueCatalog();
+  const { session } = useAuth();
+  const owner = session?.user.id ?? 'guest';
+  const prefs = useInterests();
+  const [activity, setActivity] = useState<{ owner: string; saved: Topic[] }>();
+  const onIssues = useCallback((issues: IssueRecord[]) => {
+    const saved = issues.map(issue => topicFor(issue.category)).filter((id): id is Topic => !!id);
+    setActivity({ owner, saved });
+  }, [owner]);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('All');
   const filtered = !!query.trim() || active !== 'All';
@@ -103,12 +114,24 @@ export default function HomeScreen() {
       return true;
     });
     const civic = topics.find(issue => issue.category === 'Government and Civic Engagement');
-    return (civic ? [civic, ...topics.filter(issue => issue !== civic)] : topics).slice(0, 5);
-  }, [results]);
+    const editorial = civic ? [civic, ...topics.filter(issue => issue !== civic)] : topics;
+    return rankTopics(editorial, item => [item.category], prefs.selected,
+      activity?.owner === owner ? activity.saved : [], filtered).slice(0, 5);
+  }, [results, prefs.selected, owner, activity, filtered]);
   const more = spotlight.flatMap(first =>
     results.filter(item => item.category === first.category && item.id !== first.id).slice(0, 1)
   ).slice(0, 3);
-  const sidebar = <View style={[s.side, wide && s.rail]}><QuickActions /><DashboardActivity /></View>;
+  const sidebar = <View style={[s.side, wide && s.rail]}><QuickActions />
+    <View style={[s.panel, s.actionsPanel]}>
+      <Text style={d.section}>{prefs.chosen ? 'Your interests' : 'Personalize your dashboard'}</Text>
+      <Text style={d.caption}>{prefs.status === 'pending' ? 'Saved here. Account sync pending.' : prefs.chosen
+        ? prefs.selected.length + (prefs.selected.length === 1 ? ' topic selected.' : ' topics selected.') + ' Saved issues also help order your dashboard.'
+        : 'Choose which topics appear first. This step is optional.'}</Text>
+      <Pressable accessibilityRole="link" onPress={() => router.push('/interests')} style={s.link}>
+        <Text style={s.linkText}>{prefs.chosen ? 'Edit interests' : 'Choose interests'}</Text><ArrowRight size={16} color={d.icon} />
+      </Pressable>
+    </View>
+    <DashboardActivity onIssues={onIssues} /></View>;
   return <ScrollView style={s.page} keyboardShouldPersistTaps="handled" contentContainerStyle={s.body}>
     <View style={[s.wrap, compact && s.compact]}>
       <View style={[s.top, !compact && s.inline]}>
@@ -150,7 +173,7 @@ export default function HomeScreen() {
             </Pressable>}
           </View> : filtered ? <IssueRows items={results} /> :
             <View style={s.feature}>
-              <Carousel label="featured issue" items={spotlight} title={item => item.title}
+              <Carousel key={JSON.stringify([owner, prefs.selected])} label="featured issue" items={spotlight} title={item => item.title}
                 renderItem={item => <Featured issue={item} />} />
             </View>}
           {!wide && !filtered && <View style={s.mobileSide}>{sidebar}</View>}

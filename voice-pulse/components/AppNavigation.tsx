@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Bookmark, ChartNoAxesColumn, Compass, Home, Landmark, Menu, MessageCircle, Newspaper, ScrollText, UserRound, X } from 'lucide-react-native';
+import { Bookmark, ChartNoAxesColumn, Compass, Home, Landmark, SlidersHorizontal, Menu, MessageCircle, Newspaper, ScrollText, UserRound, X } from 'lucide-react-native';
 import { useAuth } from '../lib/auth-context';
 import { Text } from './ui';
 import { colors, controls, dashboard } from '../theme';
@@ -19,6 +19,7 @@ const menuItems = [
   ...destinations,
   { label: 'Browse issues', path: '/issues' as const, icon: ScrollText },
   { label: 'Civic news', path: '/news' as const, icon: Newspaper },
+  { label: 'Your interests', path: '/interests' as const, icon: SlidersHorizontal },
   { label: 'Development progress', path: '/progress' as const, icon: ChartNoAxesColumn },
 ];
 
