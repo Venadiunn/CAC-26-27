@@ -28,7 +28,7 @@ export default function ExploreScreen() {
   </CivicTitle>;
   return <View style={styles.panel}>
     <View style={[styles.panel, section !== 'issues' && styles.hidden]}><IssueBrowserScreen embedded header={header} /></View>
-    <View style={[styles.panel, section !== 'news' && styles.hidden]}><NewsScreen embedded header={header} /></View>
+    <View style={[styles.panel, section !== 'news' && styles.hidden]}><NewsScreen embedded active={section === 'news'} header={header} /></View>
   </View>;
 }
 

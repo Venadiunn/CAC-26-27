@@ -33,6 +33,17 @@ export function officialIndexLink(raw: string, indexUrl: URL): URL | undefined {
   return publisherLink(new URL(raw.replace(/&(?:amp|#0*38|#x0*26);/gi, '&'), indexUrl).href);
 }
 
+export function sosRegisterMetadata(url: URL, label: string) {
+  const match = label.match(/^(.+?)\s*[-–—]\s*Volume (\d+), Number (\d+)$/i);
+  const publishedAt = match && calendarDate(match[1]);
+  if (!match || !publishedAt) return;
+  const legacy = url.pathname.toLowerCase() === '/default.aspx' && /^\?PageID=\d+$/i.test(url.search);
+  const issuePath = /^\/adrules\/moreg\/(20\d{2})\/v(\d+)\/n(\d+)\/?$/i.exec(url.pathname);
+  const current = issuePath && !url.search && issuePath[1] === publishedAt.slice(0, 4)
+    && Number(issuePath[2]) === Number(match[2]) && Number(issuePath[3]) === Number(match[3]);
+  if (legacy || current) return { title: `Missouri Register · Volume ${match[2]}, Number ${match[3]}`, publishedAt };
+}
+
 const profiles: Record<string, Match> = {
   'senate-daily-actions': senateDailyActionMetadata,
   'dese-board': (url, label) => {
@@ -62,12 +73,7 @@ const profiles: Record<string, Match> = {
     if (/^\/media\/pdf\/bead-[a-z\d-]+$/i.test(url.pathname)
       && /\b(?:notice|award|challenge|public comment|final proposal)\b/i.test(label)) return entry(label);
   },
-  'sos-register': (url, label, asOf) => {
-    if (url.pathname.toLowerCase() !== '/default.aspx' || !/^\?PageID=\d+$/i.test(url.search)) return;
-    const match = label.match(/^(.+?)\s*[-–—]\s*(Volume \d+, Number \d+)$/i);
-    const date = match && calendarDate(match[1]);
-    if (date && date.slice(0, 10) <= asOf) return entry(`Missouri Register · ${match[2]}`, date);
-  },
+  'sos-register': sosRegisterMetadata,
 };
 
 export async function parseOfficialIndex(
@@ -83,6 +89,7 @@ export async function parseOfficialIndex(
     .map(({ type, value }) => [type, value]));
   const today = `${year}-${month}-${day}`;
   const seen = new Map<string, FeedEntry>();
+  let upcomingRegisterIssue = false;
   let anchor: { target: URL; text: string } | undefined;
   const rewriter = new HTMLRewriter()
     .on('nav, footer, script, style, aside, [hidden], [aria-hidden=true]', { element(element) { element.remove(); } })
@@ -99,9 +106,13 @@ export async function parseOfficialIndex(
           element.onEndTag(() => {
             const label = current.text.normalize('NFKC').replace(/\s+/g, ' ').trim();
             const metadata = label.length >= 3 ? match(current.target, label, today, indexUrl) : undefined;
-            if (metadata && seen.size < 250) seen.set(current.target.href, {
-              canonicalUrl: current.target.href, ...metadata, title: metadata.title.slice(0, 240),
-            });
+            if (adapter === 'sos-register' && metadata?.publishedAt && metadata.publishedAt.slice(0, 10) > today) {
+              upcomingRegisterIssue = true;
+            } else if (metadata && seen.size < 250) {
+              seen.set(current.target.href, {
+                canonicalUrl: current.target.href, ...metadata, title: metadata.title.slice(0, 240),
+              });
+            }
             if (anchor === current) anchor = undefined;
           });
         } catch {
@@ -111,6 +122,6 @@ export async function parseOfficialIndex(
       text(chunk) { if (anchor && anchor.text.length < 500) anchor.text += chunk.text; },
     });
   await rewriter.transform(new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })).arrayBuffer();
-  if (!seen.size) throw new SourceDenied('The official index needs manual review or an updated adapter.');
+  if (!seen.size && !upcomingRegisterIssue) throw new SourceDenied('The official index needs manual review or an updated adapter.');
   return [...seen.values()];
 }

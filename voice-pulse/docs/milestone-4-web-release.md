@@ -18,6 +18,14 @@ Run commands from the app folder with Node 22. Use a clean review profile and lo
 - Run `check-pilot.mjs` with the loopback pilot build. The simulated sign-in returned to the requested issue, a sample citation opened the expected target, and a second browser context loaded the account selection and cleared it on account change. Requests were intercepted. This does not verify real email, external publisher availability, hosted synchronization or live AI quality.
 - The local PostgreSQL migration test and limitations are documented in milestone-3-interests.md. The new URL scheme is present in Expo configuration. Native build, deep-link registration and device verification are delegated to Android Studio at the owner's request. The previous debug build encountered a Windows Ninja object path longer than 260 characters. No native release is approved by this report.
 
+## Public domain preparation
+
+The production public Worker is `cac-26-27`; it already has the `voicepulse.us` Custom Domain and an `ACCOUNT_APP` service binding to `voice-pulse-helper`. An empty Worker Routes list does not imply a missing Custom Domain. DNS records and the `www` origin must be inspected with sufficient Cloudflare and hosting-provider access before any changes. In particular, Cloudflare Custom Domains cannot be added over an existing CNAME without resolving that conflict.
+
+For an approved Cloudflare deployment, setting `VOICE_PULSE_PUBLIC_DOMAINS=true` when running the existing `deploy:cloudflare:public` command generates Custom Domain mappings for `voicepulse.us` and `www.voicepulse.us` on the public Worker only. The Worker issues a 308 redirect from `www` to the apex, preserving the path, query and request method. The opt-in also sends asset requests through the Worker so static paths redirect consistently. Review the generated configuration, existing DNS and domain ownership, auth redirect allowlists, and current deployment and rollback version before authorizing a deployment. Do not enable this option in Workers Builds or deploy it until approved. It does not configure review or inference domains.
+
+On Android, `EXPO_PUBLIC_AI_API_URL` is a build-time backend origin; do not replace an already-working origin without checking its account service and the installed build. The `com.voicepulse.app` scheme is registered, but HTTPS App Links are not; verify recovery and other deep links on a device and check the auth provider's allowed redirects. Only public client configuration belongs in an app build.
+
 ## Release and rollback
 
 1. Obtain final design and release approval. Record the currently served Cloudflare version for each environment, its configuration and the database migration ledger. Preserve the existing checkout and all device and account data.

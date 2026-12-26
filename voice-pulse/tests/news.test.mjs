@@ -17,7 +17,7 @@ import { approveNews, consumeNews, getNews, getPendingNews, scheduleNews } from 
 import { assessRelevance, discoveryStatus, runDiscovery, scheduleDiscovery } from '../cloudflare/news-discovery.ts';
 import { handleNewsReview } from '../cloudflare/news-review.ts';
 import { handleNewsShadowExport } from '../cloudflare/news-shadow.ts';
-import { officialIndexLink, senateDailyActionMetadata } from '../cloudflare/news-official-index.ts';
+import { officialIndexLink, senateDailyActionMetadata, sosRegisterMetadata } from '../cloudflare/news-official-index.ts';
 import { inSource, modelAllowed, parseFeed, permittedFetch, publisherLink, verifiedEvidence } from '../cloudflare/news-source.ts';
 import { dailyNewsTopics, newsSearchQuery } from '../data/news-search.ts';
 import { issueCatalog } from '../data/issues-data.js';
@@ -64,6 +64,17 @@ function localDb(t, prepareDatabase, approvedOnly = false) {
     },
   };
 }
+
+test('the Missouri Register adapter accepts dated issue pages and rejects mismatched paths', () => {
+  const base = 'https://www.sos.mo.gov';
+  const label = 'January 4, 2027 - Volume 52, Number 1';
+  const expected = { title: 'Missouri Register · Volume 52, Number 1', publishedAt: '2027-01-04T00:00:00.000Z' };
+  assert.deepEqual(sosRegisterMetadata(new URL(base + '/adrules/moreg/2027/v52/n1'), label), expected);
+  assert.deepEqual(sosRegisterMetadata(new URL(base + '/default.aspx?PageID=1234'), label), expected);
+  for (const path of ['/adrules/moreg/2026/v52/n1', '/adrules/moreg/2027/v52/n2', '/adrules/moreg/2027', '/adrules/moreg/2027/v52/n1?redirect=1']) {
+    assert.equal(sosRegisterMetadata(new URL(base + path), label), undefined);
+  }
+});
 
 const county = {
   origin: 'https://www.sccmo.org',

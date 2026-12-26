@@ -1,5 +1,5 @@
 import { useCallback, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Bookmark, ChevronRight, FileText, Newspaper, UserRound } from 'lucide-react-native';
 import { Path, Rect, Svg } from 'react-native-svg';
@@ -148,7 +148,8 @@ function SavedLibrary() {
           <Collection name="Drafts" icon={FileText} count={library.drafts?.length} link={library.drafts?.length ? 'Manage drafts' : 'Start a draft'} onPress={compose}>
             {library.drafts?.map(draft => {
               const date = new Date(draft.createdAt ?? draft.updatedAt ?? '');
-              const detail = [Number.isFinite(date.getTime()) && date.toLocaleDateString(), draft.body].filter(Boolean).join(' · ');
+              const preview = Platform.OS === 'android' ? draft.body.replace(/\s+/g, ' ').trim() : draft.body;
+              const detail = [Number.isFinite(date.getTime()) && date.toLocaleDateString(), preview].filter(Boolean).join(' · ');
               return <LibraryLink key={draft.id} title={draft.subject || 'Untitled draft'} detail={detail} action="Edit draft"
                 onPress={() => router.push({ pathname: '/advocacy', params: { draftId: draft.id, ...(draft.issueId && { issueId: draft.issueId }) } })} />;
             })}

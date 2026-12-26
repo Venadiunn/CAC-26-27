@@ -11,10 +11,14 @@ export class ApiError extends Error {
   }
 }
 
+export function getApiOrigin(): string {
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || !window.location?.origin) return configuredOrigin;
+  const isMetroWeb = __DEV__ && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  return isMetroWeb ? configuredOrigin || 'http://localhost:3000' : window.location.origin;
+}
+
 export async function requestApi<T>(path: string, body?: object, timeoutMs = 30_000): Promise<T> {
-  const isWeb = Platform.OS === 'web' && typeof window !== 'undefined' && Boolean(window.location?.origin);
-  const isMetroWeb = isWeb && __DEV__ && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-  const base = isWeb && !isMetroWeb ? window.location.origin : configuredOrigin || (isMetroWeb ? 'http://localhost:3000' : '');
+  const base = getApiOrigin();
   if (!base) {
     throw new ApiError('This service is unavailable in this app build.', 503);
   }

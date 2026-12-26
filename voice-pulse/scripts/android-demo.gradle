@@ -1,0 +1,15 @@
+// Opt-in local APK. Use with :app:assembleDemo and Android's generated debug keystore.
+gradle.beforeProject { project ->
+  project.pluginManager.withPlugin('com.android.application') {
+    project.androidComponents.finalizeDsl { android ->
+      def demo = android.buildTypes.create('demo')
+      demo.initWith(android.buildTypes.getByName('release'))
+      demo.applicationIdSuffix = '.demo'
+      demo.debuggable = false
+      demo.matchingFallbacks = ['release']
+      demo.signingConfig = android.signingConfigs.getByName('debug')
+      android.externalNativeBuild.cmake.buildStagingDirectory = new File(project.rootDir.parentFile, 'd')
+      android.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=235')
+    }
+  }
+}

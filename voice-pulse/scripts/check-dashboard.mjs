@@ -102,7 +102,7 @@ try {
   await page.keyboard.press('Escape');
   await button('Close navigation menu').waitFor({ state: 'hidden' });
   console.log('Results, empty state, reset and menu dismissal passed');
-  await link('Read issue overview').click();
+  await link('Issue details').click();
   await page.waitForURL('**/issues/*');
   await button('Save issue').click();
   await button('Saved issue').waitFor();

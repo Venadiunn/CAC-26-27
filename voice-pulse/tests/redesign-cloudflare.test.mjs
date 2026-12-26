@@ -27,6 +27,18 @@ test('redesigned public routes reach the app shell and reviewer pages remain pri
   assert.equal((await publicApp.fetch(new Request(origin + '/review'), env)).status, 404);
 });
 
+test('www redirects every path and query to the canonical origin without changing the method', async () => {
+  const request = new Request('https://www.voicepulse.us/api/ai?next=%2Fissues%2Fexample', { method: 'POST' });
+  const response = await publicApp.fetch(request, env);
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('Location'), 'https://voicepulse.us/api/ai?next=%2Fissues%2Fexample');
+  const insecure = await publicApp.fetch(new Request('http://www.voicepulse.us/story/example?x=1'), env);
+  assert.equal(insecure.status, 308);
+  assert.equal(insecure.headers.get('Location'), 'https://voicepulse.us/story/example?x=1');
+  const direct = await publicApp.fetch(new Request('https://voicepulse.us/issues/example?x=1'), env);
+  assert.equal(await direct.text(), '/issues/example');
+});
+
 test('the public Worker routes anonymous AI, usage and report requests to the protected account service', async () => {
   for (const path of ['/api/ai', '/api/ai/usage', '/api/ai/report']) {
     const method = path.endsWith('usage') ? 'GET' : 'POST';

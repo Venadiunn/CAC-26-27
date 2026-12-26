@@ -1,37 +1,61 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Article, NewsFeed, NewsReview, NewsSubmission, PendingArticle } from '../types';
 import { aiMode } from './ai';
-import { ApiError, requestApi } from './client-api';
+import { ApiError, getApiOrigin, requestApi } from './client-api';
 
-const cacheKey = `voice-pulse:last-news:${aiMode}`;
-let cachedFeed: NewsFeed | null = null;
+const cacheKey = (origin: string) => `voice-pulse:last-news:${aiMode}:${origin}`;
+let cachedFeed: { origin: string; feed: NewsFeed } | undefined;
+let pendingFeed: { origin: string; request: Promise<NewsFeed> } | undefined;
 export const newsReviewEnabled = process.env.EXPO_PUBLIC_NEWS_REVIEW === 'true';
+
+function isArticle(article: Article | undefined): article is Article {
+  return !!article && typeof article.id === 'string' && typeof article.title === 'string'
+    && typeof article.sourceName === 'string' && typeof article.excerpt === 'string'
+    && Array.isArray(article.tags) && article.tags.every(tag => typeof tag === 'string')
+    && Array.isArray(article.jurisdictions) && article.jurisdictions.every(place => typeof place === 'string');
+}
+
+function isNewsFeed(feed: NewsFeed | null): feed is NewsFeed {
+  return Array.isArray(feed?.articles) && feed.articles.every(isArticle);
+}
 
 export async function getCachedNews(cause: unknown): Promise<NewsFeed | null> {
   if (cause instanceof ApiError && (cause.status === 401 || cause.status === 403)) return null;
-  if (cachedFeed) return cachedFeed;
+  const origin = getApiOrigin();
+  if (!origin) return null;
+  if (cachedFeed?.origin === origin) return cachedFeed.feed;
   try {
-    const raw = await AsyncStorage.getItem(cacheKey);
+    const raw = await AsyncStorage.getItem(cacheKey(origin));
     const stored = raw ? JSON.parse(raw) as NewsFeed : null;
-    return Array.isArray(stored?.articles) ? stored : null;
+    return isNewsFeed(stored) ? stored : null;
   } catch {
     return null;
   }
 }
 
-export async function getNews(): Promise<NewsFeed> {
-  const feed = await requestApi<NewsFeed>('/api/news?limit=200');
-  if (!Array.isArray(feed.articles)) {
-    throw new ApiError('The news feed could not be loaded. Try again in a moment.', 502);
-  }
-  cachedFeed = feed;
-  await AsyncStorage.setItem(cacheKey, JSON.stringify(feed)).catch(() => undefined);
-  return feed;
+export function getNews(): Promise<NewsFeed> {
+  const origin = getApiOrigin();
+  if (pendingFeed?.origin === origin) return pendingFeed.request;
+  const request = requestApi<NewsFeed>('/api/news?limit=200').then(feed => {
+    if (!isNewsFeed(feed)) {
+      throw new ApiError('The news feed could not be loaded. Try again in a moment.', 502);
+    }
+    cachedFeed = { origin, feed };
+    void AsyncStorage.setItem(cacheKey(origin), JSON.stringify(feed)).catch(() => undefined);
+    return feed;
+  }).finally(() => {
+    if (pendingFeed?.request === request) pendingFeed = undefined;
+  });
+  pendingFeed = { origin, request };
+  return request;
 }
 
 export async function getArticleById(id: string): Promise<Article | undefined> {
   try {
     const { article } = await requestApi<{ article: Article }>(`/api/news/${encodeURIComponent(id)}`);
+    if (!isArticle(article) || article.id !== id) {
+      throw new ApiError('The story could not be loaded. Try again in a moment.', 502);
+    }
     return article;
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
