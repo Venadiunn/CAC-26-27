@@ -6,6 +6,8 @@ gradle.beforeProject { project ->
       demo.initWith(android.buildTypes.getByName('release'))
       demo.applicationIdSuffix = '.demo'
       demo.debuggable = false
+      demo.minifyEnabled = false
+      demo.shrinkResources = false
       demo.matchingFallbacks = ['release']
       demo.signingConfig = android.signingConfigs.getByName('debug')
       android.externalNativeBuild.cmake.buildStagingDirectory = new File(project.rootDir.parentFile, 'd')
