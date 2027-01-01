@@ -23,4 +23,9 @@ const result = spawnSync(process.execPath, [require.resolve('expo/bin/cli'), 'ex
   stdio: 'inherit',
 });
 if (result.error) console.error(result.error.message);
+if (result.status === 0 && (target === 'account' || target === 'pilot')) {
+  const check = spawnSync(process.execPath, ['scripts/check-web-redesign.mjs', exportArgs[1] ?? 'dist'], { stdio: 'inherit' });
+  if (check.error) throw check.error;
+  process.exit(check.status ?? 1);
+}
 process.exit(result.status ?? 1);

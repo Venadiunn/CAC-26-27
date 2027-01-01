@@ -41,7 +41,7 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    npx wrangler d1 migrations apply voice-pulse-news --remote --config wrangler.release.json
    ```
 
-   Run `npm run deploy:cloudflare:public` for a terminal deploy. For a GitHub-connected deploy, use the Workers Builds settings below after applying the migrations once.
+   Pushes to the release branch upload a candidate version. Keep traffic on the approved version until the new dashboard, navigation and Helper have passed phone and desktop review. Promote the reviewed version ID in Cloudflare Deployments. Record the previous version ID for rollback.
 
    | Public Worker setting | Value |
    | --- | --- |
@@ -50,11 +50,11 @@ For the Python checks, use Python 3.11, install `extractor/requirements.txt` wit
    | Production branch | `cloudflare-news-pilot` |
    | Root directory | `voice-pulse` |
    | Build command | `npm ci --include=dev` |
-   | Deploy command | `npm run deploy:cloudflare:public` |
+   | Deploy command | `node scripts/cloudflare-config.mjs public && npm run build:public && npx --no-install wrangler versions upload --config wrangler.release.json --env="" --name cac-26-27 --keep-vars` |
    | Build variable `VOICE_PULSE_DB_ID` | UUID of the provisioned `voice-pulse-news` D1 database |
    | Build variable `SKIP_DEPENDENCY_INSTALL` | `1` |
 
-   Set these under **Settings → Builds → Production** for the `cac-26-27` Worker, which owns the `voicepulse.us` domain. The `.nvmrc` in `voice-pulse` selects Node 22. The deploy script creates the release configuration and exports Expo to `dist` before running Wrangler. If the previous build ran from `main`, deploy the latest release-branch commit after saving the settings. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Builds build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+   Set these under **Settings → Builds → Production** for `cac-26-27`. Keep the upload command in Cloudflare so even older commits cannot select a direct production deploy through the package deploy script. Public and pilot exports check the bundled screens with `scripts/check-web-redesign.mjs`. When changing screen copy, review the corresponding checks. The standalone Helper Worker requires a separate release from the same reviewed source. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Builds build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 
 4. Set up a Cloudflare Access application for `voice-pulse-pilot`. Limit it to the approved pilot participants and reviewers. In addition to the Access policy, the Worker checks the signed audience and limits review endpoints to the configured reviewer addresses. Supply these values when building the pilot:
 
