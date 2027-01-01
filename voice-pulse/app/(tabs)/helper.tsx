@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import AccountGate from '../../components/AccountGate';
 import { useAuth } from '../../lib/auth-context';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,6 +7,7 @@ import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users,
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import FormattedAiResponse from '../../components/FormattedAiResponse';
+import { HelperPending, ResponseFade, useHelperMotionAllowed } from '../../components/HelperResponseMotion';
 import DetailSelector from '../../components/DetailSelector';
 import type { DetailLevel } from '../../lib/ai-detail';
 import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
@@ -50,6 +51,10 @@ function CivicHelperConversation() {
     }
   }, []);
   const insets = useSafeAreaInsets();
+  const motionAllowed = useHelperMotionAllowed();
+  const conversationScroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const followConversation = useRef(true);
+  const scrollToLatestQuestion = useRef(false);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<HelperMessage[]>([]);
 
@@ -65,6 +70,8 @@ function CivicHelperConversation() {
     }
 
     const now = new Date();
+    followConversation.current = true;
+    scrollToLatestQuestion.current = true;
     const userMessage: HelperMessage = { id: `${now.getTime()}-user`, role: 'user', text, time: formatTime(now) };
     setMessages((current) => {
       const next = [...current, userMessage];
@@ -107,10 +114,21 @@ function CivicHelperConversation() {
     >
       <View style={styles.innerWidth}>
         <ScrollView
+          ref={conversationScroll}
           style={styles.conversation}
           contentContainerStyle={styles.conversationContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          scrollEventThrottle={32}
+          onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
+            followConversation.current = contentSize.height - contentOffset.y - layoutMeasurement.height < 72;
+          }}
+          onContentSizeChange={() => {
+            if (scrollToLatestQuestion.current || (sending && followConversation.current)) {
+              scrollToLatestQuestion.current = false;
+              conversationScroll.current?.scrollToEnd({ animated: false });
+            }
+          }}
         >
         <View style={styles.header}>
           <View style={styles.headerIcon}>
@@ -159,14 +177,21 @@ function CivicHelperConversation() {
                   <View style={message.role === 'user' ? styles.userBubble : styles.noticeBubble}>
                     {message.role === 'notice' ? <Text style={styles.noticeLabel}>CIVIC HELPER</Text> : null}
                     {message.role === 'user' ? <Text style={styles.userText}>{message.text}</Text>
-                      : <FormattedAiResponse text={message.text} />}
-                    {message.result ? <AiResponseDetails result={message.result} /> : null}
+                      : <FormattedAiResponse text={message.text} animate={message.result ? motionAllowed : undefined} />}
+                    {message.result ? <ResponseFade enabled={motionAllowed} order={6}><AiResponseDetails result={message.result} /></ResponseFade> : null}
                     {message.retryText ? <Button disabled={sending} onPress={() => setDraft(message.retryText!)}>Use question again</Button> : null}
                     <Text style={message.role === 'user' ? styles.userTime : styles.noticeTime}>{message.time}</Text>
                   </View>
                 </View>
               ))}
-              {sending ? <Text accessibilityLiveRegion="polite" style={styles.subtitle}>Getting an answer…</Text> : null}
+              {sending ? (
+                <View style={styles.noticeRow}>
+                  <View style={styles.noticeBubble}>
+                    <Text style={styles.noticeLabel}>CIVIC HELPER</Text>
+                    <HelperPending motionAllowed={motionAllowed} />
+                  </View>
+                </View>
+              ) : null}
             </>
           )}
         </ScrollView>
