@@ -7,6 +7,7 @@ import { Landmark, Megaphone, RotateCcw, ScrollText, Send, Users, X } from 'luci
 import { c, CivicTitle, Headline } from '../../components/CivicLayout';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import FormattedAiResponse from '../../components/FormattedAiResponse';
+import { HelperPending, ResponseFade, useHelperMotionAllowed } from '../../components/HelperResponseMotion';
 import DetailSelector from '../../components/DetailSelector';
 import type { DetailLevel } from '../../lib/ai-detail';
 import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
@@ -50,6 +51,7 @@ function CivicHelperConversation() {
     }
   }, []);
   const conversation = useRef<ComponentRef<typeof ScrollView>>(null);
+  const motionAllowed = useHelperMotionAllowed();
   const lastShown = useRef<string | null>(null);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<HelperMessage[]>([]);
@@ -150,14 +152,21 @@ function CivicHelperConversation() {
                   <View style={message.role === 'user' ? styles.userBubble : styles.noticeBubble}>
                     {message.role === 'notice' ? <Text style={styles.noticeLabel}>CIVIC HELPER</Text> : null}
                     {message.role === 'user' ? <Text style={styles.userText}>{message.text}</Text>
-                      : <FormattedAiResponse text={message.text} />}
-                    {message.result ? <AiResponseDetails result={message.result} /> : null}
+                      : <FormattedAiResponse text={message.text} animate={message.result ? motionAllowed : undefined} />}
+                    {message.result ? <ResponseFade enabled={motionAllowed} order={6}><AiResponseDetails result={message.result} /></ResponseFade> : null}
                     {message.retryText ? <Button disabled={sending} onPress={() => setDraft(message.retryText!)}>Use question again</Button> : null}
                     <Text style={message.role === 'user' ? styles.userTime : styles.noticeTime}>{message.time}</Text>
                   </View>
                 </View>
               ))}
-              {sending ? <Text accessibilityLiveRegion="polite" style={styles.subtitle}>Getting an answer…</Text> : null}
+              {sending ? (
+                <View style={styles.noticeRow}>
+                  <View style={styles.noticeBubble}>
+                    <Text style={styles.noticeLabel}>CIVIC HELPER</Text>
+                    <HelperPending motionAllowed={motionAllowed} />
+                  </View>
+                </View>
+              ) : null}
             </>
           )}
         </ScrollView>
