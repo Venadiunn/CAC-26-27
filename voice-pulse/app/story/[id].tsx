@@ -122,6 +122,7 @@ function StoryContent() {
         {article.eventDate ? <Text style={styles.meta}>Event date · {formatNewsDate(article.eventDate)}</Text> : null}
         {article.sourceCheckedAt ? <Text style={styles.meta}>Source checked · {formatNewsDate(article.sourceCheckedAt)}</Text> : null}
         {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
+        {!current && <Button onPress={() => setReload(value => value + 1)}>Retry loading story</Button>}
 
         <View style={styles.actionRow}>
           <Button mode="contained" buttonColor={saved ? d.red : d.navy} onPress={() => void toggleSave()} style={styles.primaryButton}>

@@ -26,12 +26,16 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   let news = articles;
   let offline = false;
+  let feedRequests = 0;
   await page.route('**/*', route => {
     const req = route.request();
     const url = new URL(req.url());
     if (url.origin !== origin) return route.abort();
     if (!url.pathname.startsWith('/api/')) return route.continue();
-    if (!offline && url.pathname === '/api/news') return route.fulfill({ json: { articles: news } });
+    if (url.pathname === '/api/news') {
+      feedRequests++;
+      if (!offline) return route.fulfill({ json: { articles: news } });
+    }
     if (url.pathname.startsWith('/api/news/')) {
       return route.fulfill({ json: { article: articles.find(a => url.pathname.endsWith('/' + a.id)) } });
     }
@@ -103,6 +107,7 @@ try {
     console.log(path.split('?')[0], 'center and bounds passed at nine widths');
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  const beforeExplore = feedRequests;
   await goto('/explore');
   await click('Education');
   await click('Filters & sort');
@@ -110,7 +115,13 @@ try {
   await click('Title');
   await click('Hide filters');
   await wait('State · Title A–Z');
+  assert.equal(feedRequests, beforeExplore, 'Hidden news must not fetch while Explore shows issues');
   await click('Civic news');
+  await wait(articles[0].title);
+  assert.equal(feedRequests, beforeExplore + 1);
+  await field('Search civic news').fill('no matching publisher');
+  await wait('No stories match your search.');
+  await click('Clear search and topic');
   await wait(articles[0].title);
   await click('Next featured story');
   await wait(articles[1].title);

@@ -20,6 +20,21 @@ config.env.pilot.d1_databases[0].database_id = databaseId;
 const publishedDatabaseId = env.VOICE_PULSE_PUBLISHED_DB_ID;
 const staging = env.VOICE_PULSE_STAGING === 'true';
 const evaluation = env.VOICE_PULSE_AI_EVALUATION === 'true';
+const productionReview = env.VOICE_PULSE_PRODUCTION_REVIEW === 'true';
+if (productionReview) {
+  const legacy = env.VOICE_PULSE_PRODUCTION_DB_ID ?? '';
+  if (target !== 'review' || staging || evaluation || !validDatabaseId(legacy)
+    || !validDatabaseId(publishedDatabaseId ?? '')
+    || [databaseId.toLowerCase(), publishedDatabaseId.toLowerCase()].includes(legacy.toLowerCase())) {
+    throw new Error('Production review requires the review target and dedicated editorial and approved databases distinct from the legacy database.');
+  }
+  const reviewer = config.env.pilot;
+  reviewer.name = 'voice-pulse-review';
+  reviewer.workers_dev = false;
+  reviewer.preview_urls = false;
+  reviewer.routes = [{ pattern: 'review.voicepulse.us', custom_domain: true }];
+  reviewer.d1_databases[0].database_name = 'voice-pulse-editorial';
+}
 if (staging && (!publishedDatabaseId || !validDatabaseId(env.VOICE_PULSE_PRODUCTION_DB_ID ?? '')
   || [databaseId.toLowerCase(), publishedDatabaseId.toLowerCase()].includes(env.VOICE_PULSE_PRODUCTION_DB_ID.toLowerCase()))) {
   throw new Error('Staging requires separate editorial and approved databases and the production database ID for comparison.');
@@ -51,6 +66,10 @@ if (publishedDatabaseId) {
 // Public users authenticate with Supabase; only the gateway owns inference bindings.
 if (target === 'public' && !staging) {
   config.services = [{ binding: 'ACCOUNT_APP', service: 'voice-pulse-helper' }];
+  if (env.VOICE_PULSE_PUBLIC_DOMAINS === 'true') {
+    config.routes = ['voicepulse.us', 'www.voicepulse.us'].map((pattern) => ({ pattern, custom_domain: true }));
+    config.assets.run_worker_first = true;
+  }
 }
 
 const evaluationDbId = env.VOICE_PULSE_EVAL_DB_ID ?? '';

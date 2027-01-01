@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
+import { Platform } from 'react-native';
 import { isSupabaseConfigured, supabase, supabaseConfigurationError } from './supabase';
 import { syncLocalDataToCloud } from './storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -202,8 +203,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     requestReset: async (email) => {
       if (!supabase) throw new Error(supabaseConfigurationError);
       setRecoveryVerified(false);
+      const webOrigin = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location?.origin : undefined;
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/reset-password` : undefined,
+        redirectTo: webOrigin ? `${webOrigin}/reset-password` : undefined,
       });
       if (error) throw error;
       await rememberEmail(email.trim());

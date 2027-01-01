@@ -15,5 +15,5 @@
       "@types/*": ["./types/*"]
     }
   },
-  "exclude": ["node_modules", "dist", ".wrangler", ".expo", ".tamagui", "cloudflare", "extractor", "tests", "**/*.test.mjs"]
+  "exclude": ["node_modules", "dist", ".wrangler", ".expo", ".tamagui", "cloudflare", "extractor", "tests", "**/*.test.mjs", "scripts/rehearse-news-cutover.mjs"]
 }

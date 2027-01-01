@@ -19,8 +19,9 @@ export default function AccountGate({ children, feature, fill = false, enabled =
   return <View style={[styles.root, fill ? styles.fill : styles.inline]}>
     {Platform.OS === 'web' ? <div inert aria-hidden="true" style={{ filter: 'blur(5px)', pointerEvents: 'none',
       userSelect: 'none', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, width: '100%' }}>{children}</div>
+      : Platform.OS === 'android' ? null
       : <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.nativePreview}>{children}</View>}
-    <ScrollView style={styles.veil} contentContainerStyle={styles.veilContent}>
+    <ScrollView style={[styles.veil, Platform.OS === 'android' && (fill ? styles.androidFill : styles.androidInline)]} contentContainerStyle={styles.veilContent}>
       <View style={[styles.panel, !fill && styles.compact]} accessibilityLabel={`${feature} requires an account`}>
         {loading || accountLoading ? <ActivityIndicator color={colors.primary} accessibilityLabel="Checking your account" /> : <>
           {fill ? <View style={styles.icon}><LockKeyhole size={24} color={colors.primary} /></View> : null}
@@ -42,6 +43,9 @@ const styles = StyleSheet.create({
   root: { position: 'relative', minWidth: 0, overflow: 'hidden', borderRadius: radii.lg },
   fill: { flex: 1, minHeight: 0 },
   inline: { minHeight: 190, marginVertical: 12 },
+  // Keep locked controls unmounted. Inline gates grow with wrapped text and buttons.
+  androidFill: { backgroundColor: '#F6F7F9' },
+  androidInline: { position: 'relative', backgroundColor: '#F6F7F9' },
   nativePreview: { flex: 1, opacity: 0.15 },
   veil: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(246,247,249,0.48)' },
   veilContent: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },

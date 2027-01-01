@@ -7,7 +7,14 @@ type Env = { ASSETS: Fetcher; ACCOUNT_APP?: Fetcher } & ({ PUBLISHED_DB: D1Datab
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const pathname = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    if (url.hostname === 'www.voicepulse.us') {
+      url.protocol = 'https:';
+      url.hostname = 'voicepulse.us';
+      url.port = '';
+      return Response.redirect(url.toString(), 308);
+    }
+    const pathname = url.pathname;
     if (!env.ACCOUNT_APP && (pathname === '/helper' || pathname === '/helper/')) {
       return new Response(null, {
         status: 302,

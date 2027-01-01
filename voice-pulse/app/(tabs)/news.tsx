@@ -1,8 +1,8 @@
 import { useInterests } from '../../lib/interest-context';
 import { rankTopics } from '../../lib/interests';
 import type { ReactNode } from 'react';
-import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Carousel } from '../../components/Carousel';
 import { c, Choices, CivicTitle, Headline, ResultLink, SearchField, useColumns } from '../../components/CivicLayout';
@@ -13,7 +13,11 @@ import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnable
 import { dashboard as d } from '../../theme';
 import type { Article, NewsFeed } from '../../types';
 
-export default function NewsScreen({ embedded = false, header }: { embedded?: boolean; header?: ReactNode } = {}) {
+export default function NewsScreen({ embedded = false, active = true, header }: {
+  embedded?: boolean;
+  active?: boolean;
+  header?: ReactNode;
+} = {}) {
   const router = useRouter();
   const [feed, setFeed] = useState<NewsFeed | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -36,27 +40,30 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setVisibleCount(20), [query, category, sort]);
 
-  useEffect(() => {
-    let active = true;
-    // Clear state for the new asynchronous load so stale records are not shown as current.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+  useFocusEffect(useCallback(() => {
+    if (!active) return;
+    let current = true;
     setLoading(true);
     setError(false);
     void getNews()
-      .then((result) => { if (active) setFeed(result); })
+      .then(result => { if (current) setFeed(result); })
       .catch(async (cause: unknown) => {
         const fallback = await getCachedNews(cause);
-        if (active) {
+        if (current) {
           setFeed(fallback);
           setError(true);
         }
       })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => { if (current) setLoading(false); });
     if (newsReviewEnabled) {
-      void canReviewNews().then((result) => { if (active) setReviewer(result); }).catch(() => undefined);
+      void canReviewNews()
+        .then(result => { if (current) setReviewer(result); })
+        .catch(() => { if (current) setReviewer(false); });
     }
-    return () => { active = false; };
-  }, [refresh]);
+    return () => { current = false; };
+    // An explicit refresh invalidates the current load while this route is focused.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, refresh]));
 
   const updated = formatNewsDate(feed?.lastUpdatedAt, 'America/Chicago');
   const retry = () => setRefresh((value) => value + 1);
@@ -90,7 +97,7 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
           ? 'Showing the last loaded stories. The feed could not refresh.' : 'The news feed is unavailable.'}</Text>
         <Button onPress={retry}>Try again</Button>
       </View>}
-      {loading && !feed && <Text accessibilityLiveRegion="polite" style={d.caption}>Loading news…</Text>}
+      {loading && <Text accessibilityLiveRegion="polite" style={d.caption}>{feed ? 'Refreshing news…' : 'Loading news…'}</Text>}
       {!loading && !error && !feed?.articles.length && <View style={[c.panel, c.content]}>
         <Text style={d.section}>No stories have been published yet.</Text>
         <Button onPress={retry}>Refresh news</Button>

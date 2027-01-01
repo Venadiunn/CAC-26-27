@@ -43,6 +43,56 @@ async function generate(target, overrides = {}) {
   }
 }
 
+test('public domain mappings are opt-in and limited to the production public Worker', async () => {
+  const production = { VOICE_PULSE_STAGING: 'false', VOICE_PULSE_AI_EVALUATION: 'false' };
+  const ordinary = await generate('public', production);
+  assert.equal(ordinary.status, 0, ordinary.stderr);
+  assert.equal(ordinary.config.routes, undefined);
+  const enabled = await generate('public', { ...production, VOICE_PULSE_PUBLIC_DOMAINS: 'true' });
+  assert.equal(enabled.status, 0, enabled.stderr);
+  assert.deepEqual(enabled.config.routes, [
+    { pattern: 'voicepulse.us', custom_domain: true },
+    { pattern: 'www.voicepulse.us', custom_domain: true },
+  ]);
+  assert.equal(enabled.config.assets.run_worker_first, true);
+  assert.deepEqual(enabled.config.services, [{ binding: 'ACCOUNT_APP', service: 'voice-pulse-helper' }]);
+  const staging = await generate('public', { VOICE_PULSE_AI_EVALUATION: 'false', VOICE_PULSE_PUBLIC_DOMAINS: 'true' });
+  assert.equal(staging.status, 0, staging.stderr);
+  assert.equal(staging.config.routes, undefined);
+  const review = await generate('review', { ...production, VOICE_PULSE_PUBLIC_DOMAINS: 'true' });
+  assert.equal(review.status, 0, review.stderr);
+  assert.equal(review.config.routes, undefined);
+  assert.equal(review.config.env.pilot.routes, undefined);
+  const inference = await generate('inference', { ...production, VOICE_PULSE_PUBLIC_DOMAINS: 'true' });
+  assert.equal(inference.status, 0, inference.stderr);
+  assert.equal(inference.config.routes, undefined);
+  assert.equal(inference.config.workers_dev, false);
+});
+
+test('production reviewer has a dedicated protected hostname and isolated bindings', async () => {
+  const options = {
+    VOICE_PULSE_STAGING: 'false', VOICE_PULSE_AI_EVALUATION: 'false',
+    VOICE_PULSE_PRODUCTION_REVIEW: 'true', VOICE_PULSE_ENABLE_INGESTION: 'true',
+  };
+  const { status, stderr, config } = await generate('review', options);
+  assert.equal(status, 0, stderr);
+  const review = config.env.pilot;
+  assert.equal(review.name, 'voice-pulse-review');
+  assert.equal(review.workers_dev, false);
+  assert.equal(review.preview_urls, false);
+  assert.deepEqual(review.routes, [{ pattern: 'review.voicepulse.us', custom_domain: true }]);
+  assert.deepEqual(review.d1_databases.map(db => db.database_name), ['voice-pulse-editorial', 'voice-pulse-approved']);
+  assert.equal(review.queues.consumers[0].dead_letter_queue, 'voice-pulse-news-dead-letter');
+  assert(review.triggers.crons.includes('*/2 * * * *'));
+  assert(review.triggers.crons.includes('0 */2 * * *'));
+  assert.equal(review.vars.LIVE_AI_ENABLED, 'false');
+
+  const wrongTarget = await generate('public', options);
+  assert.notEqual(wrongTarget.status, 0);
+  const legacy = await generate('review', { ...options, VOICE_PULSE_DB_ID: ids[2] });
+  assert.notEqual(legacy.status, 0);
+});
+
 test('evaluation inference reuses the Helper quota and only its dedicated approved database', async () => {
   const { status, stderr, config } = await generate('inference');
   assert.equal(status, 0, stderr);
