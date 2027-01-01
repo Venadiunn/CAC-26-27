@@ -21,7 +21,7 @@ export default function ForgotPasswordScreen() {
     finally { setBusy(false); }
   };
   return <AccountForm title="Reset your password"
-    description="Enter the email address linked to your account. If an account exists, we’ll send a password-reset code. Gmail and other email providers are supported."
+    description="Enter the email address linked to your account. If an account exists, we’ll send a password-reset code."
     error={error}>
     <TextInput label="Account email address" accessibilityLabel="Password reset email address" value={email}
       onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />

@@ -1,14 +1,17 @@
+import { useInterests } from '../../lib/interest-context';
+import { rankTopics } from '../../lib/interests';
 import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import { Search } from 'lucide-react-native';
-import { Button, Card, Chip, Text, TextInput } from '../../components/ui';
+import { Carousel } from '../../components/Carousel';
+import { c, Choices, CivicTitle, Headline, ResultLink, SearchField, useColumns } from '../../components/CivicLayout';
+import { Button, Text } from '../../components/ui';
 import { selectNews, type NewsSort } from '../../data/news-catalogue';
 import { aiMode } from '../../services/ai';
 import { canReviewNews, formatNewsDate, getCachedNews, getNews, newsReviewEnabled } from '../../services/news';
-import { colors, layout, radii, spacing } from '../../theme';
-import type { NewsFeed } from '../../types';
+import { dashboard as d } from '../../theme';
+import type { Article, NewsFeed } from '../../types';
 
 export default function NewsScreen({ embedded = false, header }: { embedded?: boolean; header?: ReactNode } = {}) {
   const router = useRouter();
@@ -19,10 +22,15 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
   const [reviewer, setReviewer] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const [sort, setSort] = useState<NewsSort>('newest');
+  const { selected } = useInterests();
+  const [order, setOrder] = useState<NewsSort | 'interests'>('newest');
+  const sort = order === 'interests' && !selected.length ? 'newest' : order;
   const [visibleCount, setVisibleCount] = useState(20);
   const [showTopics, setShowTopics] = useState(false);
-  const articles = useMemo(() => selectNews(feed?.articles ?? [], query, category, sort), [feed, query, category, sort]);
+  const articles = useMemo(() => {
+    const matches = selectNews(feed?.articles ?? [], query, category, sort === 'interests' ? 'newest' : sort);
+    return rankTopics(matches, story => story.tags, selected, [], sort !== 'interests' || !!query.trim() || !!category);
+  }, [feed, query, category, sort, selected]);
   const categories = useMemo(() => [...new Set(feed?.articles.flatMap((article) => article.tags) ?? [])].sort(), [feed]);
   // Clear state for the new asynchronous load so stale records are not shown as current.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -52,96 +60,81 @@ export default function NewsScreen({ embedded = false, header }: { embedded?: bo
 
   const updated = formatNewsDate(feed?.lastUpdatedAt, 'America/Chicago');
   const retry = () => setRefresh((value) => value + 1);
-  return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={[styles.content, embedded && { paddingTop: 0 }]}
-      refreshControl={<RefreshControl refreshing={loading} onRefresh={retry} />}
-    >
+  const [showAll, setShowAll] = useState(false);
+  const wide = useColumns();
+  const featured = !showAll && !query.trim() && !category && sort === 'newest' ? articles.slice(0, 3) : [];
+  const remaining = articles.slice(featured.length, visibleCount);
+  const open = (id: string) => router.push({ pathname: '/story/[id]', params: { id } });
+  const credit = (story: Article) => [story.sourceName, formatNewsDate(story.publishedAt)].filter(Boolean).join(' · ');
+  return <ScrollView style={c.page} keyboardShouldPersistTaps="handled"
+    refreshControl={<RefreshControl refreshing={loading} onRefresh={retry} />}>
+    <View style={c.wrap}>
       {header}
-      <View style={styles.inner}>
-        <Text variant={embedded ? 'titleMedium' : 'headlineMedium'} style={styles.heading}>Civic news</Text>
-        <Text style={styles.meta}>Reviewed civic updates from across Missouri.</Text>
-        {aiMode === 'fixture' ? <Text style={styles.meta}>This preview contains sample stories for testing.</Text> : null}
-        {updated ? <Text style={styles.meta}>Last published update {updated}</Text> : null}
-        <TextInput placeholder="Search news, places or publishers" accessibilityLabel="Search civic news" value={query} onChangeText={setQuery}
-          left={<TextInput.Icon icon={(props) => <Search {...props} />} />}
-          placeholderTextColor={colors.muted} style={styles.search} autoCorrect={false} returnKeyType="search" />
-        <View style={styles.controls}>
-          <Button mode={category ? 'contained' : 'outlined'} accessibilityState={{ expanded: showTopics, selected: Boolean(category) }} onPress={() => setShowTopics((value) => !value)}>{showTopics ? 'Hide topics' : category ? `Topic: ${category}` : 'Filter topics'}</Button>
-        </View>
-        {showTopics ? <View style={styles.controls}>
-          <Chip showSelectedCheck={false} selected={!category} style={!category ? styles.selectedChip : styles.chip}
-            textStyle={!category ? styles.selectedChipText : styles.chipText} onPress={() => setCategory('')}>All topics</Chip>
-          {categories.map((topic) => <Chip showSelectedCheck={false} key={topic} selected={category === topic}
-            style={category === topic ? styles.selectedChip : styles.chip} textStyle={category === topic ? styles.selectedChipText : styles.chipText}
-            onPress={() => setCategory(topic)}>{topic}</Chip>)}
-        </View> : null}
-        <Text style={styles.meta}>Sort stories</Text>
-        <View style={styles.controls}>
-          {([['newest', 'Newest'], ['oldest', 'Oldest'], ['title', 'Title A–Z']] as const).map(([value, label]) => (
-            <Chip showSelectedCheck={false} key={value} selected={sort === value} style={sort === value ? styles.selectedChip : styles.chip}
-              textStyle={sort === value ? styles.selectedChipText : styles.chipText} onPress={() => setSort(value)}>{label}</Chip>
-          ))}
-        </View>
-        {feed ? <Text accessibilityLiveRegion="polite" style={styles.meta}>{articles.length} of {feed.articles.length} stories{query.trim() ? ` matching “${query.trim()}”` : ''}</Text> : null}
-        {feed?.articles.length ? <Text style={styles.meta}>Dates refer to the original publication. Older notices may describe past events or closed application periods.</Text> : null}
-        {reviewer ? <Button onPress={() => router.push('/review')}>Review incoming stories</Button> : null}
-        {error ? (
-          <Card style={styles.card}>
-            <Card.Content>
-              <Text accessibilityRole="alert" style={styles.meta}>
-                {feed?.articles.length ? 'Showing the last loaded stories. The feed could not refresh.' : 'The news feed is unavailable.'}
-              </Text>
-              <Button onPress={retry}>Try again</Button>
-            </Card.Content>
-          </Card>
-        ) : null}
-        {loading && !feed ? <Text accessibilityLiveRegion="polite" style={styles.meta}>Loading news…</Text> : null}
-        {!loading && !error && !feed?.articles.length ? (
-          <Card style={styles.card}>
-            <Card.Content>
-              <Text style={styles.heading}>No stories have been published yet.</Text>
-              <Button onPress={retry}>Refresh news</Button>
-            </Card.Content>
-          </Card>
-        ) : null}
-        {!loading && Boolean(feed?.articles.length) && !articles.length ? <View>
-          <Text style={styles.heading}>No stories match your search.</Text>
-          <Button onPress={() => { setQuery(''); setCategory(''); }}>Clear search and topic</Button>
-        </View> : null}
-        {articles.slice(0, visibleCount).map((article) => (
-          <Card
-            key={article.id}
-            style={styles.card}
-            onPress={() => router.push({ pathname: '/story/[id]', params: { id: article.id } })}
-          >
-            <Card.Content>
-              <Text variant="titleMedium" style={styles.heading}>{article.title}</Text>
-              <Text style={styles.meta}>{[article.sourceName, formatNewsDate(article.publishedAt)].filter(Boolean).join(' · ')}</Text>
-              {article.tags.length ? <Text style={styles.meta}>{article.tags.join(' · ')}</Text> : null}
-              {article.summary || article.excerpt ? <Text numberOfLines={3} style={styles.meta}>{article.summary || article.excerpt}</Text> : null}
-            </Card.Content>
-          </Card>
-        ))}
-        {articles.length > visibleCount ? <Button mode="outlined" onPress={() => setVisibleCount((count) => count + 20)}>Show more stories ({articles.length - visibleCount} remaining)</Button> : null}
+      {!embedded && <CivicTitle title="Civic news" label="Missouri" />}
+      <Text style={[d.caption, c.center]}>{aiMode === 'fixture' ? 'This preview contains sample stories for testing.' : 'Reviewed civic updates from across Missouri.'}
+        {updated ? ` Last published update ${updated}.` : ''}</Text>
+      <SearchField label="Search civic news" placeholder="Search news, places or publishers" value={query} onChange={setQuery} />
+      <View style={[c.actions, c.centeredRow]}>
+        <Choices label="Sort stories" wrap options={[[ 'newest', 'Newest' ], [ 'oldest', 'Oldest' ], [ 'title', 'Title A–Z' ],
+          ...(selected.length && !query.trim() && !category ? [['interests', 'For you'] as const] : [])] as const}
+          value={sort === 'interests' && (query.trim() || category) ? 'newest' : sort} onSelect={setOrder} />
+        <Button mode={category ? 'contained' : 'outlined'} accessibilityState={{ expanded: showTopics }}
+          onPress={() => setShowTopics(value => !value)}>{showTopics ? 'Hide topics' : category ? `Topic: ${category}` : 'Filter topics'}</Button>
+        <Button disabled={loading} onPress={retry}>Refresh</Button>
       </View>
-    </ScrollView>
-  );
+      {showTopics && <Choices label="News topics" wrap options={[['', 'All topics'], ...categories.map(t => [t, t] as const)]}
+        value={category} onSelect={setCategory} />}
+      {reviewer && <Button onPress={() => router.push('/review')}>Review incoming stories</Button>}
+      {error && <View style={[c.panel, c.content]}>
+        <Text accessibilityRole="alert" style={c.summary}>{feed?.articles.length
+          ? 'Showing the last loaded stories. The feed could not refresh.' : 'The news feed is unavailable.'}</Text>
+        <Button onPress={retry}>Try again</Button>
+      </View>}
+      {loading && !feed && <Text accessibilityLiveRegion="polite" style={d.caption}>Loading news…</Text>}
+      {!loading && !error && !feed?.articles.length && <View style={[c.panel, c.content]}>
+        <Text style={d.section}>No stories have been published yet.</Text>
+        <Button onPress={retry}>Refresh news</Button>
+      </View>}
+      {!!feed?.articles.length && <>
+        <View style={c.actions}>
+          <Text style={[d.section, { marginRight: 'auto' }]} accessibilityRole="header">{featured.length ? 'In the news' : 'Stories'}</Text>
+          <Text accessibilityLiveRegion="polite" style={d.caption}>
+            {articles.length} of {feed.articles.length} stories{query.trim() ? ` matching “${query.trim()}”` : ''}
+          </Text>
+          {!query.trim() && !category && sort === 'newest' &&
+            <Button onPress={() => setShowAll(value => !value)}>{showAll ? 'Show featured' : 'View all stories'}</Button>}
+        </View>
+        <Text style={d.caption}>Dates show original publication. Older notices may describe past events or closed applications.</Text>
+      </>}
+      {!loading && !!feed?.articles.length && !articles.length && <View style={[c.panel, c.content]}>
+        <Text style={d.section}>No stories match your search.</Text>
+        <Button onPress={() => { setQuery(''); setCategory(''); }}>Clear search and topic</Button>
+      </View>}
+      {!!featured.length && <View style={[c.panel, styles.feature]}>
+        <Carousel label="featured story" items={featured} title={story => story.title} renderItem={story =>
+          <View style={styles.lead}>
+            <Text style={[c.label, c.center]}>{credit(story)}</Text>
+            <Headline centered>{story.title}</Headline>
+            {!!(story.summary || story.excerpt) && <Text style={[c.summary, c.center]} numberOfLines={3}>{story.summary || story.excerpt}</Text>}
+            <View style={[c.actions, c.centeredRow]}>
+              <Button mode="contained" buttonColor={d.red} onPress={() => open(story.id)}>Read story</Button>
+              <Text style={d.caption}>{story.tags.join(' · ')}</Text>
+            </View>
+          </View>} />
+      </View>}
+      {!!featured.length && !!remaining.length && <Text accessibilityRole="header" style={d.section}>More stories</Text>}
+      <View style={c.grid}>
+        {remaining.map(story => <ResultLink key={story.id} label={credit(story)} title={story.title} wide={wide}
+          summary={story.summary || story.excerpt} meta={story.tags.join(' · ')} onPress={() => open(story.id)} />)}
+      </View>
+      {articles.length > visibleCount && <Button mode="outlined" onPress={() => setVisibleCount(count => count + 20)}>
+        Show more stories ({articles.length - visibleCount} remaining)
+      </Button>}
+    </View>
+  </ScrollView>;
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  content: { paddingVertical: spacing.lg },
-  inner: { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center', paddingHorizontal: spacing.md, gap: spacing.sm },
-  heading: { color: colors.text, fontWeight: '700' },
-  meta: { color: colors.muted, lineHeight: 22 },
-  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: { backgroundColor: colors.surfaceAlt },
-  selectedChip: { backgroundColor: colors.primary },
-  chipText: { color: colors.text },
-  selectedChipText: { color: colors.onPrimary },
-  search: { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1,
-    borderRadius: radii.lg, paddingHorizontal: spacing.md, minHeight: 50, fontSize: 16 },
-  card: { marginTop: spacing.xs, backgroundColor: colors.surface, borderRadius: radii.lg, borderColor: colors.border, borderWidth: 1 },
+  feature: { overflow: 'hidden', borderTopWidth: 4, borderTopColor: d.red },
+  lead: { padding: 16, gap: 10, width: '100%', maxWidth: 820, alignSelf: 'center' },
 });

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import AccountGate from '../../components/AccountGate';
 import { useAuth } from '../../lib/auth-context';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, IconButton, Text, TextInput } from '../../components/ui';
-import { Landmark, Megaphone, MessageCircle, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Landmark, Megaphone, RotateCcw, ScrollText, Send, Users, X } from 'lucide-react-native';
+import { c, CivicTitle, Headline } from '../../components/CivicLayout';
 import AiResponseDetails from '../../components/AiResponseDetails';
 import FormattedAiResponse from '../../components/FormattedAiResponse';
 import { HelperPending, ResponseFade, useHelperMotionAllowed } from '../../components/HelperResponseMotion';
@@ -12,7 +12,7 @@ import DetailSelector from '../../components/DetailSelector';
 import type { DetailLevel } from '../../lib/ai-detail';
 import { aiMode, aiNotice, askCivicHelper, liveAiEnabled } from '../../services/ai';
 import { ApiError } from '../../services/client-api';
-import { colors, layout, radii, shadows, spacing } from '../../theme';
+import { colors, dashboard as d } from '../../theme';
 import type { AskCompanionResponse } from '../../types';
 
 type HelperMessage = {
@@ -50,11 +50,9 @@ function CivicHelperConversation() {
       window.location.replace('https://helper.voicepulse.us/helper');
     }
   }, []);
-  const insets = useSafeAreaInsets();
+  const conversation = useRef<ComponentRef<typeof ScrollView>>(null);
   const motionAllowed = useHelperMotionAllowed();
-  const conversationScroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const followConversation = useRef(true);
-  const scrollToLatestQuestion = useRef(false);
+  const lastShown = useRef<string | null>(null);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<HelperMessage[]>([]);
 
@@ -70,8 +68,6 @@ function CivicHelperConversation() {
     }
 
     const now = new Date();
-    followConversation.current = true;
-    scrollToLatestQuestion.current = true;
     const userMessage: HelperMessage = { id: `${now.getTime()}-user`, role: 'user', text, time: formatTime(now) };
     setMessages((current) => {
       const next = [...current, userMessage];
@@ -114,45 +110,20 @@ function CivicHelperConversation() {
     >
       <View style={styles.innerWidth}>
         <ScrollView
-          ref={conversationScroll}
+          ref={conversation}
           style={styles.conversation}
-          contentContainerStyle={styles.conversationContent}
+          contentContainerStyle={[styles.conversationContent, !messages.length && styles.welcome]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          scrollEventThrottle={32}
-          onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
-            followConversation.current = contentSize.height - contentOffset.y - layoutMeasurement.height < 72;
-          }}
-          onContentSizeChange={() => {
-            if (scrollToLatestQuestion.current || (sending && followConversation.current)) {
-              scrollToLatestQuestion.current = false;
-              conversationScroll.current?.scrollToEnd({ animated: false });
-            }
-          }}
         >
-        <View style={styles.header}>
-          <View style={styles.headerIcon}>
-            <MessageCircle size={26} color={colors.primary} />
-          </View>
-          <View style={styles.headerText}>
-            <View style={styles.titleRow}>
-              <Text variant="headlineSmall" style={styles.heading}>Civic Helper</Text>
-              <View style={styles.statusChip}>
-                <Text style={styles.statusChipText}>{aiMode === 'pilot' ? 'AI pilot' : 'Preview'}</Text>
-              </View>
-            </View>
-            <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'AI answers are available in the invite-only pilot.'}</Text>
-            {!liveAiEnabled ? <Button mode="contained" onPress={() => void Linking.openURL('https://helper.voicepulse.us/helper')}>Open AI Civic Helper</Button> : null}
-          </View>
-        </View>
-
-
+          <CivicTitle label={aiMode === 'pilot' ? 'AI pilot' : 'Preview'} title="Civic Helper" />
+          <Text style={styles.subtitle}>{liveAiEnabled ? aiNotice : 'AI answers are available in the invite-only pilot.'}</Text>
+          {!liveAiEnabled && <Button mode="outlined" onPress={() => void Linking.openURL('https://helper.voicepulse.us/helper')}>Open AI Civic Helper</Button>}
           {messages.length === 0 ? (
             <Card style={styles.emptyCard}>
               <Card.Content style={styles.emptyContent}>
-                <Text variant="titleLarge" style={styles.emptyTitle}>{liveAiEnabled ? 'Ask a civic question' : 'Preview a civic question'}</Text>
-                <Text style={styles.emptyText}>Choose a suggested question or type your own.</Text>
-                <Text style={styles.suggestionLabel}>Sample questions</Text>
+                <Headline compact centered>{liveAiEnabled ? 'Ask a civic question' : 'Preview a civic question'}</Headline>
+                <Text style={[c.summary, c.center]}>Select a question to edit it before sending, or write your own.</Text>
                 <View style={styles.suggestionGrid}>
                   {suggestions.map(({ label, Icon }) => (
                     <Pressable
@@ -167,13 +138,17 @@ function CivicHelperConversation() {
                     </Pressable>
                   ))}
                 </View>
-                {liveAiEnabled ? null : <Text style={styles.prototypeNote}>Suggestions fill the composer below.</Text>}
+
               </Card.Content>
             </Card>
           ) : (
             <>
               {messages.map((message) => (
-                <View key={message.id} style={message.role === 'user' ? styles.userRow : styles.noticeRow}>
+                <View key={message.id} onLayout={({ nativeEvent }) => {
+                  if (message.id !== messages[messages.length - 1]?.id || lastShown.current === message.id) return;
+                  lastShown.current = message.id;
+                  conversation.current?.scrollTo({ y: Math.max(0, nativeEvent.layout.y - 12), animated: false });
+                }} style={message.role === 'user' ? styles.userRow : styles.noticeRow}>
                   <View style={message.role === 'user' ? styles.userBubble : styles.noticeBubble}>
                     {message.role === 'notice' ? <Text style={styles.noticeLabel}>CIVIC HELPER</Text> : null}
                     {message.role === 'user' ? <Text style={styles.userText}>{message.text}</Text>
@@ -196,8 +171,8 @@ function CivicHelperConversation() {
           )}
         </ScrollView>
 
-        <View style={[styles.composerArea, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
-          <View style={styles.composerTools}>
+        <View style={styles.composerArea}>
+          <View style={[styles.composerTools, !messages.length && c.centeredRow]}>
           {liveAiEnabled ? <Button compact accessibilityState={{ expanded: showOptions }} onPress={() => setShowOptions((value) => !value)}>Response options</Button> : null}
           {messages.length > 0 ? (
             <Pressable
@@ -221,9 +196,10 @@ function CivicHelperConversation() {
               onChangeText={setDraft}
               maxLength={2_000}
               multiline
+              numberOfLines={Platform.OS === 'web' && !draft ? 1 : undefined}
               accessibilityLabel="Civic question message input"
               style={styles.input}
-              contentStyle={{ minHeight: 48, maxHeight: 104 }}
+              contentStyle={{ minHeight: 44, maxHeight: 104, paddingVertical: 10, textAlignVertical: 'center' }}
               outlineColor={colors.border}
               activeOutlineColor={colors.primary}
               right={draft ? (
@@ -248,243 +224,31 @@ function CivicHelperConversation() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  innerWidth: {
-    flex: 1,
-    minHeight: 0,
-    minWidth: 0,
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.md,
-    paddingTop: 18,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  headerIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    flexShrink: 0,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerText: {
-    flex: 1,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  heading: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  statusChip: {
-    backgroundColor: colors.background,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  statusChipText: {
-    color: colors.primary,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  subtitle: {
-    marginTop: 6,
-    color: colors.textSoft,
-    lineHeight: 21,
-    maxWidth: 560,
-  },
-  conversation: {
-    flex: 1,
-    minHeight: 0,
-  },
-  conversationContent: {
-    paddingBottom: spacing.md,
-  },
-  emptyCard: {
-    borderRadius: radii.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    ...shadows.card,
-  },
-  emptyContent: {
-    alignItems: 'stretch',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.md,
-  },
-  emptyIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: radii.pill,
-    backgroundColor: colors.secondarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.md,
-  },
-  emptyTitle: {
-    color: colors.text,
-    fontWeight: '700',
-    textAlign: 'left',
-    lineHeight: 30,
-    maxWidth: 460,
-  },
-  emptyText: {
-    marginTop: 0,
-    color: colors.textSoft,
-    lineHeight: 21,
-    textAlign: 'left',
-    maxWidth: 480,
-  },
-  suggestionLabel: {
-    marginTop: spacing.xs,
-    marginBottom: 0,
-    color: colors.muted,
-    fontSize: 11,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-  },
-  suggestionGrid: {
-    flexDirection: 'column',
-    alignSelf: 'stretch',
-    gap: spacing.sm,
-  },
-  suggestionChip: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
-    borderRadius: radii.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    width: '100%',
-    minWidth: 0,
-  },
-  suggestionChipPressed: {
-    backgroundColor: colors.background,
-  },
-  suggestionText: {
-    color: colors.text,
-    fontWeight: '600',
-    lineHeight: 19,
-    flexShrink: 1,
-  },
-  prototypeNote: {
-    marginTop: spacing.lg,
-    color: colors.subtle,
-    fontSize: 12,
-    lineHeight: 18,
-    textAlign: 'center',
-    maxWidth: 420,
-  },
-  userRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginBottom: spacing.sm,
-  },
-  noticeRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginBottom: spacing.sm,
-  },
-  userBubble: {
-    maxWidth: '85%',
-    backgroundColor: colors.primary,
-    borderRadius: radii.lg,
-    borderBottomRightRadius: radii.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
-  },
-  userText: {
-    color: colors.onPrimary,
-    lineHeight: 21,
-  },
-  userTime: {
-    marginTop: 4,
-    color: colors.borderStrong,
-    fontSize: 10,
-    alignSelf: 'flex-end',
-  },
-  noticeBubble: {
-    maxWidth: '85%',
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    borderBottomLeftRadius: radii.sm,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
-    ...shadows.card,
-  },
-  noticeLabel: {
-    color: colors.secondary,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-    marginBottom: 4,
-  },
-  noticeText: {
-    color: colors.textSoft,
-    lineHeight: 21,
-  },
-  noticeTime: {
-    marginTop: 4,
-    color: colors.subtle,
-    fontSize: 10,
-  },
-  composerArea: {
-    paddingTop: spacing.xs,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    backgroundColor: colors.background,
-  },
-  newConversation: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.xs,
-    marginBottom: 0,
-    paddingHorizontal: spacing.sm,
-    borderRadius: radii.sm,
-    backgroundColor: 'transparent',
-  },
-  newConversationText: {
-    color: colors.primary,
-    fontWeight: '600',
-    fontSize: 13,
-  },
-  composer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: spacing.sm,
-  },
-  composerTools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs, marginBottom: spacing.xs },
-  input: {
-    flex: 1,
-    maxHeight: 140,
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-  },
+  container: c.page,
+  innerWidth: { flex: 1, minHeight: 0, width: '100%', maxWidth: 860, alignSelf: 'center' },
+  conversation: { flex: 1, minHeight: 0 },
+  conversationContent: { padding: 16, gap: 12 },
+  welcome: { flexGrow: 1, justifyContent: 'center' },
+  subtitle: { ...c.summary, textAlign: 'center' },
+  emptyCard: { ...c.panel, ...c.rule },
+  emptyContent: { padding: 16, gap: 10 },
+  suggestionGrid: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  suggestionChip: { flexGrow: 1, flexBasis: 300, flexShrink: 1, maxWidth: '100%', flexDirection: 'row', minHeight: 58,
+    borderWidth: 1, borderColor: d.stroke, borderRadius: 8, alignItems: 'center', gap: 12, padding: 12 },
+  suggestionChipPressed: { backgroundColor: colors.surfaceAlt },
+  suggestionText: { color: d.navy, fontSize: 15, fontWeight: '600', flexShrink: 1 },
+  userRow: { alignItems: 'flex-end' },
+  noticeRow: { alignItems: 'flex-start' },
+  userBubble: { backgroundColor: d.navy, borderRadius: 14, borderBottomRightRadius: 3, maxWidth: '90%', padding: 14, gap: 6 },
+  userText: { color: colors.surface, lineHeight: 24 },
+  userTime: { ...d.caption, color: '#DDE9FD', alignSelf: 'flex-end' },
+  noticeBubble: { ...c.panel, padding: 16, gap: 8, maxWidth: '100%', borderBottomLeftRadius: 3 },
+  noticeLabel: c.label,
+  noticeTime: d.caption,
+  composerArea: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: d.stroke, padding: 12, paddingHorizontal: 16, gap: 4 },
+  newConversation: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 },
+  newConversationText: { color: d.icon, fontSize: 14, fontWeight: '600', flexShrink: 1 },
+  composer: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  composerTools: { ...c.actions, justifyContent: 'space-between' },
+  input: { flex: 1, borderRadius: 10, minHeight: 52 },
 });

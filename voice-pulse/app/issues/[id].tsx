@@ -2,6 +2,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Card, Chip, Text } from '../../components/ui';
+import { c, Headline } from '../../components/CivicLayout';
 import BackButton from '../../components/BackButton';
 import { issueClaimStatus } from '../../data/issue-claims';
 import { getSavedIssues, removeSavedIssue, saveIssue } from '../../lib/storage';
@@ -11,7 +12,7 @@ import { requestApi } from '../../services/client-api';
 import type { IssueRecord } from '../../services/issues';
 import { formatNewsDate } from '../../services/news';
 import type { Article } from '../../types';
-import { colors, layout, radii, shadows, spacing } from '../../theme';
+import { colors, dashboard as d } from '../../theme';
 
 export default function IssueDetailScreen() {
   const router = useRouter();
@@ -93,8 +94,8 @@ export default function IssueDetailScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.innerWidth}>
         <BackButton />
-        <Text variant="headlineMedium" style={styles.heading}>{issue.title}</Text>
-        <Text style={styles.category}>{issue.category}</Text>
+        <Text style={c.label}>{issue.category}</Text>
+        <Headline>{issue.title}</Headline>
         <Text style={styles.caption}>{source === 'cached' ? 'Saved catalog copy · ' : ''}
           {issue.claims?.length ? 'Source checks are shown for each claim' : 'Awaiting individual verification'}</Text>
         {source === 'cached' ? <Text accessibilityLiveRegion="polite" style={styles.caption}>
@@ -103,7 +104,7 @@ export default function IssueDetailScreen() {
         </Text> : null}
 
         <View style={styles.actionRow}>
-          <Button mode="contained" buttonColor={saved ? colors.secondary : colors.primary} onPress={() => void toggleSave()} style={styles.primaryButton}>
+          <Button mode="contained" buttonColor={saved ? d.red : d.navy} onPress={() => void toggleSave()} style={styles.primaryButton}>
             {saved ? 'Saved issue' : 'Save issue'}
           </Button>
           <Button mode="outlined" onPress={() => router.push({ pathname: '/companion', params: { issueId: issue.id, question: issue.title, feature: 'explain' } })} style={styles.secondaryButton}>
@@ -112,9 +113,9 @@ export default function IssueDetailScreen() {
         </View>
         {storageError ? <Text accessibilityRole="alert" style={styles.error}>{storageError}</Text> : null}
 
-        <Card style={styles.card}>
+        <Card style={[styles.card, c.rule]}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Overview</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Overview</Text>
             <Text style={styles.bodyText}>{issue.summary}</Text>
             {issue.claims?.length ? <Text style={styles.caption}>Read the individually reviewed claims below for sourced details and check dates.</Text>
               : <Text style={styles.caption}>This is a topic overview. Individual factual claims have not yet been reviewed.</Text>}
@@ -131,10 +132,18 @@ export default function IssueDetailScreen() {
           </Card.Content>
         </Card>
 
+        <Button
+          mode="contained" buttonColor={d.red}
+          onPress={() => router.push({ pathname: '/advocacy', params: { issueId: issue.id } })}
+          style={styles.draftButton}
+        >
+          Draft a message to an official
+        </Button>
+
         {related?.issueId === issue.id && related.stories.length ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
-              <Text variant="titleMedium" style={styles.sectionTitle}>Related Civic News</Text>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>Related Civic News</Text>
               {related.stories.map((story) => (
                 <View key={story.id}>
                   <Button mode="outlined" onPress={() => router.push({ pathname: '/story/[id]', params: { id: story.id } })}>{story.title}</Button>
@@ -148,7 +157,7 @@ export default function IssueDetailScreen() {
         {issue.claims?.length ? (
           <Card style={styles.card}>
             <Card.Content style={styles.cardContent}>
-              <Text variant="titleMedium" style={styles.sectionTitle}>Reviewed claims</Text>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>Reviewed claims</Text>
               {issue.claims.map((claim) => {
                 const status = issueClaimStatus(claim);
                 return (
@@ -174,7 +183,7 @@ export default function IssueDetailScreen() {
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Questions to investigate</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Questions to investigate</Text>
             {issue.policyQuestions.map((question) => (
               <Text key={question} style={styles.listItem}>• {question}</Text>
             ))}
@@ -183,7 +192,7 @@ export default function IssueDetailScreen() {
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Government levels</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Government levels</Text>
             <View style={styles.chipRow}>
               {issue.governmentLevels.length > 0 ? (
                 issue.governmentLevels.map((level) => (
@@ -200,7 +209,7 @@ export default function IssueDetailScreen() {
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Source references</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Source references</Text>
             {issue.sources.length > 0 ? (
               issue.sources.map((source) => (
                 <Button
@@ -221,19 +230,11 @@ export default function IssueDetailScreen() {
 
         <Card style={styles.card}>
           <Card.Content style={styles.cardContent}>
-            <Text variant="titleMedium" style={styles.sectionTitle}>Grounding notes</Text>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Grounding notes</Text>
             <Text style={styles.bodyText}>This catalog provides neutral issue framing, search terms, and source references. It does not claim a legislative outcome, a verified statistic, or an agency responsibility that is not explicitly described in the available sources.</Text>
             <Text style={styles.caption}>Unanswered questions remain visible instead of being treated as facts.</Text>
           </Card.Content>
         </Card>
-
-        <Button
-          mode="contained-tonal"
-          onPress={() => router.push({ pathname: '/advocacy', params: { issueId: issue.id } })}
-          style={styles.draftButton}
-        >
-          Draft a message to an official
-        </Button>
 
         {relatedTopics.length ? <Card style={styles.card}><Card.Content>
           <Text variant="titleMedium">Continue exploring</Text>
@@ -247,129 +248,25 @@ export default function IssueDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    paddingBottom: 32,
-  },
-  innerWidth: {
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.md,
-    paddingTop: 18,
-  },
-  emptyState: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.background,
-    padding: spacing.xl,
-  },
-  heading: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  error: {
-    color: colors.warning,
-    lineHeight: 20,
-    marginBottom: spacing.md,
-  },
-  category: {
-    marginTop: 8,
-    color: colors.primary,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-    fontSize: 11,
-  },
-  actionRow: {
-    flexDirection: 'row',
-    gap: 12,
-    flexWrap: 'wrap',
-    marginTop: spacing.lg,
-    marginBottom: spacing.lg,
-  },
-  primaryButton: {
-    borderRadius: 12,
-    minHeight: 46,
-    backgroundColor: colors.primary,
-  },
-  secondaryButton: {
-    borderRadius: 12,
-    minHeight: 46,
-    borderColor: colors.primary,
-  },
-  card: {
-    marginBottom: spacing.lg,
-    borderRadius: radii.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    ...shadows.card,
-  },
-  cardContent: {
-    padding: spacing.lg,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  bodyText: {
-    marginTop: 10,
-    lineHeight: 22,
-    color: colors.textSoft,
-  },
-  listItem: {
-    marginTop: 10,
-    lineHeight: 22,
-    color: colors.textSoft,
-  },
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: 12,
-    gap: 8,
-  },
-  chip: {
-    backgroundColor: colors.successSoft,
-    borderRadius: 999,
-  },
-  chipText: {
-    color: colors.success,
-    fontWeight: '600',
-    fontSize: 11,
-  },
-  sourceButton: {
-    alignItems: 'flex-start',
-    marginTop: 8,
-  },
-  linkText: {
-    color: colors.primary,
-    fontWeight: '600',
-    textAlign: 'left',
-  },
-  caption: {
-    marginTop: 12,
-    color: colors.muted,
-    lineHeight: 20,
-  },
-  absenceText: {
-    marginTop: 10,
-    color: colors.muted,
-    lineHeight: 20,
-  },
-  draftButton: {
-    borderRadius: 12,
-    minHeight: 46,
-    marginBottom: spacing.md,
-  },
-  backLink: {
-    color: colors.primary,
-    textAlign: 'center',
-    marginBottom: 24,
-    fontWeight: '700',
-  },
+  container: c.page,
+  content: { paddingBottom: 32 },
+  innerWidth: c.reader,
+  emptyState: { ...c.page, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  error: { color: colors.danger, lineHeight: 22 },
+  actionRow: c.actions,
+  primaryButton: { borderRadius: 8 },
+  secondaryButton: { borderRadius: 8 },
+  card: c.panel,
+  cardContent: c.content,
+  sectionTitle: d.section,
+  bodyText: { color: colors.text, lineHeight: 25 },
+  listItem: { color: colors.textSoft, lineHeight: 23 },
+  caption: d.caption,
+  chipRow: c.actions,
+  chip: { borderRadius: 8 },
+  chipText: { color: d.navy, fontSize: 13, fontWeight: '600' },
+  sourceButton: { alignItems: 'flex-start' },
+  linkText: { color: d.icon, fontWeight: '600', textAlign: 'left' },
+  absenceText: c.summary,
+  draftButton: { borderRadius: 8 },
 });

@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { aiFailureMessage } from '../lib/ai-errors';
 import { supabase } from '../lib/supabase';
 
@@ -11,7 +12,7 @@ export class ApiError extends Error {
 }
 
 export async function requestApi<T>(path: string, body?: object, timeoutMs = 30_000): Promise<T> {
-  const isWeb = typeof window !== 'undefined' && Boolean(window.location?.origin);
+  const isWeb = Platform.OS === 'web' && typeof window !== 'undefined' && Boolean(window.location?.origin);
   const isMetroWeb = isWeb && __DEV__ && ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const base = isWeb && !isMetroWeb ? window.location.origin : configuredOrigin || (isMetroWeb ? 'http://localhost:3000' : '');
   if (!base) {

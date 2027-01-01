@@ -27,8 +27,8 @@ export function Text({ variant, style, selectable, ...props }: Omit<ComponentPro
   const fontSize = overrides.fontSize ?? size;
   const resolved = { color: colors.text, fontSize, lineHeight: Math.ceil(fontSize * 1.5), textAlign: 'left' as const,
     ...(heading && { fontWeight: '700' as const }), ...overrides };
-  // Tamagui emits numeric web line heights as CSS multipliers; RN uses pixels.
-  const lineHeight = Platform.OS === 'web' && typeof resolved.lineHeight === 'number'
+  // Tamagui interprets numeric line heights as multipliers on web and Android.
+  const lineHeight = (Platform.OS === 'web' || Platform.OS === 'android') && typeof resolved.lineHeight === 'number'
     ? resolved.lineHeight / (typeof resolved.fontSize === 'number' ? resolved.fontSize : size) : resolved.lineHeight;
   return <BaseText {...props} style={{ ...resolved, lineHeight, userSelect: selectable ? 'text' : undefined }} />;
 }
@@ -92,7 +92,7 @@ function Field({ label, mode: _mode, left, right, error, style, outlineColor, ac
 function FieldIcon({ icon, onPress, accessibilityLabel }: { icon: Icon | string; onPress?: () => void; accessibilityLabel?: string }) {
   const glyph = typeof icon === 'function' ? icon({ size: controls.icon, color: colors.primary }) : <X size={controls.icon} color={colors.primary} />;
   return onPress ? <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={styles.iconTarget}>
-    <View style={styles.iconHighlight}>{glyph}</View></Pressable> : <View style={{ padding: 8 }}>{glyph}</View>;
+    <View style={styles.iconHighlight}>{glyph}</View></Pressable> : <View style={styles.fieldIcon}>{glyph}</View>;
 }
 export const TextInput = Object.assign(Field, { Icon: FieldIcon });
 
@@ -108,7 +108,7 @@ export function IconButton({ icon, accessibilityLabel, disabled, ...props }: Omi
 }
 
 function CheckboxItem({ label, status, onPress, disabled }: { label: string; status: string; onPress: () => void; disabled?: boolean }) {
-  return <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: status === 'checked', disabled }} disabled={disabled} onPress={onPress}
+  return <Pressable accessibilityRole="checkbox" aria-checked={status === 'checked'} accessibilityState={{ checked: status === 'checked', disabled }} disabled={disabled} onPress={onPress}
     style={[styles.actionContent, { minHeight: 48, justifyContent: 'flex-start' }]}>
     <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: colors.primary, borderRadius: 6, backgroundColor: status === 'checked' ? colors.primary : colors.surface }}>
       {status === 'checked' ? <Check size={20} color={colors.onPrimary} /> : null}
@@ -127,6 +127,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: 48, maxWidth: '100%', borderRadius: 26, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 12, backgroundColor: colors.surface, minHeight: 50, paddingHorizontal: 8 },
   input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, lineHeight: 24, padding: 10, textAlign: 'left', borderWidth: 0, outlineStyle: 'solid', outlineWidth: 0 },
+  fieldIcon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   iconTarget: { width: controls.touchTarget, height: controls.touchTarget, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   iconHighlight: { width: controls.iconHighlight, height: controls.iconHighlight, borderRadius: controls.iconRadius, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
 });

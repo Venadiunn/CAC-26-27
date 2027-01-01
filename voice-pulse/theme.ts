@@ -78,3 +78,20 @@ export const typography = {
   section: { fontSize: 20, lineHeight: 28, fontWeight: '700' as const },
   title: { fontSize: 32, lineHeight: 40, fontWeight: '700' as const },
 };
+
+export const dashboard = {
+  maxWidth: 1160,
+  columnsAt: 960,
+  gutter: 24,
+  radius: 10,
+  paper: '#F6F8FC',
+  navy: '#091F47',
+  red: '#C52036',
+  stripe: '#F33546',
+  icon: '#104EA3',
+  softAccent: '#FFEBEE',
+  stroke: '#D5DEEB',
+  heading: { fontSize: 30, lineHeight: 37, fontWeight: '800' as const, color: colors.primaryStrong },
+  section: { fontSize: 19, lineHeight: 25, fontWeight: '700' as const, color: colors.primaryStrong },
+  caption: { fontSize: 13, lineHeight: 18, color: colors.textSoft },
+};

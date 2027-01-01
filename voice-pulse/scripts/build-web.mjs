@@ -14,7 +14,11 @@ const env = {
   EXPO_PUBLIC_NEWS_REVIEW: String(target === 'review'),
 };
 // Metro can reuse transformed code that was inlined for a different release mode.
-const result = spawnSync(process.execPath, [require.resolve('expo/bin/cli'), 'export', '--platform', 'web', '--clear'], {
+const exportArgs = process.argv.slice(3);
+if (exportArgs.length && (exportArgs.length !== 2 || exportArgs[0] !== '--output-dir' || !exportArgs[1])) {
+  throw new Error('Expected --output-dir followed by the preview directory.');
+}
+const result = spawnSync(process.execPath, [require.resolve('expo/bin/cli'), 'export', '--platform', 'web', '--clear', ...exportArgs], {
   env,
   stdio: 'inherit',
 });

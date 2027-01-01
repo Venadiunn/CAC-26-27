@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Text, TextInput } from '../../components/ui';
-import { ExternalLink, MapPin, Phone, Search } from 'lucide-react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Button, Text } from '../../components/ui';
+import { ChevronRight, ExternalLink, Mail, MapPin, Phone } from 'lucide-react-native';
 import { getOfficials } from '../../services/officials';
-import { colors, layout, radii, shadows, spacing } from '../../theme';
+import { c, CivicTitle, SearchField, useColumns } from '../../components/CivicLayout';
+import { colors, dashboard as d } from '../../theme';
 import type { Official } from '../../types';
 
 export default function OfficialsScreen() {
@@ -48,218 +49,77 @@ export default function OfficialsScreen() {
     );
   }, [officials, query]);
 
-  return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <View style={styles.innerWidth}>
-        <Text variant="headlineSmall" style={styles.heading}>Officials</Text>
-        <Text style={styles.subtitle}>Search by name, office, or district. Check the official source page before contacting an office.</Text>
-        {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-
-        <TextInput
-          mode="outlined"
-          placeholder="Search by office or jurisdiction"
-          value={query}
-          onChangeText={setQuery}
-          style={styles.search}
-          outlineColor={colors.border}
-          activeOutlineColor={colors.primary}
-          accessibilityLabel="Search officials"
-          left={<TextInput.Icon icon={({ size, color }) => <Search size={size} color={color} />} accessibilityLabel="Search" />}
-        />
-
-        {loading ? <Text style={styles.empty}>Loading officials...</Text> : null}
-        {!loading && !error && filtered.length === 0 ? <Text style={styles.empty}>No officials match this search.</Text> : null}
-        {filtered.map((official) => (
-          <Card key={official.id} style={styles.card}>
-            <Card.Content style={styles.cardContent}>
-              <View style={styles.cardHeader}>
-                <View style={styles.nameBlock}>
-                  <Text variant="titleMedium" style={styles.name}>{official.fullName}</Text>
-                  <Text style={styles.office}>{official.officeTitle}</Text>
-                </View>
-                <Text style={styles.level}>{official.level}</Text>
-              </View>
-              <View style={styles.jurisdictionRow}>
-                <MapPin size={18} color={colors.muted} />
-                <Text style={styles.label}>{official.jurisdiction}</Text>
-              </View>
-              <View style={styles.contactRow}>
-                {official.phone ? (
-                  <Pressable
-                    accessibilityRole="link"
-                    accessibilityLabel={`Call ${official.fullName} at ${official.phone}`}
-                    onPress={() => void Linking.openURL(`tel:${official.phone}`)}
-                    style={styles.contactAction}
-                  >
-                    <Phone size={24} color={colors.primary} />
-                    <Text style={styles.contactText}>{official.phone}</Text>
-                  </Pressable>
-                ) : null}
-                {official.email ? (
-                  <Pressable
-                    accessibilityRole="link"
-                    accessibilityLabel={`Email ${official.fullName}`}
-                    onPress={() => void Linking.openURL(`mailto:${official.email}`)}
-                    style={styles.contactAction}
-                  >
-                    <Text style={styles.contactText}>{official.email}</Text>
-                  </Pressable>
-                ) : null}
-                {official.sourceUrl ? (
-                  <Pressable
-                    accessibilityRole="link"
-                    accessibilityLabel={`Open official source for ${official.fullName}`}
-                    onPress={() => void Linking.openURL(official.sourceUrl)}
-                    style={styles.contactAction}
-                  >
-                    <ExternalLink size={24} color={colors.primary} />
-                    <Text style={styles.sourceText}>Official website</Text>
-                  </Pressable>
-                ) : null}
-              </View>
-              {official.lastVerifiedOn ? <Text style={styles.verified}>Source checked {official.lastVerifiedOn}</Text> : null}
-              <Button mode="text" onPress={() => router.push({ pathname: '/officials/[id]', params: { id: official.id } })}>
-                View office details
-              </Button>
-            </Card.Content>
-          </Card>
-        ))}
+  const wide = useColumns();
+  const { width, fontScale } = useWindowDimensions();
+  const compact = width < 680;
+  const contact = [styles.contact, compact && styles.mobileContact, compact && fontScale > 1.15 && styles.fullRow];
+  const [limit, setLimit] = useState(18);
+  const search = (value: string) => { setQuery(value); setLimit(18); };
+  const [linkError, setLinkError] = useState<string>();
+  const open = (id: string, url: string) => {
+    setLinkError('');
+    void Linking.openURL(url).catch(() => setLinkError(id));
+  };
+  return <ScrollView style={c.page} keyboardShouldPersistTaps="handled">
+    <View style={c.wrap}>
+      <CivicTitle title="Officials" label="Missouri directory" />
+      <SearchField label="Search officials" placeholder="Search by name, office or district" value={query} onChange={search} />
+      <Text style={[d.caption, c.center]}>Confirm the current officeholder and contact details on the official website.</Text>
+      {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
+      {loading && <Text accessibilityLiveRegion="polite">Loading officials…</Text>}
+      {!loading && !error && <Text accessibilityLiveRegion="polite" style={d.section}>
+        {filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}` : 'No officials match this search.'}
+      </Text>}
+      {!loading && !filtered.length && !!query && <Button onPress={() => search('')}>Reset search</Button>}
+      <View style={c.grid}>
+        {filtered.slice(0, limit).map(official => {
+          const details = () => router.push({ pathname: '/officials/[id]', params: { id: official.id } });
+          return <View key={official.id} style={[c.panel, c.content, c.rule, styles.office, wide && c.split]}>
+            <View style={c.actions}>
+              <MapPin size={16} color={d.red} />
+              <Text style={[c.label, c.grow]}>{official.jurisdiction}</Text>
+              <Text style={styles.level}>{official.level}</Text>
+            </View>
+            <Text accessibilityRole="header" style={d.section}>{official.fullName}</Text>
+            <Text style={c.summary}>{official.officeTitle}</Text>
+            {official.lastVerifiedOn && <Text style={d.caption}>Source checked {official.lastVerifiedOn}</Text>}
+            <View style={[c.actions, styles.contactRow, compact && styles.mobileRow]}>
+              {!!official.phone && <Pressable accessibilityRole="link" accessibilityLabel={`Call ${official.fullName} at ${official.phone}`}
+                onPress={() => open(official.id, `tel:${official.phone}`)} style={contact}>
+                <Phone size={16} color={d.icon} /><Text style={styles.contactText}>{official.phone}</Text>
+              </Pressable>}
+              {!!official.email && <Pressable accessibilityRole="link" accessibilityLabel={`Email ${official.fullName} at ${official.email}`}
+                onPress={() => open(official.id, `mailto:${official.email}`)} style={[contact, compact && styles.fullRow]}>
+                <Mail size={16} color={d.icon} /><Text style={styles.contactText}>{official.email}</Text>
+              </Pressable>}
+              {!!official.sourceUrl && <Pressable accessibilityRole="link" accessibilityLabel={`Official website for ${official.fullName}`}
+                onPress={() => open(official.id, official.sourceUrl)} style={contact}>
+                <ExternalLink size={16} color={d.icon} /><Text style={styles.contactText}>Official website</Text>
+              </Pressable>}
+              <Pressable accessibilityRole="link" accessibilityLabel={`View office details for ${official.fullName}`}
+                style={styles.contact} onPress={details}>
+                <Text style={styles.contactText}>View office details</Text><ChevronRight size={16} color={d.icon} />
+              </Pressable>
+            </View>
+            {linkError === official.id && <Text accessibilityRole="alert" style={styles.error}>Could not open this contact link.</Text>}
+          </View>;
+        })}
       </View>
-    </ScrollView>
-  );
+      {filtered.length > limit && <Button mode="outlined" onPress={() => setLimit(count => count + 18)}>
+        Show more officials ({filtered.length - limit} remaining)
+      </Button>}
+    </View>
+  </ScrollView>;
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  innerWidth: {
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.md,
-    paddingBottom: 30,
-    paddingTop: 18,
-  },
-  content: {
-    paddingBottom: 30,
-  },
-  error: {
-    color: colors.warning,
-    lineHeight: 20,
-    marginBottom: spacing.md,
-  },
-  empty: {
-    color: colors.muted,
-    lineHeight: 21,
-    marginVertical: spacing.md,
-  },
-  heading: {
-    color: colors.text,
-    fontWeight: '700',
-  },
-  subtitle: {
-    marginTop: 6,
-    marginBottom: spacing.lg,
-    color: colors.textSoft,
-    lineHeight: 22,
-  },
-  search: {
-    marginBottom: spacing.md,
-    borderRadius: 14,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    elevation: 0,
-  },
-  searchInput: {
-    fontSize: 15,
-    color: colors.text,
-  },
-  card: {
-    marginBottom: spacing.sm,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    ...shadows.card,
-  },
-  cardContent: {
-    padding: spacing.lg,
-  },
-  name: {
-    fontWeight: '700',
-    color: colors.text,
-    fontSize: 17,
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  nameBlock: {
-    flex: 1,
-  },
-  office: {
-    marginTop: 4,
-    color: colors.textSoft,
-    lineHeight: 20,
-  },
-  jurisdictionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: spacing.sm,
-  },
-  label: {
-    color: colors.textSoft,
-    lineHeight: 20,
-  },
-  level: {
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    color: colors.primary,
-    backgroundColor: colors.surfaceAlt,
-    borderRadius: radii.sm,
-    overflow: 'hidden',
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-  },
-  contactRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    marginTop: spacing.md,
-    paddingTop: spacing.sm,
-  },
-  contactAction: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    borderRadius: radii.sm,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: 12,
-  },
-  contactText: {
-    color: colors.primaryStrong,
-    fontWeight: '600',
-  },
-  sourceText: {
-    color: colors.primary,
-    fontWeight: '700',
-  },
-  verified: {
-    color: colors.muted,
-    fontSize: 12,
-    marginTop: 4,
-  },
+  office: { width: '100%', gap: 4, paddingBottom: 6 },
+  error: { color: colors.danger },
+  level: { ...d.caption, textTransform: 'capitalize' },
+  contactRow: { borderTopWidth: 1, borderColor: d.stroke, marginTop: 6, columnGap: 16, rowGap: 0 },
+  contact: { minHeight: 48, maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 5 },
+  mobileRow: { columnGap: 4, justifyContent: 'center' },
+  mobileContact: { flexGrow: 1, flexBasis: '48%', justifyContent: 'center' },
+  fullRow: { flexBasis: '100%' },
+  contactText: { textAlign: 'center', color: d.icon, fontSize: 14, fontWeight: '600', flexShrink: 1 },
 });
